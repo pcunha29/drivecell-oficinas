@@ -94,6 +94,16 @@ export type ServiceOrderItemRow = {
   created_at: string;
 };
 
+export type OrderNoteRow = {
+  id: string;
+  workshop_id: string;
+  order_id: string;
+  body: string;
+  author_id: string | null;
+  author_name: string;
+  created_at: string;
+};
+
 export type AppointmentStatusDb = "scheduled" | "canceled" | "no_show";
 
 export type AppointmentRow = {

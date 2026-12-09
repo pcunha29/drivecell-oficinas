@@ -36,7 +36,7 @@ Com os melhores cumprimentos,
 [O seu nome]
 DriveCell Oficinas · 913 614 963 · drivecell.pt
 
-—
+--
 Recebeu este email porque o contacto da [Nome da oficina] é público. Se não quiser receber
 mais mensagens nossas, responda com «remover» e não voltamos a escrever.
 
