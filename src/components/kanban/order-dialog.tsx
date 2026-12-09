@@ -53,6 +53,7 @@ import {
 import { ReadOnlyDialogFooter } from "@/components/layout/read-only-dialog-footer";
 import { useCalendarEnabled, useCanWrite, useTrackCosts } from "@/stores/workshop-store";
 import { ExpectedArrivalFields } from "@/components/kanban/expected-arrival-fields";
+import { OrderWorkLog } from "@/components/kanban/order-work-log";
 
 /**
  * Colunas das linhas de peças.
@@ -658,7 +659,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="notes">Notas</Label>
+                <Label htmlFor="notes">Nota no cartão</Label>
                 <textarea
                   id="notes"
                   rows={2}
@@ -668,6 +669,8 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                 />
               </div>
             </fieldset>
+
+            {isEdit && order && <OrderWorkLog key={order.id} orderId={order.id} />}
 
             {canWrite ? (
               <DialogFormActions

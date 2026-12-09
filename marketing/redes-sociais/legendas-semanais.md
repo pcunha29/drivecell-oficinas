@@ -152,3 +152,89 @@ Boas festas! 🎄
 Um bom Natal e um 2027 com a oficina cheia de trabalho. Obrigado a todos os que nos receberam este ano.
 
 #oficina #oficinaautomovel #oficinasportugal #boasfestas
+
+---
+
+# Versões em reel (11 a 15)
+
+**Porquê.** Na análise de 3/12, os reels de lançamento chegaram a 75–283 contas, quase todas não seguidoras. Os posts semanais em foto chegaram só a 8–13. Por isso, do 11 em diante, os posts saem em reel.
+
+**Ficheiros.** Estão em [`reels/`](reels/), em vídeo vertical 1080×1920 com 7 a 12 s e sem som. Cada um tem uma capa `-capa.png`. Para os gerar de novo, corre `node marketing/redes-sociais/gerar-reels-semanais.mjs`.
+
+**Estrutura de cada reel:**
+1. Uma pergunta grande, visível logo no 1.º fotograma.
+2. O conteúdo, que aparece aos poucos.
+3. O ecrã final com a oferta, "Mande-nos uma mensagem" e o 913 614 963.
+
+**Como trocar e publicar:**
+1. **Apagar as fotos agendadas.** No Business Suite → Planner, apaga os posts em foto 11, 12 e 13 (FB + IG) e os rascunhos 14 e 15.
+2. **Agendar os reels.** Agenda cada reel na mesma data e hora, 12:30:
+   - Pela app do Instagram no telemóvel: + → Reel → escolhe o vídeo → junta música da biblioteca (volume baixo) → Capa → "Adicionar da galeria" (o `-capa.png`) → cola a legenda → Definições avançadas → Agendar. Liga "Partilhar no Facebook".
+   - Ou pelo Business Suite (Create reel), se não quiseres música.
+3. **Partilhar nas Stories.** No dia, partilha o reel nas Stories.
+
+| Data | Reel | Vídeo | Capa |
+|---|---|---|---|
+| Qua 09/12 | Os dados são seus | `11-dados.mp4` | `11-dados-capa.png` |
+| Qui 10/12 | Quem lhe responde | `12-quem-responde.mp4` | `12-quem-responde-capa.png` |
+| Ter 15/12 | Antes e depois | `13-antes-depois.mp4` | `13-antes-depois-capa.png` |
+| Qui 17/12 | Começar é simples | `14-comecar.mp4` | `14-comecar-capa.png` |
+| Ter 22/12 | Boas festas | `15-boas-festas.mp4` | `15-boas-festas-capa.png` |
+
+As legendas são as mesmas dos posts em foto. Só a 1.ª linha muda, para repetir a pergunta do vídeo:
+
+## 11 · reel (qua 09/12)
+
+E se um dia quiser mudar de programa? 🔒
+
+Os dados são da sua oficina. Pode exportar quando quiser os clientes, as viaturas e as ordens, em ficheiros que abrem no Excel.
+
+Se um dia deixar de usar o programa, a conta fica só para consulta durante 90 dias e pode levar tudo consigo.
+
+Cada oficina só vê os seus dados, e cada pessoa da equipa entra com o seu próprio acesso.
+
+👉 Dúvidas? Fale connosco por mensagem.
+
+#oficina #oficinaautomovel #mecanica #gestaodeoficina #dados
+
+## 12 · reel (qui 10/12)
+
+Quem lhe responde quando manda mensagem? Pessoas, não um robô. 👋
+
+Somos uma equipa portuguesa e fizemos o DriveCell a pensar nas oficinas independentes: simples, em português e sem complicações.
+
+Quando começa, passamos os seus dados e ensinamos a equipa, na oficina ou à distância.
+
+👉 Mande-nos uma mensagem. Gostamos de conhecer oficinas.
+
+#oficina #oficinaautomovel #mecanica #gestaodeoficina #oficinasportugal
+
+## 13 · reel (ter 15/12)
+
+Ainda usa caderno e quadro branco? 📒
+
+Antes: marcações num caderno, carros num quadro branco, contas à mão e a eterna pergunta "isto já foi pago?".
+
+Com o DriveCell: marcações no calendário, todos os carros num quadro, o total calculado e o que está por cobrar à vista.
+
+👉 Experimente 30 dias grátis, com os dados da sua oficina. Fale connosco por mensagem.
+
+#oficina #oficinaautomovel #mecanica #gestaodeoficina #oficinasportugal
+
+## 14 · reel (qui 17/12)
+
+Mudar de sistema dá muito trabalho? Não. Começar é simples:
+
+1️⃣ Mande-nos uma mensagem e marcamos uma demonstração de 15 minutos.
+2️⃣ Nós preparamos tudo: passamos os seus clientes e viaturas e ensinamos a equipa.
+3️⃣ Usa 30 dias grátis, sem cartão. No fim, decide se continua.
+
+Comece o ano já organizado. 🗓️
+
+👉 Fale connosco por mensagem.
+
+#oficina #oficinaautomovel #mecanica #gestaodeoficina #oficinasportugal
+
+## 15 · reel (ter 22/12)
+
+Usa a mesma legenda do post 15 em foto.

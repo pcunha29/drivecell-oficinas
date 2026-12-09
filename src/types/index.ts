@@ -50,6 +50,18 @@ export type ServiceOrder = {
   expectedTime?: string | null;
 };
 
+/** Entrada do registo de trabalho de uma ordem: não se edita, só se apaga. */
+export type OrderNote = {
+  id: string;
+  orderId: string;
+  body: string;
+  /** null se a conta de quem escreveu já foi apagada. */
+  authorId: string | null;
+  /** Nome no momento em que a nota foi escrita. */
+  authorName: string;
+  createdAt: string;
+};
+
 /** Correção manual das datas: chave presente = grava (null apaga); ausente = não mexe. */
 export type OrderDates = {
   checkedInAt?: string | null;

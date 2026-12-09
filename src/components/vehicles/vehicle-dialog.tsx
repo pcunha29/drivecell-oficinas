@@ -22,6 +22,7 @@ import { useCanWrite } from "@/stores/workshop-store";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { VehicleHistory } from "@/components/vehicles/vehicle-history";
 
 type VehicleDialogProps = {
   open: boolean;
@@ -153,7 +154,7 @@ export function VehicleDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className={vehicleId ? "max-w-lg sm:max-w-2xl" : undefined}>
         <DialogHeader>
           <DialogTitle>
             {!canWrite ? "Viatura" : isEdit ? "Editar viatura" : "Nova viatura"}
@@ -237,6 +238,8 @@ export function VehicleDialog({
               )}
             </div>
             </fieldset>
+
+            {isEdit && vehicle && <VehicleHistory vehicleId={vehicle.id} />}
 
             {canWrite ? (
               <DialogFormActions
