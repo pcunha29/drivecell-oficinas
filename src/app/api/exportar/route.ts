@@ -11,18 +11,30 @@ const STATUS_LABEL: Record<string, string> = {
   delivered: "Entregue",
 };
 
-type Tipo = "clientes" | "viaturas" | "ordens";
+type Tipo = "clientes" | "viaturas" | "ordens" | "registo";
 
 const isoDate = (value: string | null | undefined) => (value ? value.slice(0, 10) : "");
+
+// "2026-12-09 14:30" no fuso de Lisboa (o locale sv-SE dá o formato ISO).
+const LISBON_DATE_TIME = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Lisbon",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+const lisbonDateTime = (value: string | null | undefined) =>
+  value ? LISBON_DATE_TIME.format(new Date(value)) : "";
 
 /**
  * Exportação dos dados da oficina (RGPD / portabilidade), para qualquer membro,
  * mesmo em só-leitura. O RLS garante que só saem os dados da oficina do utilizador.
- * GET /api/exportar?tipo=clientes|viaturas|ordens
+ * GET /api/exportar?tipo=clientes|viaturas|ordens|registo
  */
 export async function GET(request: Request) {
   const tipo = new URL(request.url).searchParams.get("tipo") as Tipo | null;
-  if (tipo !== "clientes" && tipo !== "viaturas" && tipo !== "ordens") {
+  if (tipo !== "clientes" && tipo !== "viaturas" && tipo !== "ordens" && tipo !== "registo") {
     return NextResponse.json({ error: "tipo inválido" }, { status: 400 });
   }
 
@@ -55,6 +67,34 @@ export async function GET(request: Request) {
   } else if (tipo === "viaturas") {
     header = ["matrícula", "marca", "modelo", "ano", "cliente", "criada_em"];
     rows = vehicles.map((v) => [v.plate, v.make, v.model, v.year, customerName.get(v.customer_id) ?? "", isoDate(v.created_at)]);
+  } else if (tipo === "registo") {
+    // Registo de trabalho: uma linha por nota, com a ordem e a viatura a que pertence.
+    const [notesRes, ordersRes] = await Promise.all([
+      supabase
+        .from("order_notes")
+        .select("order_id, body, author_name, created_at")
+        .order("created_at", { ascending: true }),
+      supabase.from("service_orders").select("id, customer_id, vehicle_id, description, created_at"),
+    ]);
+    if (notesRes.error) return NextResponse.json({ error: notesRes.error.message }, { status: 500 });
+    if (ordersRes.error) return NextResponse.json({ error: ordersRes.error.message }, { status: 500 });
+
+    const orderById = new Map((ordersRes.data ?? []).map((o) => [o.id as string, o]));
+    header = ["ordem", "data da ordem", "matrícula", "cliente", "descrição da ordem", "data e hora", "autor", "nota"];
+    rows = (notesRes.data ?? []).map((n) => {
+      const order = orderById.get(n.order_id);
+      const vehicle = order ? vehicleById.get(order.vehicle_id) : undefined;
+      return [
+        String(n.order_id).slice(0, 8),
+        isoDate(order?.created_at),
+        vehicle?.plate ?? "",
+        order ? (customerName.get(order.customer_id) ?? "") : "",
+        order?.description ?? "",
+        lisbonDateTime(n.created_at),
+        n.author_name,
+        n.body,
+      ];
+    });
   } else {
     const { data: orders, error } = await supabase
       .from("service_orders")

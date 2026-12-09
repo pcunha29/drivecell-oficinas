@@ -95,6 +95,7 @@ export function WorkshopSettingsDialog({ open, onOpenChange }: WorkshopSettingsD
                   ["clientes", "Clientes"],
                   ["viaturas", "Viaturas"],
                   ["ordens", "Ordens e linhas"],
+                  ["registo", "Registo de trabalho"],
                 ] as const
               ).map(([tipo, label]) => (
                 <Button key={tipo} asChild variant="outline" size="sm">

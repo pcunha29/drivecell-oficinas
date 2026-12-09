@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { VehicleHistory } from "@/components/vehicles/vehicle-history";
+import { OrderDialog } from "@/components/kanban/order-dialog";
 
 type VehicleDialogProps = {
   open: boolean;
@@ -91,6 +92,8 @@ export function VehicleDialog({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deleteStep, setDeleteStep] = useState<"idle" | "confirm">("idle");
   const [isDeleting, setIsDeleting] = useState(false);
+  // Ordem aberta a partir do histórico: abre por cima da viatura e, ao fechar, volta-se a ela.
+  const [historyOrderId, setHistoryOrderId] = useState<string | null>(null);
 
   const {
     register,
@@ -107,6 +110,7 @@ export function VehicleDialog({
       reset(defaultValues);
       setSubmitError(null);
       setDeleteStep("idle");
+      setHistoryOrderId(null);
     }
   }, [open, vehicleId, defaultValues, reset]);
 
@@ -239,7 +243,9 @@ export function VehicleDialog({
             </div>
             </fieldset>
 
-            {isEdit && vehicle && <VehicleHistory vehicleId={vehicle.id} />}
+            {isEdit && vehicle && (
+              <VehicleHistory vehicleId={vehicle.id} onOpenOrder={setHistoryOrderId} />
+            )}
 
             {canWrite ? (
               <DialogFormActions
@@ -263,6 +269,14 @@ export function VehicleDialog({
           </form>
         )}
       </DialogContent>
+      {/* Fora do DialogContent: é um diálogo próprio, empilhado por cima deste. */}
+      <OrderDialog
+        open={historyOrderId !== null}
+        onOpenChange={(next) => {
+          if (!next) setHistoryOrderId(null);
+        }}
+        orderId={historyOrderId}
+      />
     </Dialog>
   );
 }
