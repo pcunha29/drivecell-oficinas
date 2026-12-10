@@ -133,6 +133,29 @@ describe("oficina de demonstração", () => {
     expect(await count("public.order_notes", "workshop_id = $1", [workshopId])).toBe(11);
   });
 
+  it("as notas de exemplo ficam em horas de expediente, mesmo com a demo reposta à noite", async () => {
+    const ownerId = await createUser();
+    const workshopId = await createWorkshop(ownerId, { isDemo: true, status: "active" });
+    // Como na Ferreira & Filhos: ordens abertas à meia-noite (hora de Lisboa) de há uns dias.
+    await sql(
+      admin,
+      `update public.service_orders
+          set created_at = ((now() at time zone 'Europe/Lisbon')::date - 10) at time zone 'Europe/Lisbon'
+        where workshop_id = $1`,
+      [workshopId],
+    );
+    await sql(service, "select public.seed_demo_order_notes($1)", [workshopId]);
+
+    const hours = await sql<{ h: number }>(
+      admin,
+      `select extract(hour from created_at at time zone 'Europe/Lisbon')::int as h
+         from public.order_notes where workshop_id = $1`,
+      [workshopId],
+    );
+    expect(hours).toHaveLength(11);
+    expect(hours.every(({ h }) => h >= 9 && h <= 18)).toBe(true);
+  });
+
   it("as notas de exemplo não ficam em nome de quem carrega os exemplos", async () => {
     const ws = await ownerWithWorkshop();
     await sql(ws.owner, "select public.load_demo_data()");
