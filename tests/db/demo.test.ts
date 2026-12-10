@@ -110,6 +110,41 @@ describe("oficina de demonstração", () => {
     expect(again.message).toContain("workshop_not_empty");
   });
 
+  it("traz notas de exemplo no registo de trabalho, com autores e datas do exemplo", async () => {
+    const ownerId = await createUser();
+    const workshopId = await createWorkshop(ownerId, { isDemo: true, status: "active" });
+
+    const notes = await sql<{ author_id: string | null; author_name: string; late: boolean; before_order: boolean }>(
+      admin,
+      `select n.author_id, n.author_name,
+              n.created_at > now() as late,
+              n.created_at < o.created_at as before_order
+         from public.order_notes n
+         join public.service_orders o on o.id = n.order_id and o.workshop_id = n.workshop_id
+        where n.workshop_id = $1`,
+      [workshopId],
+    );
+    expect(notes).toHaveLength(11);
+    expect(new Set(notes.map((n) => n.author_name))).toEqual(new Set(["Manuel Ferreira", "Rui Costa", "Tiago Ferreira"]));
+    expect(notes.every((n) => n.author_id === null && !n.late && !n.before_order)).toBe(true);
+
+    // Repor outra vez não duplica.
+    await sql(service, "select public.seed_demo_data($1)", [workshopId]);
+    expect(await count("public.order_notes", "workshop_id = $1", [workshopId])).toBe(11);
+  });
+
+  it("as notas de exemplo não ficam em nome de quem carrega os exemplos", async () => {
+    const ws = await ownerWithWorkshop();
+    await sql(ws.owner, "select public.load_demo_data()");
+    expect(await count("public.order_notes", "workshop_id = $1", [ws.workshopId])).toBe(11);
+    expect(await count("public.order_notes", "workshop_id = $1 and author_id is not null", [ws.workshopId])).toBe(0);
+  });
+
+  it("só o servidor pode escrever as notas de exemplo", async () => {
+    const ws = await ownerWithWorkshop();
+    expect((await pgError(sql(ws.owner, "select public.seed_demo_order_notes($1)", [ws.workshopId]))).code).toBe("42501");
+  });
+
   it("uma oficina só de leitura não pode carregar exemplos", async () => {
     const ws = await ownerWithWorkshop({ status: "trialing", trialDays: -1 });
     const err = await pgError(sql(ws.owner, "select public.load_demo_data()"));
