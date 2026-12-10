@@ -136,11 +136,14 @@ describe("oficina de demonstração", () => {
   it("as notas de exemplo ficam em horas de expediente, mesmo com a demo reposta à noite", async () => {
     const ownerId = await createUser();
     const workshopId = await createWorkshop(ownerId, { isDemo: true, status: "active" });
-    // Como na Ferreira & Filhos: ordens abertas à meia-noite (hora de Lisboa) de há uns dias.
+    // Como na Ferreira & Filhos: as entregues abertas à meia-noite e as outras às 22:30
+    // (hora de Lisboa), há uns dias.
     await sql(
       admin,
       `update public.service_orders
-          set created_at = ((now() at time zone 'Europe/Lisbon')::date - 10) at time zone 'Europe/Lisbon'
+          set created_at = (((now() at time zone 'Europe/Lisbon')::date - 10)
+                            + case when status = 'delivered' then time '00:00' else time '22:30' end)
+                           at time zone 'Europe/Lisbon'
         where workshop_id = $1`,
       [workshopId],
     );
@@ -154,6 +157,23 @@ describe("oficina de demonstração", () => {
     );
     expect(hours).toHaveLength(11);
     expect(hours.every(({ h }) => h >= 9 && h <= 18)).toBe(true);
+
+    // Nenhuma nota antes da sua ordem, e nunca duas notas da mesma ordem à mesma hora.
+    expect(
+      await count(
+        "public.order_notes n join public.service_orders o on o.id = n.order_id",
+        "n.workshop_id = $1 and n.created_at < o.created_at",
+        [workshopId],
+      ),
+    ).toBe(0);
+    const [{ repeated }] = await sql<{ repeated: number }>(
+      admin,
+      `select count(*)::int as repeated from (
+         select order_id, created_at from public.order_notes where workshop_id = $1
+          group by 1, 2 having count(*) > 1) d`,
+      [workshopId],
+    );
+    expect(repeated).toBe(0);
   });
 
   it("as notas de exemplo não ficam em nome de quem carrega os exemplos", async () => {
