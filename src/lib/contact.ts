@@ -1,7 +1,8 @@
 import { isExamplePath } from "@/lib/example/mode";
+import { PRICING } from "@/lib/pricing";
 
 /**
- * Contactos do DriveCell Oficinas (demonstrações, reativar contas).
+ * Contactos do DriveCell Oficinas (pedir os dias grátis, reativar contas).
  * Marcadores a substituir pelos valores reais antes de publicar.
  */
 export const CONTACT_EMAIL = "geral@drivecell.pt";
@@ -11,24 +12,33 @@ export const CONTACT_PHONE = "+351913614963";
 /** O número como se lê em Portugal: "913 614 963" (com espaços que não partem a linha). */
 export const CONTACT_PHONE_LABEL = CONTACT_PHONE.replace(/^\+351/, "").replace(/(\d{3})(?=\d)/g, "$1\u00A0");
 
-/** Mensagem e assunto de um pedido de demonstração. */
-export const DEMO_WHATSAPP_TEXT = "Olá! Gostava de marcar uma demonstração do DriveCell Oficinas.";
-/** Quem pede os 30 dias a partir da oficina de exemplo já viu o programa: a mensagem diz isso. */
-export const TRIAL_WHATSAPP_TEXT = "Olá! Estive a ver a oficina de exemplo e gostava de experimentar o DriveCell na minha oficina.";
-export const DEMO_EMAIL_SUBJECT = "Demonstração DriveCell Oficinas";
+/** Pedido dos dias grátis: pronta a enviar, sem espaços por preencher. O nome, a oficina e o email pedem-se na resposta. */
+export const TRIAL_WHATSAPP_TEXT = `Olá! Quero os ${PRICING.trialDays} dias grátis do DriveCell para a minha oficina.`;
+export const TRIAL_EMAIL_SUBJECT = `${PRICING.trialDays} dias grátis do DriveCell`;
+/** O mesmo pedido, feito dentro da oficina de exemplo. */
+export const EXAMPLE_WHATSAPP_TEXT = `Olá! Experimentei a oficina de exemplo e quero os ${PRICING.trialDays} dias grátis do DriveCell para a minha oficina.`;
+/** "Fala connosco": quem prefere que lhe mostremos o programa. */
+export const SHOW_WHATSAPP_TEXT = "Olá! Gostava que me mostrassem o DriveCell.";
 
 export function whatsappUrl(text?: string): string {
   const base = `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
-export function mailtoUrl(subject?: string): string {
+export function mailtoUrl(subject?: string, body?: string): string {
   const base = `mailto:${CONTACT_EMAIL}`;
-  return subject ? `${base}?subject=${encodeURIComponent(subject)}` : base;
+  if (!subject) return base;
+  return `${base}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 }
 
+/** Email com o pedido dos dias grátis já escrito. */
+export const TRIAL_MAILTO = mailtoUrl(TRIAL_EMAIL_SUBJECT, TRIAL_WHATSAPP_TEXT);
+
+/** Endereço dentro do código QR do contacto. Se mudar, refazer o desenho com scripts/qr-whatsapp.swift. */
+export const QR_WHATSAPP_URL = whatsappUrl(`${TRIAL_WHATSAPP_TEXT} (site, QR)`);
+
 /**
- * Etiqueta curta para a mensagem/assunto de um pedido de demonstração, para quem responde
+ * Etiqueta curta para a mensagem/assunto de um pedido, para quem responde
  * saber de onde veio o contacto: "Google, preços", "site, página inicial". Sem nada a acrescentar
  * (visita direta numa página sem nome próprio), fica só "site".
  * `fonte` vem da atribuição da visita (utm_source ou domínio de origem; "direto" se nenhum).

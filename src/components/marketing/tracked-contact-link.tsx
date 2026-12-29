@@ -9,7 +9,7 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 /**
- * Link de contacto (WhatsApp/email) que regista o pedido de demonstração e acrescenta à
+ * Link de contacto (WhatsApp/email) que regista o pedido e acrescenta à
  * mensagem de onde veio o contacto (ex.: "(Google, preços)").
  */
 export function TrackedContactLink({ channel, origin, onClick, ...props }: Props) {

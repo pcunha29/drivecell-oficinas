@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Preços do software para oficinas",
   alternates: { canonical: "/precos" },
   description:
-    `Um preço, tudo incluído: ${PRICE_LABEL.monthly} por mês ou ${PRICE_LABEL.yearly} por ano, IVA incluído. Pede uma demonstração do DriveCell Oficinas: configuramos a tua oficina e cancelas quando quiseres.`,
+    `Um preço, tudo incluído: ${PRICE_LABEL.monthly} por mês ou ${PRICE_LABEL.yearly} por ano, IVA incluído. Pede ${PRICING.trialDays} dias grátis do DriveCell Oficinas, sem cartão: configuramos a tua oficina e cancelas quando quiseres.`,
 };
 
 const INCLUDED = [
@@ -32,8 +32,8 @@ const INCLUDED = [
 
 const START_STEPS = [
   {
-    title: "Demonstração",
-    text: "Marcas uma conversa connosco e mostramos a app com os dados de uma oficina de exemplo.",
+    title: `Pedes os ${PRICING.trialDays} dias`,
+    text: "Mandas mensagem por WhatsApp ou email. Perguntamos-te o nome da oficina, o teu email e o que usas hoje.",
   },
   {
     title: "Configuramos a oficina",
@@ -41,7 +41,7 @@ const START_STEPS = [
   },
   {
     title: "Experimentas e decides",
-    text: `Usas a app ${PRICING.trialDays} dias com os dados da tua oficina, sem cartão. Se não continuares, a conta passa a só-leitura e os dados ficam guardados.`,
+    text: `Usas a app ${PRICING.trialDays} dias com os dados da tua oficina, sem cartão. Só começam a contar no dia da formação. Se não continuares, a conta passa a só-leitura e os dados ficam guardados.`,
   },
 ] as const;
 
@@ -77,7 +77,7 @@ export default function PrecosPage() {
     <>
       <PageHero
         title="Um preço, sem letras pequenas"
-        lead="Tudo incluído, IVA incluído. Marcas uma demonstração, nós configuramos a oficina e só depois decides."
+        lead={`Tudo incluído, IVA incluído. Experimentas ${PRICING.trialDays} dias com a tua oficina e só depois decides.`}
       />
 
       {/* Preço */}

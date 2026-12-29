@@ -42,7 +42,7 @@ describe("fonte da visita (attributionFrom)", () => {
   });
 });
 
-describe("etiqueta no WhatsApp/email do pedido de demonstração", () => {
+describe("etiqueta no WhatsApp/email do pedido dos dias grátis", () => {
   it("traduz a fonte e a página para uma etiqueta curta", () => {
     expect(demoContactTag("google", "/precos")).toBe("Google, preços");
     expect(demoContactTag("google.com", "/")).toBe("Google, página inicial");
@@ -58,11 +58,11 @@ describe("etiqueta no WhatsApp/email do pedido de demonstração", () => {
 
   it("acrescenta a etiqueta à mensagem do WhatsApp e ao assunto do email, sem '+'", () => {
     const wa = withContactTag(
-      whatsappUrl("Olá! Gostava de marcar uma demonstração do DriveCell Oficinas."),
+      whatsappUrl("Olá! Quero os 30 dias grátis do DriveCell para a minha oficina."),
       "Google, preços",
     );
     expect(new URL(wa).searchParams.get("text")).toBe(
-      "Olá! Gostava de marcar uma demonstração do DriveCell Oficinas. (Google, preços)",
+      "Olá! Quero os 30 dias grátis do DriveCell para a minha oficina. (Google, preços)",
     );
     expect(wa).not.toContain("+");
 

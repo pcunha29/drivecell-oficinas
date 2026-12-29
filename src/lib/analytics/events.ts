@@ -3,11 +3,14 @@
 import { track } from "@vercel/analytics";
 import { demoContactTag, withContactTag } from "@/lib/contact";
 
-/** De onde veio o pedido de demonstração (para comparar no painel da Vercel). */
-export type DemoOrigin = DemoCtaOrigin | "bloco-contacto" | "entrar" | "modelos";
+/**
+ * De onde veio o pedido dos dias grátis (para comparar no painel da Vercel).
+ * "mostrar" é a ligação "Preferes que te mostremos? Fala connosco."
+ */
+export type DemoOrigin = DemoCtaOrigin | "bloco-contacto" | "mostrar" | "entrar" | "modelos";
 export type DemoChannel = "whatsapp" | "email";
 /**
- * Botões "Pedir demonstração". No computador levam à secção de contacto (cta_demonstracao, ainda não é o
+ * Botões "Pedir 30 dias grátis" (até 29/12/2026, "Pedir demonstração"; os nomes dos eventos vêm daí). No computador levam à secção de contacto (cta_demonstracao, ainda não é o
  * pedido); no telemóvel abrem logo o WhatsApp e contam como pedido (pedido_demonstracao), com a mesma origem.
  */
 export type DemoCtaOrigin = "cabecalho" | "hero" | "precos" | "perguntas" | "exemplo";

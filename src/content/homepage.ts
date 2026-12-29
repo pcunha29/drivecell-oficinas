@@ -14,7 +14,7 @@ export const hero = {
 
 /**
  * A história de um carro: o Golf do Roberto, da chamada ao pagamento.
- * Os dados são os da oficina de exemplo (Oficina Ferreira & Filhos), para bater certo com a demonstração.
+ * Os dados são os da oficina de exemplo (Oficina Ferreira & Filhos), para bater certo com o que se vê em /exemplo.
  */
 export const storyCar = { plate: "AA-12-BC", model: "Volkswagen Golf" };
 
@@ -183,7 +183,7 @@ export const faqs = [
   },
   {
     q: "Como começo?",
-    a: `Marcas uma demonstração connosco. Se fizer sentido, configuramos a tua oficina e tens ${PRICING.trialDays} dias para experimentar. Se não continuares, deixas de poder alterar, mas podes ver tudo e não perdes nada.`,
+    a: `Pedes os ${PRICING.trialDays} dias grátis por WhatsApp ou email. Criamos a conta da tua oficina e ensinamos a equipa, e os ${PRICING.trialDays} dias só começam a contar nesse dia. No fim, só continuas se quiseres. Se não continuares, deixas de poder alterar, mas podes ver tudo e não perdes nada.`,
   },
   {
     q: "Os dados são meus?",

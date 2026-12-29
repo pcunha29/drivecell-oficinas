@@ -28,7 +28,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_LABEL,
-  DEMO_WHATSAPP_TEXT,
+  SHOW_WHATSAPP_TEXT,
   SOCIAL_LINKS,
   whatsappUrl,
 } from "@/lib/contact";
@@ -120,7 +120,7 @@ const heroFacts: [string, React.ReactNode][] = [
       key="telefone"
       channel="whatsapp"
       origin="hero"
-      href={whatsappUrl(DEMO_WHATSAPP_TEXT)}
+      href={whatsappUrl(SHOW_WHATSAPP_TEXT)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`WhatsApp ${CONTACT_PHONE_LABEL}`}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { DemoButton } from "@/components/marketing/demo-button";
-import { TRIAL_WHATSAPP_TEXT } from "@/lib/contact";
+import { EXAMPLE_WHATSAPP_TEXT } from "@/lib/contact";
 import { EXAMPLE_PATH } from "@/lib/example/mode";
 import { pageContainer } from "@/lib/layout";
 import { PRICING } from "@/lib/pricing";
@@ -32,7 +32,7 @@ export function ExampleBanner() {
     .split("/")[0];
   const text = (
     <>
-      <strong className="font-semibold text-white">Oficina de exemplo.</strong> Mexe à vontade, nada fica guardado.{" "}
+      <strong className="font-semibold text-white">Oficina de exemplo.</strong> Mexe à vontade: ao recarregar a página, volta tudo ao início.{" "}
       {HINTS[screen] ?? HINTS[""]}
     </>
   );
@@ -49,7 +49,7 @@ export function ExampleBanner() {
             <DemoButton
               origin="exemplo"
               label={`Pedir ${PRICING.trialDays} dias grátis`}
-              message={TRIAL_WHATSAPP_TEXT}
+              message={EXAMPLE_WHATSAPP_TEXT}
               className={cn(pill, "bg-accent-soft text-night hover:bg-white")}
             />
           </div>
