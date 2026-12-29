@@ -10,12 +10,12 @@ import { PageHero } from "@/components/marketing/page-hero";
 import { PriceTable } from "@/components/marketing/price-table";
 import {
   botao,
-  botaoContorno,
   botaoDourado,
   botaoGrande,
   coluna,
   entreSeccoes,
   h2,
+  h3,
   ligacao,
   metades,
   pequeno,
@@ -173,9 +173,13 @@ export default function LandingPage() {
         </h2>
         <p className={cn(texto, "mt-4 max-w-[36em]")}>{video.lead}</p>
         <VideoSteps steps={videoSteps} className="mt-8 md:mt-12" />
-        <div className="mt-10 flex flex-col items-start gap-5 md:mt-14">
-          <p className={texto}>{video.exampleLead}</p>
-          <ExampleLink origin="videos" className={cn(botaoContorno, botaoGrande)}>
+        {/* No computador ocupa a linha toda: texto na 1.ª coluna, botão encostado à margem direita. */}
+        <div className="mt-10 flex flex-col gap-6 border-t border-line pt-8 md:mt-14 md:flex-row md:items-center md:justify-between md:gap-10 md:pt-10">
+          <div>
+            <h3 className={h3}>{video.exampleTitle}</h3>
+            <p className={cn(texto, "mt-2")}>{video.exampleLead}</p>
+          </div>
+          <ExampleLink origin="videos" className={cn(botao, botaoGrande, "shrink-0")}>
             {video.exampleButton}
           </ExampleLink>
         </div>

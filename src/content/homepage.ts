@@ -96,7 +96,8 @@ export const storyCardRows = [
 export const video = {
   title: "O programa, tal como é",
   lead: "Gravado no DriveCell, com outros carros da oficina de exemplo.",
-  exampleLead: "Preferes mexer tu? Abre a mesma oficina, sem criar conta.",
+  exampleTitle: "Preferes mexer tu?",
+  exampleLead: "Abre a mesma oficina, sem criar conta.",
   exampleButton: "Abrir a oficina de exemplo",
 };
 
