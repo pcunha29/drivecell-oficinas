@@ -6,6 +6,13 @@ export const CONTACT_EMAIL = "geral@drivecell.pt";
 /** Formato internacional sem espaços nem "+", como o wa.me exige (ex. 351912345678). */
 export const CONTACT_PHONE = "+351913614963";
 
+/** O número como se lê em Portugal: "913 614 963" (com espaços que não partem a linha). */
+export const CONTACT_PHONE_LABEL = CONTACT_PHONE.replace(/^\+351/, "").replace(/(\d{3})(?=\d)/g, "$1\u00A0");
+
+/** Mensagem e assunto de um pedido de demonstração. */
+export const DEMO_WHATSAPP_TEXT = "Olá! Gostava de marcar uma demonstração do DriveCell Oficinas.";
+export const DEMO_EMAIL_SUBJECT = "Demonstração DriveCell Oficinas";
+
 export function whatsappUrl(text?: string): string {
   const base = `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
@@ -18,7 +25,8 @@ export function mailtoUrl(subject?: string): string {
 
 /**
  * Etiqueta curta para a mensagem/assunto de um pedido de demonstração, para quem responde
- * saber de onde veio o contacto: "Google · preços", "site · página inicial".
+ * saber de onde veio o contacto: "Google, preços", "site, página inicial". Sem nada a acrescentar
+ * (visita direta numa página sem nome próprio), fica só "site".
  * `fonte` vem da atribuição da visita (utm_source ou domínio de origem; "direto" se nenhum).
  */
 export function demoContactTag(fonte: string, pathname: string): string {
@@ -41,7 +49,8 @@ export function demoContactTag(fonte: string, pathname: string): string {
     "/modelos/ordem-de-reparacao": "ordem de reparação",
     "/modelos/orcamento-oficina": "orçamento",
   };
-  return `${source} · ${place[pathname] ?? "site"}`;
+  const page = place[pathname] ?? "site";
+  return page === source ? source : `${source}, ${page}`;
 }
 
 /**

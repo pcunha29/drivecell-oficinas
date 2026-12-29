@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/marketing/container";
-import { PricingIncluded } from "@/components/marketing/pricing-included";
-import { PricingToggle } from "@/components/marketing/pricing-toggle";
-import { INVOICING_NOTE, PRICE_LABEL, PRICING, YEARLY_FREE_LABEL } from "@/lib/pricing";
+import { ContactSection } from "@/components/marketing/contact-section";
+import { DemoButton } from "@/components/marketing/demo-button";
+import { FaqSection } from "@/components/marketing/faq-section";
+import { PageHero } from "@/components/marketing/page-hero";
+import { PriceTable } from "@/components/marketing/price-table";
+import { StepList } from "@/components/marketing/step-list";
+import { botao, botaoGrande, coluna, entreSeccoes, h2, metades } from "@/components/marketing/styles";
+import { INVOICING_NOTE, PRICE_LABEL, PRICING, SETUP_NOTE, TRIAL_NOTE, YEARLY_FREE_LABEL } from "@/lib/pricing";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Preços do software para oficinas",
@@ -11,19 +16,30 @@ export const metadata: Metadata = {
     `Um preço, tudo incluído: ${PRICE_LABEL.monthly} por mês ou ${PRICE_LABEL.yearly} por ano, IVA incluído. Pede uma demonstração do DriveCell Oficinas: configuramos a tua oficina e cancelas quando quiseres.`,
 };
 
+const INCLUDED = [
+  "Ordens de reparação, clientes e viaturas sem limite",
+  "Quadro de ordens com arrastar e largar",
+  "Agenda de marcações, com as chegadas previstas das ordens",
+  "Peças e mão de obra em cada ordem",
+  "Controlo do que está pago e por pagar",
+  "Faturação por mês e por ano, com margem opcional",
+  "Computador, tablet e telemóvel",
+  "Exportação de todos os dados",
+  "Alojamento na UE com cópias de segurança diárias",
+  "Conta criada por nós e formação inicial da equipa",
+  "Suporte por email e WhatsApp",
+] as const;
+
 const START_STEPS = [
   {
-    step: "01",
     title: "Demonstração",
     text: "Marcas uma conversa connosco e mostramos a app com os dados de uma oficina de exemplo.",
   },
   {
-    step: "02",
     title: "Configuramos a oficina",
     text: "Criamos a conta da tua oficina e ensinamos a equipa a usar a app. Se quiseres, passamos para lá os clientes e viaturas que já tens.",
   },
   {
-    step: "03",
     title: "Experimentas e decides",
     text: `Usas a app ${PRICING.trialDays} dias com os dados da tua oficina, sem cartão. Se não continuares, a conta passa a só-leitura e os dados ficam guardados.`,
   },
@@ -59,87 +75,53 @@ const FAQ = [
 export default function PrecosPage() {
   return (
     <>
-      <section aria-labelledby="precos-titulo">
-        <Container>
-          <div className="flex flex-col items-center gap-6 pt-16 text-center lg:pt-24">
-            <span className="eyebrow">Preços</span>
-            <h1
-              id="precos-titulo"
-              className="display-serif text-display-xl m-0 leading-none"
-            >
-              Um preço. <em className="text-accent">Sem letras pequenas.</em>
-            </h1>
-            <p className="m-0 max-w-[620px] text-[17px] leading-[1.55] text-ink-2 sm:text-[19px]">
-              Tudo incluído, IVA incluído. Marcas uma demonstração, nós configuramos
-              a oficina e só depois decides.
+      <PageHero
+        title="Um preço, sem letras pequenas"
+        lead="Tudo incluído, IVA incluído. Marcas uma demonstração, nós configuramos a oficina e só depois decides."
+      />
+
+      {/* Preço */}
+      <section aria-labelledby="t-planos" className="bg-accent-soft">
+        <div className={cn(coluna, metades, "grid gap-10 py-16 md:py-24")}>
+          <h2 id="t-planos" className="sr-only">
+            Mensal ou anual
+          </h2>
+          <PriceTable detailed />
+          <div className="flex flex-col items-start gap-4 text-[18px] leading-[1.6]">
+            <p className="m-0">
+              <strong className="font-semibold">{TRIAL_NOTE}</strong> {SETUP_NOTE}
             </p>
+            <p className="m-0">Sem fidelização: cancelas quando quiseres.</p>
+            <DemoButton origin="precos" className={cn(botao, botaoGrande, "mt-4")} />
           </div>
-          <PricingToggle aside={<PricingIncluded />} />
-        </Container>
+        </div>
       </section>
 
-      <section
-        aria-labelledby="comecar-titulo"
-        className="border-t border-line"
-      >
-        <Container>
-          <div className="flex flex-col gap-10 py-16 lg:gap-12 lg:py-24">
-            <div className="flex flex-col gap-4">
-              <span className="eyebrow">Como começamos</span>
-              <h2
-                id="comecar-titulo"
-                className="display-serif text-display-md m-0 leading-[1.05]"
-              >
-                Nós tratamos da configuração.
-              </h2>
-            </div>
-            <ol className="m-0 grid list-none grid-cols-1 gap-10 p-0 md:grid-cols-3 md:gap-6">
-              {START_STEPS.map((step) => (
-                <li
-                  key={step.step}
-                  className="flex flex-col gap-3 border-t-2 border-ink pt-6"
-                >
-                  <span className="font-mono text-[13px] text-accent">
-                    {step.step}
-                  </span>
-                  <h3 className="m-0 text-[22px] font-semibold">{step.title}</h3>
-                  <p className="m-0 text-base leading-[1.6] text-ink-2">
-                    {step.text}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
+      {/* O que está incluído */}
+      <section aria-labelledby="t-incluido" className={cn(coluna, metades, entreSeccoes, "grid gap-y-8")}>
+        <h2 id="t-incluido" className={h2}>
+          Está tudo incluído
+        </h2>
+        <ul className="m-0 list-none border-t border-night/20 p-0 lg:mt-2">
+          {INCLUDED.map((item) => (
+            <li key={item} className="border-b border-night/20 py-3.5 text-[18px] leading-[1.5]">
+              {item}
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section
-        aria-labelledby="pagamentos-titulo"
-        className="border-t border-line"
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-10 py-16 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0 lg:py-24">
-            <div className="lg:col-span-4">
-              <h2
-                id="pagamentos-titulo"
-                className="display-serif m-0 text-[36px] leading-[1.05] lg:text-[48px]"
-              >
-                Pagamentos e cancelamento.
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-              {FAQ.map((item) => (
-                <div key={item.q} className="flex flex-col gap-2">
-                  <h3 className="m-0 text-lg font-semibold">{item.q}</h3>
-                  <p className="m-0 text-[15px] leading-[1.6] text-ink-2">
-                    {item.a}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
+      {/* Como começamos */}
+      <section aria-labelledby="t-comecar" className={cn(coluna, entreSeccoes)}>
+        <h2 id="t-comecar" className={h2}>
+          Nós tratamos da configuração
+        </h2>
+        <StepList steps={START_STEPS} className="mt-8 md:mt-12" />
       </section>
+
+      <FaqSection id="pagamentos" title="Pagamentos e cancelamento" items={FAQ} />
+
+      <ContactSection />
     </>
   );
 }

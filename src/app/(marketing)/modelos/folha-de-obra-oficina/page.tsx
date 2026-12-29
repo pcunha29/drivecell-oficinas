@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ligacaoTexto } from "@/components/marketing/styles";
 import { TemplateLanding, templateMetadata } from "@/components/marketing/template-landing";
 import { modelo } from "@/content/modelos";
 
@@ -15,8 +16,7 @@ export default function FolhaDeObraPage() {
   return (
     <TemplateLanding
       modelo={m}
-      titleStart="Folha de obra para oficina,"
-      titleEm="pronta a imprimir."
+      title="Folha de obra para oficina, pronta a imprimir"
       intro="A folha de obra, também chamada ficha de trabalho ou ordem de reparação, é onde fica escrito o que o cliente pediu, o que foi feito, as peças e as horas. Descarregue o modelo e comece a usá-lo amanhã."
       imageAlt="Exemplo de folha de obra preenchida à mão: cliente, viatura, pedido, mão de obra, peças e totais"
       downloads={{
@@ -24,7 +24,7 @@ export default function FolhaDeObraPage() {
         xlsx: { title: "Para o computador", text: "Soma as linhas, o IVA e o total." },
         docx: { title: "Com o nome da oficina", text: "Edite, ponha o logótipo e imprima." },
       }}
-      fieldsHeading="Oito coisas que não podem faltar numa folha de obra."
+      fieldsHeading="Oito coisas que não podem faltar numa folha de obra"
       fields={[
         {
           title: "Número e datas",
@@ -53,7 +53,7 @@ export default function FolhaDeObraPage() {
           text: "O valor aprovado e até onde pode ir sem ligar. Com a assinatura do cliente, fica claro o que foi combinado.",
         },
       ]}
-      stepsHeading="Como usar a folha de obra."
+      stepsHeading="Como usar a folha de obra"
       steps={[
         {
           title: "Na receção",
@@ -68,18 +68,17 @@ export default function FolhaDeObraPage() {
       ]}
       note={
         <p className="m-0">
-          <strong className="font-semibold text-ink">A folha de obra não é uma fatura.</strong> É um documento
+          <strong className="font-semibold text-night">A folha de obra não é uma fatura.</strong> É um documento
           interno da oficina. A fatura ao cliente tem de ser emitida num programa de faturação certificado. Para
           combinar o trabalho com o cliente à entrada, use a{" "}
-          <Link href="/modelos/ordem-de-reparacao" className="text-accent underline underline-offset-2">
+          <Link href="/modelos/ordem-de-reparacao" className={ligacaoTexto}>
             ordem de reparação
           </Link>
           .
         </p>
       }
       pitch={{
-        heading: "A mesma folha de obra,",
-        headingEm: "no telemóvel.",
+        heading: "A mesma folha de obra, no telemóvel",
         text: "O papel funciona até ao dia em que precisa de saber que carros estão prontos, o que falta cobrar ou o que se fez naquele carro há dois anos. O DriveCell Oficinas guarda tudo isso por si, no computador da receção ou no telemóvel.",
         whatsapp: "Olá! Vi a folha de obra no site e gostava de experimentar o DriveCell.",
       }}

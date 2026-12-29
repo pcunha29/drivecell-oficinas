@@ -1,66 +1,73 @@
 import Link from "next/link";
-import { mailtoUrl, SOCIAL_LINKS, whatsappUrl } from "@/lib/contact";
-import { FacebookIcon, InstagramIcon } from "./contact-icons";
-import { siteContainer } from "./container";
 import { DrivecellLogo } from "@/components/brand/drivecell-logo";
+import { SOCIAL_LINKS } from "@/lib/contact";
+import { cn } from "@/lib/utils";
+import { FacebookIcon, InstagramIcon } from "./contact-icons";
+import { coluna, metades } from "./styles";
 
-const footerLink = "inline-flex min-h-11 items-center transition-colors hover:text-accent md:min-h-0";
-const socialLink =
-  "inline-flex size-11 items-center justify-center rounded-md transition-colors hover:text-accent md:size-9";
+const COMPANY = ["Flachbau Unipessoal, Lda", "NIF 518094650", "Portugal"];
+
+const LINKS = [
+  { href: "/modelos", label: "Modelos grátis" },
+  { href: "/termos", label: "Termos" },
+  { href: "/termos#privacidade", label: "Privacidade" },
+];
 
 const SOCIALS = [
   { href: SOCIAL_LINKS.instagram, label: "DriveCell no Instagram", Icon: InstagramIcon },
   { href: SOCIAL_LINKS.facebook, label: "DriveCell no Facebook", Icon: FacebookIcon },
 ];
 
+/** Rodapé em duas linhas, no mesmo azul-marinho do bloco de contacto que normalmente o antecede. */
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-line text-sm text-ink-muted">
-      <div
-        className={`${siteContainer} flex flex-col items-start justify-between gap-8 py-12 md:flex-row`}
-      >
-        <div className="flex flex-col gap-2">
-          <DrivecellLogo height={22} />
-          <span>Flachbau Unipessoal, Lda · NIF 518094650 · Portugal</span>
-          <ul className="-ml-2.5 mt-1 flex items-center gap-1 md:-ml-2" aria-label="Redes sociais">
-            {SOCIALS.map(({ href, label, Icon }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className={socialLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  title={label}
-                >
-                  <Icon />
-                </a>
-              </li>
-            ))}
-          </ul>
+    <footer className="bg-night text-[16px] leading-[1.6] text-on-dark-2">
+      <div className={cn(coluna, "pt-4 pb-8")}>
+        <div className={cn(metades, "relative grid gap-y-3")}>
+          <div>
+            <div className="flex min-h-12 items-center">
+              <DrivecellLogo variant="white" height={20} />
+            </div>
+            {/* Separados por espaço, sem pontos. No telemóvel, a empresa fica numa linha e o resto na seguinte. */}
+            <p className="m-0 flex flex-wrap gap-x-5">
+              {COMPANY.map((item) => (
+                <span key={item} className="max-md:first:basis-full">
+                  {item}
+                </span>
+              ))}
+            </p>
+          </div>
+          <div className="flex items-start justify-between">
+            <nav aria-label="Rodapé">
+              <ul className="m-0 flex list-none flex-wrap gap-x-6 p-0">
+                {LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-flex min-h-12 items-center underline-offset-[6px] hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            {/* Até 1024 px os ícones sobem para a linha do logótipo. */}
+            <ul aria-label="Redes sociais" className="m-0 -mr-3.5 flex list-none p-0 max-lg:absolute max-lg:top-0 max-lg:right-0">
+              {SOCIALS.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex size-12 items-center justify-center transition-colors hover:text-white [&_svg]:size-5"
+                  >
+                    <Icon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <nav className="flex flex-wrap gap-x-7 gap-y-3" aria-label="Rodapé">
-          <Link href="/modelos" className={footerLink}>
-            Modelos grátis
-          </Link>
-          <Link href="/termos" className={footerLink}>
-            Termos
-          </Link>
-          <Link href="/termos#privacidade" className={footerLink}>
-            Privacidade
-          </Link>
-          <a href={mailtoUrl()} className={footerLink}>
-            Contacto
-          </a>
-          <a
-            href={whatsappUrl()}
-            className={footerLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp
-          </a>
-        </nav>
       </div>
     </footer>
   );

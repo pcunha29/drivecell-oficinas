@@ -4,10 +4,13 @@ import { track } from "@vercel/analytics";
 import { demoContactTag, withContactTag } from "@/lib/contact";
 
 /** De onde veio o pedido de demonstração (para comparar no painel da Vercel). */
-export type DemoOrigin = "cabecalho" | "bloco-contacto" | "entrar" | "modelos";
+export type DemoOrigin = DemoCtaOrigin | "bloco-contacto" | "entrar" | "modelos";
 export type DemoChannel = "whatsapp" | "email";
-/** Botões "Pedir demonstração" que levam à secção de contacto (ainda não é o pedido). */
-export type DemoCtaOrigin = "hero" | "precos";
+/**
+ * Botões "Pedir demonstração". No computador levam à secção de contacto (cta_demonstracao, ainda não é o
+ * pedido); no telemóvel abrem logo o WhatsApp e contam como pedido (pedido_demonstracao), com a mesma origem.
+ */
+export type DemoCtaOrigin = "cabecalho" | "hero" | "precos" | "perguntas";
 
 /**
  * Eventos de conversão (Vercel Web Analytics, sem cookies).
@@ -34,7 +37,7 @@ export function trackDemoCta(origin: DemoCtaOrigin) {
 }
 
 /**
- * No clique num link de contacto (wa.me/mailto): acrescenta a etiqueta "fonte · página"
+ * No clique num link de contacto (wa.me/mailto): acrescenta a etiqueta "fonte, página"
  * à mensagem/assunto, a partir do href original (cliques repetidos não acumulam).
  */
 export function tagContactLink(link: HTMLAnchorElement) {

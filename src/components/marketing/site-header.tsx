@@ -1,67 +1,44 @@
 import Link from "next/link";
-import { buttonClasses } from "./button-link";
-import { siteContainer } from "./container";
-import { ContactMenu } from "./contact-menu";
-import { MobileMenu } from "./mobile-menu";
 import { DrivecellLogo } from "@/components/brand/drivecell-logo";
+import { cn } from "@/lib/utils";
+import { DemoButton } from "./demo-button";
+import { MobileMenu, SiteNav } from "./site-nav";
+import { botaoDourado, coluna } from "./styles";
 
-const navLink = "min-h-11 items-center transition-colors hover:text-accent";
-
-export function SiteHeader() {
+function HeaderBar({ children, className }: { children?: React.ReactNode; className?: string }) {
   return (
-    <header className="relative border-b border-line">
-      <div
-        className={`${siteContainer} flex h-[72px] items-center justify-between gap-4 md:h-[88px]`}
-      >
-        <Link
-          href="/"
-          className="flex min-h-11 shrink-0 items-center text-ink"
-          aria-label="DriveCell Oficinas - início"
-        >
-          <DrivecellLogo
-            height={26}
-            product
-            priority
-            heightClassName="h-[18px] sm:h-[22px] md:h-[26px]"
-            productClassName="hidden sm:inline"
-          />
+    <header className={cn("z-40 bg-night text-white", className)}>
+      <div className={cn(coluna, "flex h-16 items-center justify-between gap-3 lg:h-20")}>
+        <Link href="/" aria-label="DriveCell Oficinas, início" className="inline-flex min-h-12 shrink-0 items-center">
+          <DrivecellLogo variant="white" height={24} priority heightClassName="h-[16px] md:h-[22px]" />
         </Link>
-
-        <div className="flex items-center gap-2 text-[15px] text-ink sm:gap-5 lg:gap-9">
-          <nav
-            className="hidden items-center gap-5 md:flex lg:gap-9"
-            aria-label="Principal"
-          >
-            <Link href="/#funcionalidades" className={`${navLink} inline-flex`}>
-              Funcionalidades
-            </Link>
-            <Link href="/precos" className={`${navLink} inline-flex`}>
-              Preços
-            </Link>
-            <Link href="/#perguntas" className={`${navLink} inline-flex`}>
-              Perguntas
-            </Link>
-            <Link href="/entrar" className={`${navLink} inline-flex`}>
-              Entrar
-            </Link>
-          </nav>
-          <ContactMenu
-            label={
-              <>
-                <span className="sm:hidden">Demonstração</span>
-                <span className="hidden sm:inline">Pedir demonstração</span>
-              </>
-            }
-            triggerClassName={buttonClasses(
-              "primary",
-              "sm",
-              "gap-1.5 px-3.5 sm:px-[18px]",
-            )}
-            origin="cabecalho"
-          />
-          <MobileMenu />
-        </div>
+        {children}
       </div>
     </header>
   );
+}
+
+/** Logótipo, quatro links e o botão. No telemóvel fica preso em cima e os links vão para o menu. */
+export function SiteHeader() {
+  return (
+    <HeaderBar className="max-lg:sticky max-lg:top-0">
+      <div className="flex items-center gap-1 text-[16px] lg:gap-8">
+        <SiteNav />
+        <DemoButton
+          origin="cabecalho"
+          short
+          className={cn(
+            botaoDourado,
+            "min-h-11 px-3.5 text-[15px] whitespace-nowrap max-[389px]:px-2.5 max-[359px]:hidden md:text-[16px] lg:min-h-12 lg:px-5",
+          )}
+        />
+        <MobileMenu />
+      </div>
+    </HeaderBar>
+  );
+}
+
+/** Só o logótipo: páginas da conta, onde sair a meio não ajuda. */
+export function AccountHeader() {
+  return <HeaderBar />;
 }

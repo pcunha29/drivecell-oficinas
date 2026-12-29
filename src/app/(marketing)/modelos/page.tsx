@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/marketing/button-link";
-import { Container } from "@/components/marketing/container";
+import { PageHero } from "@/components/marketing/page-hero";
+import { coluna, h2, h3, texto } from "@/components/marketing/styles";
 import { MODELOS } from "@/content/modelos";
 import { SITE_NAME } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const title = "Modelos grátis para oficinas (PDF, Excel e Word)";
 const description =
@@ -27,42 +28,37 @@ export const metadata: Metadata = {
 
 export default function ModelosPage() {
   return (
-    <Container className="flex flex-col gap-12 pt-14 pb-20 md:gap-16 md:pt-20 md:pb-28">
-      <div className="flex max-w-[720px] flex-col gap-6">
-        <span className="eyebrow">Modelos grátis</span>
-        <h1 className="display-serif m-0 text-display-lg">
-          Modelos para a oficina, <em className="text-accent">prontos a imprimir.</em>
-        </h1>
-        <p className="m-0 text-lg leading-[1.55] text-ink-2">
-          Folha de obra, ordem de reparação e orçamento, em PDF para imprimir, em Excel com as contas feitas e em
-          Word para pôr o nome da oficina. Grátis e sem registo.
-        </p>
-      </div>
-      <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3">
-        {MODELOS.map((m) => (
-          <li key={m.id}>
-            <Link
-              href={m.path}
-              className="group flex h-full flex-col gap-5 rounded-[6px] border border-line bg-paper-card p-5 transition-colors hover:border-night"
-            >
-              <Image
-                src={m.image.src}
-                alt=""
-                width={m.image.width}
-                height={m.image.height}
-                sizes="(min-width: 768px) 30vw, 100vw"
-                className="h-auto w-full rounded-[3px] border border-line"
-              />
-              <span className="flex items-center justify-between text-xl font-semibold">
-                {m.name}
-                <ArrowRightIcon className="text-accent transition-transform group-hover:translate-x-1" />
-              </span>
-              <span className="text-[15px] leading-[1.55] text-ink-2">{m.summary}</span>
-              <span className="mt-auto font-mono text-[13px] text-ink-muted">PDF · Excel · Word</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Container>
+    <>
+      <PageHero
+        title="Modelos para a oficina, prontos a imprimir"
+        lead="Folha de obra, ordem de reparação e orçamento, em PDF para imprimir, em Excel com as contas feitas e em Word para pôr o nome da oficina. Grátis e sem registo."
+      />
+      <section aria-labelledby="t-modelos" className={cn(coluna, "my-16 grid gap-y-8 md:my-28 lg:grid-cols-4 lg:gap-x-10")}>
+        <h2 id="t-modelos" className={h2}>
+          Escolha o modelo
+        </h2>
+        {/* No computador, uma folha por coluna a partir da 2.ª; no telemóvel, folha pequena à esquerda e texto à direita. */}
+        <ul className="m-0 grid list-none gap-x-10 border-night/20 p-0 max-md:border-t md:grid-cols-3 lg:col-span-3 lg:mt-2">
+          {MODELOS.map((m) => (
+            <li key={m.id} className="border-night/20 max-md:border-b">
+              <Link href={m.path} className="group grid grid-cols-[104px_minmax(0,1fr)] gap-x-5 max-md:py-6 md:block">
+                <Image
+                  src={m.image.src}
+                  alt=""
+                  width={m.image.width}
+                  height={m.image.height}
+                  sizes="(min-width: 768px) 244px, 104px"
+                  className="h-auto w-full border border-line transition-colors group-hover:border-night"
+                />
+                <span className="block md:mt-5">
+                  <span className={cn(h3, "block decoration-1 underline-offset-[6px] group-hover:underline")}>{m.name}</span>
+                  <span className={cn(texto, "mt-2 block")}>{m.summary}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }
