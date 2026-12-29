@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from "react";
+import { erroCampo, ligacaoTexto } from "@/components/marketing/styles";
 import { TERMS_VERSION } from "@/content/legal";
 
 type Props = InputHTMLAttributes<HTMLInputElement> & {
@@ -16,12 +17,12 @@ export function TermsCheckbox({ error, id = "terms", ...input }: Props) {
           type="checkbox"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-night"
+          className="mt-px size-6 shrink-0 cursor-pointer accent-night"
           {...input}
         />
-        <label htmlFor={id} className="cursor-pointer text-[14px] leading-[1.55] text-ink-2">
+        <label htmlFor={id} className="cursor-pointer text-[16px] leading-[1.6] text-ink-2">
           Li e aceito os{" "}
-          <a href="/termos" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-2 hover:text-accent">
+          <a href="/termos" target="_blank" rel="noopener noreferrer" className={ligacaoTexto}>
             Termos de utilização
           </a>{" "}
           e a{" "}
@@ -29,15 +30,15 @@ export function TermsCheckbox({ error, id = "terms", ...input }: Props) {
             href="/termos#privacidade"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-ink underline underline-offset-2 hover:text-accent"
+            className={ligacaoTexto}
           >
             Política de privacidade
           </a>{" "}
-          <span className="whitespace-nowrap text-ink-muted">(versão {TERMS_VERSION})</span>.
+          <span className="whitespace-nowrap">(versão {TERMS_VERSION})</span>.
         </label>
       </div>
       {error ? (
-        <p id={errorId} className="m-0 text-[13px] text-danger">
+        <p id={errorId} className={erroCampo}>
           {error}
         </p>
       ) : null}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AuthSplit } from "@/components/auth/auth-split";
 import { SetPasswordForm } from "@/components/auth/set-password-form";
 import { createClient } from "@/lib/supabase/server";
 import { hasAcceptedCurrentTerms } from "@/lib/terms";
@@ -26,18 +25,5 @@ export default async function DefinirPalavraPassePage() {
   // Convidados pelo admin nunca aceitaram os termos: pede-se aqui, no primeiro acesso.
   const needsTerms = !(await hasAcceptedCurrentTerms(supabase, user.id));
 
-  return (
-    <AuthSplit
-      headline={
-        <>
-          Falta só
-          <br />
-          <em className="text-accent-soft">a palavra-passe.</em>
-        </>
-      }
-      asideFooter={<p className="m-0 font-mono text-[12px] text-on-dark-3">Dados alojados na União Europeia</p>}
-    >
-      <SetPasswordForm email={user.email ?? ""} needsTerms={needsTerms} />
-    </AuthSplit>
-  );
+  return <SetPasswordForm email={user.email ?? ""} needsTerms={needsTerms} />;
 }

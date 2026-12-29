@@ -86,7 +86,7 @@ export function Turnstile({ onToken, resetKey = 0 }: TurnstileProps) {
         strategy="afterInteractive"
         onReady={renderWidget}
       />
-      <div ref={containerRef} className="flex min-h-[66px] items-center justify-center" />
+      <div ref={containerRef} className="flex min-h-[66px] items-center max-[340px]:-mx-2.5" />
     </>
   );
 }

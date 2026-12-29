@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { AuthSplit } from "@/components/auth/auth-split";
 import { ConfirmAccessForm } from "@/components/auth/confirm-access-form";
+import { SiteShell } from "@/components/marketing/site-shell";
 import { isOtpType } from "@/lib/auth-confirm";
 import { safeNextPath } from "@/lib/safe-next-path";
 
@@ -33,18 +33,8 @@ export default async function ContinuarPage({
   const valid = Boolean(tokenHash) && isOtpType(type);
 
   return (
-    <div className="min-h-dvh bg-paper text-ink">
-      <AuthSplit
-        headline={
-          <>
-            Falta só
-            <br />
-            <em className="text-accent-soft">um clique.</em>
-          </>
-        }
-      >
-        <ConfirmAccessForm tokenHash={tokenHash} type={type} next={next} hasToken={valid} />
-      </AuthSplit>
-    </div>
+    <SiteShell account>
+      <ConfirmAccessForm tokenHash={tokenHash} type={type} next={next} hasToken={valid} />
+    </SiteShell>
   );
 }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { AuthSplit } from "@/components/auth/auth-split";
 import { LoginForm } from "@/components/auth/login-form";
-import { ContactMenu } from "@/components/marketing/contact-menu";
-import { HeroBoard } from "@/components/marketing/hero-board";
+import { h3, ligacao, texto } from "@/components/marketing/styles";
+import { TrackedContactLink } from "@/components/marketing/tracked-contact-link";
+import { CONTACT_EMAIL, CONTACT_PHONE_LABEL, DEMO_EMAIL_SUBJECT, DEMO_WHATSAPP_TEXT, mailtoUrl, whatsappUrl } from "@/lib/contact";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Entrar",
@@ -29,48 +30,32 @@ export default async function EntrarPage({
   const initialError = errorKey ? ERROR_MESSAGES[errorKey] : undefined;
   const next = firstParam(params.next);
 
+  return <LoginForm next={next} initialError={initialError} help={<NoAccountHelp />} />;
+}
+
+/** Não há registo: as contas são criadas por nós, depois de uma demonstração. */
+function NoAccountHelp() {
   return (
-    <AuthSplit
-      headline={
-        <>
-          Bem-vindo de volta.
-          <br />
-          <em className="text-accent-soft">A oficina aguarda por ti.</em>
-        </>
-      }
-      aside={
-        <div className="max-w-[560px]">
-          <HeroBoard tone="dark" />
-        </div>
-      }
-      mobileAside={
-        <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Exemplo do quadro de ordens">
-          {[
-            { label: "Em espera", n: 2, active: false },
-            { label: "Em curso", n: 1, active: true },
-            { label: "Entregue", n: 1, active: false },
-          ].map((c) => (
-            <li
-              key={c.label}
-              className={`flex items-center gap-2 rounded-[4px] border px-2.5 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase ${
-                c.active ? "border-accent-soft text-accent-soft" : "border-night-line text-on-dark-2"
-              }`}
-            >
-              {c.label}
-              <span className={c.active ? "text-on-dark" : "text-on-dark-3"}>{c.n}</span>
-            </li>
-          ))}
-        </ul>
-      }
-      asideFooter={<p className="m-0 font-mono text-[12px] text-on-dark-3">Dados alojados na União Europeia</p>}
-      topRight={
-        <>
-          <span>Ainda não tens conta?</span>
-          <ContactMenu />
-        </>
-      }
-    >
-      <LoginForm next={next} initialError={initialError} />
-    </AuthSplit>
+    <>
+      <h2 className={h3}>Ainda não tens conta?</h2>
+      <p className={cn(texto, "mt-2 max-w-[33em]")}>
+        As contas são criadas por nós, depois de uma demonstração. Fala connosco e marcamos uma.
+      </p>
+      <p className="m-0 mt-2 flex flex-col items-start text-[18px]">
+        <TrackedContactLink
+          channel="whatsapp"
+          origin="entrar"
+          href={whatsappUrl(DEMO_WHATSAPP_TEXT)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={ligacao}
+        >
+          WhatsApp {CONTACT_PHONE_LABEL}
+        </TrackedContactLink>
+        <TrackedContactLink channel="email" origin="entrar" href={mailtoUrl(DEMO_EMAIL_SUBJECT)} className={ligacao}>
+          {CONTACT_EMAIL}
+        </TrackedContactLink>
+      </p>
+    </>
   );
 }
