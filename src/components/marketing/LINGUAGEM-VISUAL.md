@@ -46,6 +46,7 @@ Os títulos não levam ponto final.
 
 - `SiteShell` dá cabeçalho, conteúdo e rodapé; `SiteShell account` só tem o logótipo no cabeçalho.
 - `PageHero` para o bloco azul do topo; `AuthPage` (em `components/auth`) para título à esquerda e formulário à direita.
+- Uma página nova do site vai para `src/app/(marketing)/`. O 404 também lá está, com a rota `[...endereco]`: um `not-found.tsx` na raiz punha a app e o admin a carregar a Bitter.
 - Já existem: `PriceTable`, `FaqSection`, `StepList`, `ContactSection`, `CarCard`, `LicensePlate`, `VideoSteps`.
 
 ## O que não usamos

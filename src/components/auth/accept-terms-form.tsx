@@ -71,6 +71,7 @@ export function AcceptTermsForm({ email, isUpdate }: { email: string; isUpdate: 
 
         <p className={texto}>
           Não queres continuar?{" "}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- termina a sessão, não é uma página: um <Link> podia pré-carregá-la */}
           <a href="/auth/signout" className={ligacaoTexto}>
             Terminar sessão
           </a>
