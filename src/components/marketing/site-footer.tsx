@@ -8,14 +8,14 @@ import { coluna, metades } from "./styles";
 const COMPANY = ["Flachbau Unipessoal, Lda", "NIF 518094650", "Portugal"];
 
 const LINKS = [
-  { href: "/modelos", label: "Modelos grátis" },
-  { href: "/termos", label: "Termos" },
-  { href: "/termos#privacidade", label: "Privacidade" },
+  { id: "modelos", href: "/modelos", label: "Modelos grátis" },
+  { id: "termos", href: "/termos", label: "Termos" },
+  { id: "privacidade", href: "/termos#privacidade", label: "Privacidade" },
 ];
 
 const SOCIALS = [
-  { href: SOCIAL_LINKS.instagram, label: "DriveCell no Instagram", Icon: InstagramIcon },
-  { href: SOCIAL_LINKS.facebook, label: "DriveCell no Facebook", Icon: FacebookIcon },
+  { id: "instagram", href: SOCIAL_LINKS.instagram, label: "DriveCell no Instagram", Icon: InstagramIcon },
+  { id: "facebook", href: SOCIAL_LINKS.facebook, label: "DriveCell no Facebook", Icon: FacebookIcon },
 ];
 
 /** Rodapé em duas linhas, no mesmo azul-marinho do bloco de contacto que normalmente o antecede. */
@@ -42,7 +42,11 @@ export function SiteFooter() {
               <ul className="m-0 flex list-none flex-wrap gap-x-6 p-0">
                 {LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="inline-flex min-h-12 items-center underline-offset-[6px] hover:underline">
+                    <Link
+                      href={link.href}
+                      data-clique={`rodape:${link.id}`}
+                      className="inline-flex min-h-12 items-center underline-offset-[6px] hover:underline"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -51,7 +55,7 @@ export function SiteFooter() {
             </nav>
             {/* Até 1024 px os ícones sobem para a linha do logótipo. */}
             <ul aria-label="Redes sociais" className="m-0 -mr-3.5 flex list-none p-0 max-lg:absolute max-lg:top-0 max-lg:right-0">
-              {SOCIALS.map(({ href, label, Icon }) => (
+              {SOCIALS.map(({ id, href, label, Icon }) => (
                 <li key={href}>
                   <a
                     href={href}
@@ -59,6 +63,7 @@ export function SiteFooter() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     title={label}
+                    data-clique={`rodape:${id}`}
                     className="inline-flex size-12 items-center justify-center transition-colors hover:text-white [&_svg]:size-5"
                   >
                     <Icon />

@@ -29,6 +29,7 @@ function TocLinks() {
         <li key={item.id}>
           <a
             href={`#${item.id}`}
+            data-clique={`indice:${item.id}`}
             className={cn(pequeno, "flex min-h-12 items-center decoration-1 underline-offset-[5px] hover:underline lg:min-h-11")}
           >
             {item.label}
@@ -56,7 +57,10 @@ export default function TermosPage() {
       {/* Índice na 1.ª coluna, texto a partir da 2.ª. */}
       <div className={cn(coluna, "my-12 grid gap-y-10 md:my-24 lg:grid-cols-4 lg:gap-x-10")}>
         <details className="group border-y border-night/20 lg:hidden">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-semibold [&::-webkit-details-marker]:hidden">
+          <summary
+            data-clique="indice:abrir"
+            className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-semibold [&::-webkit-details-marker]:hidden"
+          >
             Índice
             <svg
               width="22"

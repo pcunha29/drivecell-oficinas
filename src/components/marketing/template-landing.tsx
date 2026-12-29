@@ -200,14 +200,14 @@ export function TemplateLanding(props: TemplateLandingProps) {
           <h2 id="t-outros" className={h2}>
             Outros modelos grátis
           </h2>
-          <Link href="/modelos" className={cn(ligacao, "mt-3 text-[18px]")}>
+          <Link href="/modelos" data-clique="modelos:ver-todos" className={cn(ligacao, "mt-3 text-[18px]")}>
             Ver todos os modelos
           </Link>
         </div>
         <ul className="m-0 list-none border-t border-night/20 p-0 lg:mt-2">
           {others.map((o) => (
             <li key={o.id} className="border-b border-night/20">
-              <Link href={o.path} className="group block py-6">
+              <Link href={o.path} data-clique={`modelos:${o.id}`} className="group block py-6">
                 <span className={cn(h3, "block decoration-1 underline-offset-[6px] group-hover:underline")}>{o.name}</span>
                 <span className={cn(texto, "mt-2 block")}>{o.summary}</span>
               </Link>

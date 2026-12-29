@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 import { coluna } from "./styles";
 
 const LINKS = [
-  { href: "/#funcionalidades", label: "Funcionalidades" },
-  { href: "/precos", label: "Preços" },
-  { href: "/#perguntas", label: "Perguntas" },
-  { href: "/entrar", label: "Entrar" },
+  { id: "funcionalidades", href: "/#funcionalidades", label: "Funcionalidades" },
+  { id: "precos", href: "/precos", label: "Preços" },
+  { id: "perguntas", href: "/#perguntas", label: "Perguntas" },
+  { id: "entrar", href: "/entrar", label: "Entrar" },
 ] as const;
 
 /** Links do cabeçalho no computador (a partir de 1024 px). A página onde se está fica sublinhada. */
@@ -23,6 +23,7 @@ export function SiteNav() {
           key={link.href}
           href={link.href}
           aria-current={pathname === link.href ? "page" : undefined}
+          data-clique={`menu:${link.id}`}
           className="inline-flex min-h-12 items-center decoration-1 underline-offset-[6px] hover:underline aria-[current=page]:underline"
         >
           {link.label}
@@ -65,6 +66,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="menu-telemovel"
         aria-label={open ? "Fechar menu" : "Abrir menu"}
+        data-clique={open ? "" : "menu-telemovel:abrir"}
         onClick={() => setOpen((v) => !v)}
         className="-mr-3 inline-flex size-12 cursor-pointer items-center justify-center border-0 bg-transparent text-current"
       >
@@ -84,6 +86,7 @@ export function MobileMenu() {
               <Link
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
+                data-clique={`menu-telemovel:${link.id}`}
                 onClick={() => setOpen(false)}
                 className="flex min-h-14 items-center text-[21px] decoration-1 underline-offset-[6px] aria-[current=page]:underline"
               >

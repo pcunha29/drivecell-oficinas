@@ -38,6 +38,7 @@ Os títulos não levam ponto final.
 ## Botões e campos
 
 - Cápsula com pelo menos 44 px de altura: `botao` em fundo claro, `botaoDourado` em azul-marinho, `botaoContorno` para a segunda ação. `botaoGrande` ocupa a largura toda no telemóvel.
+- Todos os botões e ligações do site contam nas estatísticas: os que não têm evento próprio levam `data-clique="<zona>:<botao>"` (ver `src/lib/analytics/site.ts`). Há um teste que falha se algum ficar sem ele.
 - "Pedir 30 dias grátis" é sempre `DemoButton`: no telemóvel abre o WhatsApp, no computador desce ao contacto (onde há um código QR para o WhatsApp), e conta nas estatísticas. Não há botão para pedir demonstração: a oficina de exemplo é a demonstração.
 - Ligações sublinhadas: `ligacao` sozinha, `ligacaoTexto` no meio de uma frase.
 - Campos com `rotulo`, `campo` e `erroCampo`. A etiqueta está sempre visível; o exemplo dentro do campo não a substitui.

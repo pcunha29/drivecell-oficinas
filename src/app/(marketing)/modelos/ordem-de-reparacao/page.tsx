@@ -79,7 +79,7 @@ export default function OrdemDeReparacaoPage() {
         <p className="m-0">
           <strong className="font-semibold text-night">Ordem de reparação ou folha de obra?</strong> Muitas oficinas
           usam só uma. A ordem de reparação serve para combinar com o cliente o que se vai fazer; a{" "}
-          <Link href="/modelos/folha-de-obra-oficina" className={ligacaoTexto}>
+          <Link href="/modelos/folha-de-obra-oficina" data-clique="modelos:texto-folha-de-obra-oficina" className={ligacaoTexto}>
             folha de obra
           </Link>{" "}
           regista o que foi feito, com peças e horas.

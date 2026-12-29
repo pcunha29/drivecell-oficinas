@@ -41,7 +41,11 @@ export default function ModelosPage() {
         <ul className="m-0 grid list-none gap-x-10 border-night/20 p-0 max-md:border-t md:grid-cols-3 lg:col-span-3 lg:mt-2">
           {MODELOS.map((m) => (
             <li key={m.id} className="border-night/20 max-md:border-b">
-              <Link href={m.path} className="group grid grid-cols-[104px_minmax(0,1fr)] gap-x-5 max-md:py-6 md:block">
+              <Link
+                href={m.path}
+                data-clique={`modelos:${m.id}`}
+                className="group grid grid-cols-[104px_minmax(0,1fr)] gap-x-5 max-md:py-6 md:block"
+              >
                 <Image
                   src={m.image.src}
                   alt=""

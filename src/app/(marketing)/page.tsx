@@ -247,7 +247,7 @@ export default function LandingPage() {
                   {p}
                 </p>
               ))}
-              <Link href="/precos" className={cn(ligacao, "self-start")}>
+              <Link href="/precos" data-clique="quanto-custa:precos" className={cn(ligacao, "self-start")}>
                 {pricing.link}
               </Link>
             </div>

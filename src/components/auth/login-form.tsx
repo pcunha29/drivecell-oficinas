@@ -224,6 +224,7 @@ function LoginMode({
             <button
               type="button"
               onClick={onGoogle}
+              data-clique="entrar:google"
               disabled={busy}
               className={cn(botaoContorno, "min-h-14 w-full gap-3 text-[18px]")}
             >
@@ -272,6 +273,7 @@ function LoginMode({
             <button
               type="button"
               onClick={() => onForgot(getValues("email"))}
+              data-clique="entrar:esqueceste-te"
               className={cn(textButtonClass, ligacaoTexto, "-my-2.5 min-h-11 text-[16px]")}
             >
               Esqueceste-te?
@@ -300,6 +302,7 @@ function LoginMode({
         <button
           type="submit"
           disabled={busy}
+          data-clique="entrar:entrar"
           aria-busy={isSubmitting || redirecting || undefined}
           className={submitClass}
         >
@@ -367,6 +370,7 @@ function RecoverMode({
     <button
       type="button"
       onClick={() => onBack(getValues("email"))}
+      data-clique="entrar:voltar-a-entrar"
       className={cn(textButtonClass, ligacao, "self-start text-[18px]")}
     >
       Voltar a entrar
@@ -426,7 +430,13 @@ function RecoverMode({
 
         <Turnstile onToken={setCaptchaToken} resetKey={captchaResetKey} />
 
-        <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting || undefined} className={submitClass}>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          aria-busy={isSubmitting || undefined}
+          data-clique="entrar:enviar-link"
+          className={submitClass}
+        >
           {isSubmitting ? "A enviar…" : "Enviar link"}
         </button>
 
