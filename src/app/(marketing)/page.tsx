@@ -176,16 +176,14 @@ export default function LandingPage() {
               <p className={h2}>“{testimonial.quote}”</p>
             </blockquote>
             <figcaption className={cn(pequeno, "flex flex-col gap-4")}>
-              <span className="inline-flex self-start bg-white px-4 py-3">
-                <Image
-                  src={testimonial.logo.src}
-                  alt={testimonial.client}
-                  width={testimonial.logo.width}
-                  height={testimonial.logo.height}
-                  sizes="110px"
-                  className="h-8 w-auto"
-                />
-              </span>
+              <Image
+                src={testimonial.logo.src}
+                alt={testimonial.client}
+                width={testimonial.logo.width}
+                height={testimonial.logo.height}
+                sizes="134px"
+                className="h-10 w-auto self-start"
+              />
               <span className="text-on-dark-2">{testimonial.about}</span>
             </figcaption>
           </div>

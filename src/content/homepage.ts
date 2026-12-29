@@ -125,7 +125,8 @@ export const testimonial = {
   title: "Quem já usa",
   quote: "Já não uso papel, a não ser para limpar as mãos.",
   client: "BlackGarage",
-  logo: { src: "/clientes/blackgarage.png", width: 838, height: 251 },
+  /** Versão branca (mesmo desenho de blackgarage.png): só para fundo escuro. */
+  logo: { src: "/clientes/blackgarage-branco.png", width: 838, height: 251 },
   about: "Oficina independente, a primeira a usar o DriveCell",
   supporting: [
     "Não havia coisas esquecidas, valores por dar, carros em fila de espera devido a falhas nas datas…",
