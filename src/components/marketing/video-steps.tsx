@@ -118,7 +118,7 @@ export function VideoSteps({ steps, className }: { steps: VideoStep[]; className
           type="button"
           onClick={() => setStopped((v) => !v)}
           aria-label={`${toggleLabel} o vídeo`}
-          className="absolute top-0.5 right-0 z-10 inline-flex min-h-12 cursor-pointer items-center border-0 bg-transparent p-0 text-[16px] text-ink-2 underline decoration-1 underline-offset-[5px] hover:decoration-2 motion-reduce:hidden"
+          className="absolute top-0.5 right-0 z-10 inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-end border-0 bg-transparent p-0 text-[16px] text-ink-2 underline decoration-1 underline-offset-[5px] hover:decoration-2 motion-reduce:hidden"
         >
           {toggleLabel}
         </button>

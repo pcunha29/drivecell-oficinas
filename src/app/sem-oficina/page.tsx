@@ -51,24 +51,24 @@ export default async function SemOficinaPage() {
           </>
         }
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="grid gap-3 sm:grid-cols-2 lg:gap-x-10">
           <a
             href={whatsappUrl("Olá! A minha conta DriveCell Oficinas ainda não tem oficina associada.")}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(botao, "min-h-14 px-7 text-[18px] sm:flex-1")}
+            className={cn(botao, "min-h-14 px-7 text-[18px]")}
           >
             WhatsApp
           </a>
           <a
             href={mailtoUrl("Conta sem oficina - DriveCell Oficinas")}
-            className={cn(botaoContorno, "min-h-14 px-7 text-[18px] sm:flex-1")}
+            className={cn(botaoContorno, "min-h-14 px-7 text-[18px]")}
           >
             Email
           </a>
         </div>
         <form action="/auth/signout" method="post" className="m-0 mt-4">
-          <button type="submit" className={cn(ligacao, "cursor-pointer border-0 bg-transparent p-0 text-[18px]")}>
+          <button type="submit" className={cn(ligacao, "min-w-12 cursor-pointer border-0 bg-transparent p-0 text-[18px]")}>
             Sair
           </button>
         </form>

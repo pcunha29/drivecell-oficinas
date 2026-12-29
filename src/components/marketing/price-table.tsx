@@ -8,8 +8,8 @@ const PLANS = [
     price: PRICE_LABEL.yearly,
     period: "por ano",
     highlight: YEARLY_FREE_LABEL,
-    // Espaço que não parte a linha entre o valor e o "€".
-    detail: `equivale a ${PRICE_LABEL.yearlyPerMonth.replace(" ", "\u00A0")} por mês`,
+    // Espaços que não partem a linha: nem entre o valor e o "€", nem em "por mês".
+    detail: `equivale a ${PRICE_LABEL.yearlyPerMonth.replace(" ", "\u00A0")} por\u00A0mês`,
   },
 ];
 

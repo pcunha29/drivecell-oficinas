@@ -168,7 +168,7 @@ export function TemplateLanding(props: TemplateLandingProps) {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <div className="mt-8 flex flex-col items-start gap-y-2">
               <TrackedContactLink
                 channel="whatsapp"
                 origin="modelos"
@@ -183,7 +183,7 @@ export function TemplateLanding(props: TemplateLandingProps) {
                 Ver como funciona
               </Link>
             </div>
-            <p className={cn(pequeno, "m-0 mt-4 text-on-dark-2")}>
+            <p className={cn(pequeno, "m-0 mt-2 text-on-dark-2")}>
               Com os dados da sua oficina e sem cartão. O {SITE_NAME} não emite faturas: continua a usar o seu programa de
               faturação.
             </p>

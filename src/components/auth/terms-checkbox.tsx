@@ -20,7 +20,7 @@ export function TermsCheckbox({ error, id = "terms", ...input }: Props) {
           className="mt-px size-6 shrink-0 cursor-pointer accent-night"
           {...input}
         />
-        <label htmlFor={id} className="cursor-pointer text-[16px] leading-[1.6] text-ink-2">
+        <label htmlFor={id} className="-my-2.5 cursor-pointer py-2.5 text-[16px] leading-[1.6] text-ink-2">
           Li e aceito os{" "}
           <a href="/termos" target="_blank" rel="noopener noreferrer" className={ligacaoTexto}>
             Termos de utilização

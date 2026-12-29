@@ -76,7 +76,7 @@ export function MobileMenu() {
         id="menu-telemovel"
         aria-label="Menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-t border-night-line bg-night pb-4"
+        className="absolute inset-x-0 top-full border-y border-night-line bg-night pb-4"
       >
         <ul className={cn(coluna, "m-0 list-none")}>
           {LINKS.map((link) => (
