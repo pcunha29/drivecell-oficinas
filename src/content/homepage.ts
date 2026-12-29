@@ -156,7 +156,7 @@ export const features = [
 export const pricing = {
   title: "Quanto custa",
   paragraphs: [
-    `Experimentas ${PRICING.trialDays} dias com os dados da tua oficina, sem cartão bancário. Cancelas quando quiseres. IVA incluído.`,
+    `Experimentas ${PRICING.trialDays} dias com os teus clientes, sem cartão bancário. Cancelas quando quiseres. IVA incluído.`,
     "Sem custo de entrada: criamos a conta, ensinamos a equipa e passamos os clientes e viaturas que já tens num Excel ou noutro programa.",
     "Para já, não passa faturas nem se liga ao teu programa de faturação.",
   ],

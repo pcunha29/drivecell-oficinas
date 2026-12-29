@@ -111,9 +111,10 @@ const jsonLd = JSON.stringify({
 
 /** Factos do topo, em linhas finas. */
 const heroFacts: [string, React.ReactNode][] = [
-  ["Preço", `${PRICE_LABEL.monthly} por mês`],
-  [`${PRICING.trialDays} dias grátis`, "Com os teus carros"],
+  // Primeiro o que é grátis; o preço só depois.
+  [`${PRICING.trialDays} dias grátis`, "Com os teus clientes"],
   ["Cartão ou instalação", "Não é preciso"],
+  ["Depois", `${PRICE_LABEL.monthly} por mês`],
   [
     "Fala connosco",
     <TrackedContactLink

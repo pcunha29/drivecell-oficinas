@@ -41,7 +41,7 @@ const START_STEPS = [
   },
   {
     title: "Experimentas e decides",
-    text: `Usas a app ${PRICING.trialDays} dias com os dados da tua oficina, sem cartão. Só começam a contar no dia da formação. Se não continuares, a conta passa a só-leitura e os dados ficam guardados.`,
+    text: `Usas a app ${PRICING.trialDays} dias com os teus clientes, sem cartão. Só começam a contar no dia da formação. Se não continuares, a conta passa a só-leitura e os dados ficam guardados.`,
   },
 ] as const;
 

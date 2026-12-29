@@ -39,8 +39,8 @@ export const YEARLY_FREE_MONTHS = Math.round(
 /** "3 meses grátis" */
 export const YEARLY_FREE_LABEL = `${YEARLY_FREE_MONTHS} ${YEARLY_FREE_MONTHS === 1 ? "mês grátis" : "meses grátis"}`;
 
-/** "30 dias de experiência com os dados da tua oficina, sem cartão." */
-export const TRIAL_NOTE = `${PRICING.trialDays} dias de experiência com os dados da tua oficina, sem cartão.`;
+/** "30 dias de experiência com os teus clientes, sem cartão." */
+export const TRIAL_NOTE = `${PRICING.trialDays} dias de experiência com os teus clientes, sem cartão.`;
 
 /**
  * Linha "não fatura" (topo da landing e perguntas): a primeira pergunta de quem vê o produto.

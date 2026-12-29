@@ -79,7 +79,7 @@ export const privacySections: readonly PrivacySection[] = [
   },
   {
     title: "Para que os usamos",
-    body: "Para prestar o serviço, gerir a subscrição, enviar avisos da conta e cumprir obrigações legais. O email da lista de interessados serve só para avisar do lançamento e é apagado a pedido. Medimos as visitas ao site de forma anónima e sem cookies (Vercel Web Analytics), para saber que páginas são vistas. Não vendemos dados nem fazemos publicidade com eles.",
+    body: "Para prestar o serviço, gerir a subscrição, enviar avisos da conta e cumprir obrigações legais. O email da lista de interessados serve só para avisar do lançamento e é apagado a pedido. Medimos as visitas ao site de forma anónima e sem cookies (Vercel Web Analytics), para saber que páginas são vistas e que funcionalidades são experimentadas na oficina de exemplo, nunca o que lá se escreve. Não vendemos dados nem fazemos publicidade com eles.",
   },
   {
     title: "Onde ficam e com quem",

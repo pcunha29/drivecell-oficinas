@@ -16,7 +16,7 @@ export function ContactSection() {
               Pede os teus {PRICING.trialDays} dias grátis
             </h2>
             <p className="m-0 mt-4 max-w-[34em] text-[18px] leading-[1.6] text-on-dark">
-              Com os teus clientes e os teus carros. Criamos a conta, ensinamos a equipa e só aí começam a contar os {PRICING.trialDays} dias. Sem
+              Experimentas com os teus clientes. Criamos a conta, ensinamos a equipa e só aí começam a contar os {PRICING.trialDays} dias. Sem
               cartão. No fim, só continuas se quiseres.
             </p>
           </div>

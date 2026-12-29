@@ -185,7 +185,7 @@ export function TemplateLanding(props: TemplateLandingProps) {
               </ExampleLink>
             </div>
             <p className={cn(pequeno, "m-0 mt-2 text-on-dark-2")}>
-              Com os dados da sua oficina e sem cartão. O {SITE_NAME} não emite faturas: continua a usar o seu programa de
+              Com os seus clientes e sem cartão. O {SITE_NAME} não emite faturas: continua a usar o seu programa de
               faturação.
             </p>
           </div>

@@ -1,0 +1,6 @@
+/* As cinco etapas acendem uma a uma, uma só vez, em menos de 5 segundos. */
+.etapa { animation: acende 0.5s ease-out both; animation-delay: calc(0.5s + var(--i) * 0.8s); }
+.visto { animation: visto 0.3s ease-out both; animation-delay: calc(0.6s + var(--i) * 0.8s); transform-origin: center; }
+@keyframes acende { from { color: color-mix(in srgb, var(--color-night) 72%, white); } to { color: var(--color-night); } }
+@keyframes visto { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .etapa, .visto { animation: none; } }
