@@ -71,6 +71,7 @@ export function InterestForm() {
         <button
           type="submit"
           disabled={pending}
+          data-clique="em-construcao:avisem-me"
           className={cn(botaoDourado, "min-h-14 shrink-0 px-7 text-[18px]")}
         >
           {pending ? "A guardar…" : "Avisem-me"}
@@ -82,7 +83,7 @@ export function InterestForm() {
       <p id="interesse-nota" className={cn(pequeno, "m-0 max-w-[33em] text-on-dark-2")}>
         Só usamos o email para te avisar do lançamento. Sem publicidade, e podes pedir para o
         apagarmos quando quiseres.{" "}
-        <Link href="/termos#privacidade" className={ligacaoTexto}>
+        <Link href="/termos#privacidade" data-clique="em-construcao:privacidade" className={ligacaoTexto}>
           Privacidade
         </Link>
       </p>

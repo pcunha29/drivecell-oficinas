@@ -71,7 +71,7 @@ export default function FolhaDeObraPage() {
           <strong className="font-semibold text-night">A folha de obra não é uma fatura.</strong> É um documento
           interno da oficina. A fatura ao cliente tem de ser emitida num programa de faturação certificado. Para
           combinar o trabalho com o cliente à entrada, use a{" "}
-          <Link href="/modelos/ordem-de-reparacao" className={ligacaoTexto}>
+          <Link href="/modelos/ordem-de-reparacao" data-clique="modelos:texto-ordem-de-reparacao" className={ligacaoTexto}>
             ordem de reparação
           </Link>
           .

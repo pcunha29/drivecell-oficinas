@@ -51,7 +51,7 @@ export default function EmConstrucaoPage() {
         <span>© {new Date().getFullYear()} DriveCell Oficinas</span>
         <span>
           Já és cliente?{" "}
-          <Link href="/entrar" className={ligacao}>
+          <Link href="/entrar" data-clique="em-construcao:entrar" className={ligacao}>
             Entrar
           </Link>
         </span>

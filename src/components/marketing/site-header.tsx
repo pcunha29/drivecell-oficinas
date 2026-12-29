@@ -9,7 +9,12 @@ function HeaderBar({ children, className }: { children?: React.ReactNode; classN
   return (
     <header className={cn("z-40 bg-night text-white", className)}>
       <div className={cn(coluna, "flex h-16 items-center justify-between gap-3 lg:h-20")}>
-        <Link href="/" aria-label="DriveCell Oficinas, início" className="inline-flex min-h-12 shrink-0 items-center">
+        <Link
+          href="/"
+          aria-label="DriveCell Oficinas, início"
+          data-clique="cabecalho:logotipo"
+          className="inline-flex min-h-12 shrink-0 items-center"
+        >
           <DrivecellLogo variant="white" height={24} priority heightClassName="h-[16px] md:h-[22px]" />
         </Link>
         {children}

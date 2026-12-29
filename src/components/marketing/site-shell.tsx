@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { bitter } from "./fonts";
+import { SiteClicks } from "./site-clicks";
 import { AccountHeader, SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 
@@ -13,6 +14,7 @@ export function SiteRoot({ children, className }: { children: React.ReactNode; c
       >
         Saltar para o conteúdo
       </a>
+      <SiteClicks />
       {children}
     </div>
   );

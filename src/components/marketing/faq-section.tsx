@@ -1,3 +1,4 @@
+import { clickName } from "@/lib/analytics/site";
 import { cn } from "@/lib/utils";
 import { coluna, entreSeccoes, h2, h3, metades, texto } from "./styles";
 
@@ -24,7 +25,10 @@ export function FaqSection({ id, title, items, action }: Props) {
       <div className="border-t border-night/20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2">
         {items.map((item) => (
           <details key={item.q} className="group border-b border-night/20">
-            <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+            <summary
+              data-clique={`pergunta:${clickName(item.q)}`}
+              className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden"
+            >
               <h3 className={h3}>{item.q}</h3>
               <svg
                 width="22"
