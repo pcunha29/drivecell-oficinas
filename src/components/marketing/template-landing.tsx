@@ -13,6 +13,7 @@ import { PageHero } from "./page-hero";
 import { StepList } from "./step-list";
 import { botaoDourado, botaoGrande, coluna, entreSeccoes, h2, h3, ligacao, metades, pequeno, texto } from "./styles";
 import { TemplateDownloadLink } from "./template-download-link";
+import { ExampleLink } from "./example-link";
 import { TrackedContactLink } from "./tracked-contact-link";
 
 /**
@@ -179,9 +180,9 @@ export function TemplateLanding(props: TemplateLandingProps) {
               >
                 Experimentar {PRICING.trialDays} dias grátis
               </TrackedContactLink>
-              <Link href="/" className={cn(ligacao, "text-[18px]")}>
-                Ver como funciona
-              </Link>
+              <ExampleLink origin="modelos" className={cn(ligacao, "text-[18px]")}>
+                Ver uma oficina de exemplo, sem registo
+              </ExampleLink>
             </div>
             <p className={cn(pequeno, "m-0 mt-2 text-on-dark-2")}>
               Com os dados da sua oficina e sem cartão. O {SITE_NAME} não emite faturas: continua a usar o seu programa de

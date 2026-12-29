@@ -1,3 +1,4 @@
+import { isExampleMode, loadExample } from "@/lib/example/mode";
 import { createClient } from "@/lib/supabase/client";
 import type { OrderNoteRow } from "@/lib/supabase/database.types";
 import type { OrderNote } from "@/types";
@@ -16,6 +17,7 @@ export function mapOrderNote(row: OrderNoteRow): OrderNote {
 /** Notas de uma ou mais ordens, da mais antiga para a mais recente. */
 export async function fetchOrderNotes(orderIds: string[]): Promise<OrderNote[]> {
   if (orderIds.length === 0) return [];
+  if (isExampleMode()) return (await loadExample()).fetchOrderNotes(orderIds);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("order_notes")
@@ -29,6 +31,7 @@ export async function fetchOrderNotes(orderIds: string[]): Promise<OrderNote[]> 
 
 /** Autor, nome e data são preenchidos pela base de dados. */
 export async function addOrderNote(orderId: string, body: string): Promise<OrderNote> {
+  if (isExampleMode()) return (await loadExample()).addOrderNote(orderId, body);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("order_notes")
@@ -42,6 +45,7 @@ export async function addOrderNote(orderId: string, body: string): Promise<Order
 
 /** Devolve false se a nota não foi apagada (não é tua e não és o dono). */
 export async function deleteOrderNote(id: string): Promise<boolean> {
+  if (isExampleMode()) return (await loadExample()).deleteOrderNote(id);
   const supabase = createClient();
   const { data, error } = await supabase.from("order_notes").delete().eq("id", id).select("id");
   if (error) throw error;

@@ -3,20 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, LayoutDashboard, Users, Car } from "lucide-react";
+import { useAppBase } from "@/lib/hooks/use-app-base";
 import { cn } from "@/lib/utils";
 import { useCalendarEnabled } from "@/stores/workshop-store";
 
 const items = [
-  { href: "/app", label: "Quadro", icon: LayoutDashboard, exact: true },
-  { href: "/app/marcacoes", label: "Marcações", icon: CalendarDays, exact: false },
-  { href: "/app/clientes", label: "Clientes", icon: Users, exact: false },
-  { href: "/app/viaturas", label: "Viaturas", icon: Car, exact: false },
+  { path: "", label: "Quadro", icon: LayoutDashboard, exact: true },
+  { path: "/marcacoes", label: "Marcações", icon: CalendarDays, exact: false },
+  { path: "/clientes", label: "Clientes", icon: Users, exact: false },
+  { path: "/viaturas", label: "Viaturas", icon: Car, exact: false },
 ] as const;
 
 export function MobileNav() {
   const pathname = usePathname();
+  const base = useAppBase();
   const calendarEnabled = useCalendarEnabled();
-  const visibleItems = items.filter((item) => calendarEnabled || item.href !== "/app/marcacoes");
+  const visibleItems = items.filter((item) => calendarEnabled || item.path !== "/marcacoes");
 
   return (
     <nav
@@ -26,14 +28,15 @@ export function MobileNav() {
       <div className="mx-auto flex max-w-lg items-stretch justify-around px-2 pb-safe pt-1">
         {visibleItems.map((item) => {
           const Icon = item.icon;
+          const href = `${base}${item.path}`;
           const isActive = item.exact
-            ? pathname === item.href
-            : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            ? pathname === href
+            : pathname === href || pathname.startsWith(`${href}/`);
 
           return (
             <Link
-              key={item.href}
-              href={item.href}
+              key={item.path}
+              href={href}
               className={cn(
                 "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-2 py-2 text-xs font-medium touch-manipulation min-h-[52px]",
                 isActive

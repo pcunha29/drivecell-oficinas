@@ -1,3 +1,4 @@
+import { isExampleMode, loadExample } from "@/lib/example/mode";
 import { createClient } from "@/lib/supabase/client";
 import type { AppointmentRow } from "@/lib/supabase/database.types";
 import { appointmentToRow, mapAppointment } from "@/lib/supabase/mappers";
@@ -5,6 +6,7 @@ import type { Appointment, AppointmentInput } from "@/types";
 
 /** Marcações entre dois dias (inclusive), por dia e hora. */
 export async function fetchAppointments(from: string, to: string): Promise<Appointment[]> {
+  if (isExampleMode()) return (await loadExample()).fetchAppointments(from, to);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("appointments")
@@ -19,6 +21,7 @@ export async function fetchAppointments(from: string, to: string): Promise<Appoi
 }
 
 export async function createAppointment(input: AppointmentInput): Promise<Appointment> {
+  if (isExampleMode()) return (await loadExample()).createAppointment(input);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("appointments")
@@ -31,6 +34,7 @@ export async function createAppointment(input: AppointmentInput): Promise<Appoin
 }
 
 export async function updateAppointment(id: string, input: AppointmentInput): Promise<Appointment> {
+  if (isExampleMode()) return (await loadExample()).updateAppointment(id, input);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("appointments")
@@ -46,6 +50,7 @@ export async function updateAppointment(id: string, input: AppointmentInput): Pr
 }
 
 export async function deleteAppointment(id: string): Promise<void> {
+  if (isExampleMode()) return (await loadExample()).deleteAppointment(id);
   const supabase = createClient();
   const { error } = await supabase.from("appointments").delete().eq("id", id);
   if (error) throw error;

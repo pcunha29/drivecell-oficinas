@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AppShell } from "@/components/layout/app-shell";
 import { Header } from "@/components/layout/header";
-import { MobileNav } from "@/components/layout/mobile-nav";
 import { useOrderStore } from "@/stores/order-store";
 import { useCustomerStore } from "@/stores/customer-store";
 import { useVehicleStore } from "@/stores/vehicle-store";
 import { useWorkshopStore } from "@/stores/workshop-store";
 import { WorkshopBanner } from "@/components/layout/workshop-banner";
 import { createClient } from "@/lib/supabase/client";
-import { pageContainer } from "@/lib/layout";
-import { cn } from "@/lib/utils";
 
 function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -71,25 +69,9 @@ function AuthenticatedShell({ children }: { children: React.ReactNode }) {
     workshopLoading || ordersLoading || customersLoading || vehiclesLoading;
 
   return (
-    <div className="flex min-h-screen flex-col pt-safe">
-      <Header />
-      <WorkshopBanner />
-      <main
-        className={cn(
-          pageContainer,
-          "flex-1 py-5 pb-24 md:py-8 md:pb-8",
-        )}
-      >
-        {isLoading ? (
-          <p className="py-16 text-center text-base text-muted-foreground">
-            A carregar dados...
-          </p>
-        ) : (
-          children
-        )}
-      </main>
-      <MobileNav />
-    </div>
+    <AppShell header={<Header />} banner={<WorkshopBanner />} isLoading={isLoading}>
+      {children}
+    </AppShell>
   );
 }
 

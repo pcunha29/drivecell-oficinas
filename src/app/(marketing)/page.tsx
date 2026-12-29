@@ -4,11 +4,14 @@ import Link from "next/link";
 import { CarStory } from "@/components/marketing/car-story";
 import { ContactSection } from "@/components/marketing/contact-section";
 import { DemoButton } from "@/components/marketing/demo-button";
+import { ExampleLink } from "@/components/marketing/example-link";
 import { FaqSection } from "@/components/marketing/faq-section";
 import { PageHero } from "@/components/marketing/page-hero";
 import { PriceTable } from "@/components/marketing/price-table";
 import {
   botao,
+  botaoContorno,
+  botaoContornoEscuro,
   botaoDourado,
   botaoGrande,
   coluna,
@@ -136,7 +139,16 @@ export default function LandingPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
-      <PageHero title={hero.title} lead={hero.lead} action={<DemoButton origin="hero" className={cn(botaoDourado, botaoGrande)} />}>
+      <PageHero title={hero.title} lead={hero.lead} action={
+          <div className="flex flex-wrap gap-3">
+            <ExampleLink origin="hero" className={cn(botaoDourado, botaoGrande)}>
+              {hero.exampleButton}
+            </ExampleLink>
+            {/* No telemóvel o mesmo botão já está no cabeçalho, sempre à vista. */}
+            <DemoButton origin="hero" short className={cn(botaoContornoEscuro, botaoGrande, "max-md:min-[360px]:hidden")} />
+          </div>
+        }
+      >
         <dl className="m-0 text-[18px] leading-[1.5] lg:-mt-0.5">
           {heroFacts.map(([name, value]) => (
             <div key={name} className="flex items-baseline justify-between gap-4 border-t border-night-line py-3">
@@ -163,6 +175,12 @@ export default function LandingPage() {
         </h2>
         <p className={cn(texto, "mt-4 max-w-[36em]")}>{video.lead}</p>
         <VideoSteps steps={videoSteps} className="mt-8 md:mt-12" />
+        <div className="mt-10 flex flex-col items-start gap-5 md:mt-14">
+          <p className={texto}>{video.exampleLead}</p>
+          <ExampleLink origin="videos" className={cn(botaoContorno, botaoGrande)}>
+            {video.exampleButton}
+          </ExampleLink>
+        </div>
       </section>
 
       {/* Quem já usa */}

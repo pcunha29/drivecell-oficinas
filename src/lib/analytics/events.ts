@@ -10,7 +10,9 @@ export type DemoChannel = "whatsapp" | "email";
  * Botões "Pedir demonstração". No computador levam à secção de contacto (cta_demonstracao, ainda não é o
  * pedido); no telemóvel abrem logo o WhatsApp e contam como pedido (pedido_demonstracao), com a mesma origem.
  */
-export type DemoCtaOrigin = "cabecalho" | "hero" | "precos" | "perguntas";
+export type DemoCtaOrigin = "cabecalho" | "hero" | "precos" | "perguntas" | "exemplo";
+/** Onde está o botão que abre a oficina de exemplo. */
+export type ExampleOrigin = "hero" | "videos" | "modelos";
 
 /**
  * Eventos de conversão (Vercel Web Analytics, sem cookies).
@@ -31,6 +33,24 @@ export function trackDemoRequest(channel: DemoChannel, origin: DemoOrigin) {
 export function trackDemoCta(origin: DemoCtaOrigin) {
   try {
     track("cta_demonstracao", { origem: origin, fonte: currentAttribution().fonte });
+  } catch {
+    // idem
+  }
+}
+
+/** Clique para abrir a oficina de exemplo. */
+export function trackExampleOpen(origin: ExampleOrigin) {
+  try {
+    track("exemplo_aberto", { origem: origin, fonte: currentAttribution().fonte });
+  } catch {
+    // idem
+  }
+}
+
+/** Primeira alteração feita na oficina de exemplo: alguém mexeu mesmo. Nunca leva o que foi escrito. */
+export function trackExampleUse() {
+  try {
+    track("exemplo_usado", { fonte: currentAttribution().fonte });
   } catch {
     // idem
   }

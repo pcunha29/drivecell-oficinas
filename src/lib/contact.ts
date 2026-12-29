@@ -1,3 +1,5 @@
+import { isExamplePath } from "@/lib/example/mode";
+
 /**
  * Contactos do DriveCell Oficinas (demonstrações, reativar contas).
  * Marcadores a substituir pelos valores reais antes de publicar.
@@ -11,6 +13,8 @@ export const CONTACT_PHONE_LABEL = CONTACT_PHONE.replace(/^\+351/, "").replace(/
 
 /** Mensagem e assunto de um pedido de demonstração. */
 export const DEMO_WHATSAPP_TEXT = "Olá! Gostava de marcar uma demonstração do DriveCell Oficinas.";
+/** Quem pede os 30 dias a partir da oficina de exemplo já viu o programa: a mensagem diz isso. */
+export const TRIAL_WHATSAPP_TEXT = "Olá! Estive a ver a oficina de exemplo e gostava de experimentar o DriveCell na minha oficina.";
 export const DEMO_EMAIL_SUBJECT = "Demonstração DriveCell Oficinas";
 
 export function whatsappUrl(text?: string): string {
@@ -49,7 +53,7 @@ export function demoContactTag(fonte: string, pathname: string): string {
     "/modelos/ordem-de-reparacao": "ordem de reparação",
     "/modelos/orcamento-oficina": "orçamento",
   };
-  const page = place[pathname] ?? "site";
+  const page = place[pathname] ?? (isExamplePath(pathname) ? "oficina de exemplo" : "site");
   return page === source ? source : `${source}, ${page}`;
 }
 

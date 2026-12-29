@@ -19,11 +19,13 @@ import { cn } from "@/lib/utils";
 import { CustomerDialog } from "./customer-dialog";
 import { PageHeader } from "@/components/layout/page-header";
 import { mobileCard, pageStack } from "@/lib/layout";
+import { useAppBase } from "@/lib/hooks/use-app-base";
 import { useCanWrite } from "@/stores/workshop-store";
 
 export function CustomerTable() {
   const customers = useCustomerStore((s) => s.customers);
   const canWrite = useCanWrite();
+  const base = useAppBase();
   const getVehiclesByCustomerId = useVehicleStore(
     (s) => s.getVehiclesByCustomerId,
   );
@@ -96,7 +98,7 @@ export function CustomerTable() {
             return (
               <li key={c.id}>
                 <Link
-                  href={`/app/clientes/${c.slug}`}
+                  href={`${base}/clientes/${c.slug}`}
                   className={cn(mobileCard, "flex items-center gap-3")}
                 >
                   <div className="min-w-0 flex-1">
@@ -153,7 +155,7 @@ export function CustomerTable() {
                     </TableCell>
                     <TableCell className="font-medium">
                       <Link
-                        href={`/app/clientes/${c.slug}`}
+                        href={`${base}/clientes/${c.slug}`}
                         className="hover:underline"
                       >
                         {c.name}
@@ -174,7 +176,7 @@ export function CustomerTable() {
                           title="Ver viaturas"
                         >
                           <Link
-                            href={`/app/clientes/${c.slug}`}
+                            href={`${base}/clientes/${c.slug}`}
                             aria-label="Ver viaturas"
                           >
                             <Car className="h-4 w-4" />

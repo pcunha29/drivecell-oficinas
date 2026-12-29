@@ -8,6 +8,7 @@ import { PRICING } from "@/lib/pricing";
 export const hero = {
   title: "Sabes sempre em que pé está cada carro",
   lead: "O DriveCell é um programa de gestão para oficinas. Junta marcações, ordens de reparação, clientes e pagamentos, no computador e no telemóvel.",
+  exampleButton: "Ver por dentro, sem registo",
 };
 
 /**
@@ -94,6 +95,8 @@ export const storyCardRows = [
 export const video = {
   title: "O programa, tal como é",
   lead: "Gravado no DriveCell, com outros carros da oficina de exemplo.",
+  exampleLead: "Preferes mexer tu? Abre a mesma oficina e experimenta, sem registo.",
+  exampleButton: "Abrir a oficina de exemplo",
 };
 
 export type Clip = { mp4: string; webm: string; poster: string };
@@ -161,6 +164,10 @@ export const pricing = {
 export const faqTitle = "Perguntas frequentes";
 
 export const faqs = [
+  {
+    q: "Posso ver o programa antes de falar convosco?",
+    a: "Sim. Abre a oficina de exemplo e mexe à vontade, sem registo. Os dados são inventados e nada do que escreves lá fica guardado.",
+  },
   {
     q: "Preciso de instalar alguma coisa?",
     a: "Não. Abres como um site, no computador, tablet ou telemóvel. Nós configuramos a oficina e, se quiseres, passamos os clientes e viaturas que já tens num Excel ou noutro programa.",

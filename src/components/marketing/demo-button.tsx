@@ -18,33 +18,37 @@ type Props = {
   className?: string;
   /** Texto curto também no telemóvel (cabeçalho). */
   short?: boolean;
+  /** Outro texto para o botão, igual no computador e no telemóvel (ex.: na oficina de exemplo). */
+  label?: string;
+  /** Mensagem já escrita no WhatsApp. */
+  message?: string;
 };
 
 /**
  * "Pedir demonstração". No computador desce até ao contacto; no telemóvel abre logo o WhatsApp
  * com a mensagem escrita. São dois links e o CSS mostra um: o endereço é sempre o certo, mesmo sem JavaScript.
  */
-export function DemoButton({ origin, className, short }: Props) {
+export function DemoButton({ origin, className, short, label, message = DEMO_WHATSAPP_TEXT }: Props) {
   const pathname = usePathname();
   return (
     <>
       <TrackedContactLink
         channel="whatsapp"
         origin={origin}
-        href={whatsappUrl(DEMO_WHATSAPP_TEXT)}
+        href={whatsappUrl(message)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={LABEL_MOBILE}
+        aria-label={label ? `${label} por WhatsApp` : LABEL_MOBILE}
         className={cn(className, "md:hidden")}
       >
-        {short ? LABEL : LABEL_MOBILE}
+        {label ?? (short ? LABEL : LABEL_MOBILE)}
       </TrackedContactLink>
       <Link
         href={PAGES_WITH_CONTACT.includes(pathname) ? "#contacto" : "/#contacto"}
         onClick={() => trackDemoCta(origin)}
         className={cn(className, "max-md:hidden")}
       >
-        {LABEL}
+        {label ?? LABEL}
       </Link>
     </>
   );

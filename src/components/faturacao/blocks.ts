@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { isExampleMode } from "@/lib/example/mode";
 
 /** Blocos da página de Faturação que o utilizador pode mostrar/esconder. */
 export type BillingBlockId =
@@ -40,7 +41,11 @@ const DEFAULT_HIDDEN: BillingBlockId[] = ["evolucao"];
 const STORAGE_KEY = "drivecell.faturacao.blocos-escondidos.v1";
 const CHANGE_EVENT = "drivecell:faturacao-blocos";
 
+/** No exemplo a escolha vale só na visita (não mexe na de quem também usa a app). */
+let exampleRaw: string | null = null;
+
 function readRaw(): string | null {
+  if (isExampleMode()) return exampleRaw;
   try {
     return window.localStorage.getItem(STORAGE_KEY);
   } catch {
@@ -71,7 +76,8 @@ function parse(raw: string | null): BillingBlockId[] {
 
 function write(hidden: BillingBlockId[] | null) {
   try {
-    if (hidden === null) window.localStorage.removeItem(STORAGE_KEY);
+    if (isExampleMode()) exampleRaw = hidden && JSON.stringify(hidden);
+    else if (hidden === null) window.localStorage.removeItem(STORAGE_KEY);
     else window.localStorage.setItem(STORAGE_KEY, JSON.stringify(hidden));
   } catch {
     // Sem armazenamento (modo privado, bloqueado): a escolha vale só nesta visita.

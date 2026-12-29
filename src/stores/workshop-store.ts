@@ -1,4 +1,6 @@
 import { create } from "zustand";
+import { EXAMPLE_WORKSHOP } from "@/lib/example/workshop";
+import { isExampleMode } from "@/lib/example/mode";
 import { createClient } from "@/lib/supabase/client";
 import {
   WORKSHOP_SELECT,
@@ -35,6 +37,10 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => ({
   error: null,
 
   load: async () => {
+    if (isExampleMode()) {
+      set({ workshop: EXAMPLE_WORKSHOP, role: "owner", canWrite: true, isLoading: false, error: null });
+      return;
+    }
     set({ isLoading: true, error: null });
     try {
       const supabase = createClient();
@@ -95,6 +101,10 @@ export const useWorkshopStore = create<WorkshopStore>((set, get) => ({
   setTrackCosts: async (value) => {
     const workshop = get().workshop;
     if (!workshop) throw new Error("Sem oficina");
+    if (isExampleMode()) {
+      set({ workshop: { ...workshop, track_costs: value } });
+      return;
+    }
     const supabase = createClient();
     const { data, error } = await supabase
       .from("workshops")

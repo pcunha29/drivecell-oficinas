@@ -53,6 +53,7 @@ describe("etiqueta no WhatsApp/email do pedido de demonstração", () => {
     expect(demoContactTag("direto", "/termos")).toBe("site");
     expect(demoContactTag("google.com", "/modelos/folha-de-obra-oficina")).toBe("Google, folha de obra");
     expect(demoContactTag("direto", "/modelos/orcamento-oficina")).toBe("site, orçamento");
+    expect(demoContactTag("google", "/exemplo/clientes/c-1")).toBe("Google, oficina de exemplo");
   });
 
   it("acrescenta a etiqueta à mensagem do WhatsApp e ao assunto do email, sem '+'", () => {

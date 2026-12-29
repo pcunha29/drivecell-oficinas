@@ -1,3 +1,4 @@
+import { isExampleMode, loadExample } from "@/lib/example/mode";
 import { createClient } from "@/lib/supabase/client";
 import type { ServiceOrderRow } from "@/lib/supabase/database.types";
 import { mapServiceOrder } from "@/lib/supabase/mappers";
@@ -25,6 +26,7 @@ export type OrderUpdate = Partial<
 };
 
 export async function fetchOrders(): Promise<ServiceOrder[]> {
+  if (isExampleMode()) return (await loadExample()).fetchOrders();
   const supabase = createClient();
   const { data, error } = await supabase
     .from("service_orders")
@@ -39,6 +41,7 @@ export async function fetchOrders(): Promise<ServiceOrder[]> {
 export async function fetchOrderById(
   id: string,
 ): Promise<ServiceOrder | undefined> {
+  if (isExampleMode()) return (await loadExample()).fetchOrderById(id);
   const supabase = createClient();
   const { data, error } = await supabase
     .from("service_orders")
@@ -70,6 +73,7 @@ async function saveOrder(
   orderId: string | null,
   input: OrderUpdate,
 ): Promise<ServiceOrder> {
+  if (isExampleMode()) return (await loadExample()).saveOrder(orderId, input);
   const supabase = createClient();
   const { data, error } = await supabase.rpc("save_order", {
     p_order_id: orderId,
@@ -115,6 +119,7 @@ export async function moveOrderStatus(
   id: string,
   status: OrderStatus,
 ): Promise<ServiceOrder> {
+  if (isExampleMode()) return (await loadExample()).moveOrderStatus(id, status);
   const supabase = createClient();
   const { error } = await supabase
     .from("service_orders")
@@ -128,6 +133,7 @@ export async function moveOrderStatus(
 }
 
 export async function deleteOrder(id: string): Promise<void> {
+  if (isExampleMode()) return (await loadExample()).deleteOrder(id);
   const supabase = createClient();
   const { error } = await supabase.from("service_orders").delete().eq("id", id);
   if (error) throw error;

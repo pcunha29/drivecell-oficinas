@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCustomerStore } from "@/stores/customer-store";
 import { useVehicleStore } from "@/stores/vehicle-store";
+import { useAppBase } from "@/lib/hooks/use-app-base";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Plus, Pencil, Car } from "lucide-react";
@@ -25,6 +26,7 @@ export function CustomerDetail({ customerSlug }: CustomerDetailProps) {
   const customersLoading = useCustomerStore((s) => s.isLoading);
   const allVehicles = useVehicleStore((s) => s.vehicles);
   const canWrite = useCanWrite();
+  const base = useAppBase();
 
   const customer = useMemo(
     () => customers.find((c) => c.slug === customerSlug),
@@ -55,7 +57,7 @@ export function CustomerDetail({ customerSlug }: CustomerDetailProps) {
     return (
       <div className={pageStack}>
         <Link
-          href="/app/clientes"
+          href={`${base}/clientes`}
           className="inline-flex min-h-[44px] w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground touch-manipulation"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -79,7 +81,7 @@ export function CustomerDetail({ customerSlug }: CustomerDetailProps) {
   return (
     <div className={pageStack}>
       <Link
-        href="/app/clientes"
+        href={`${base}/clientes`}
         className="inline-flex min-h-[44px] w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground touch-manipulation"
       >
         <ArrowLeft className="h-4 w-4" />
@@ -177,7 +179,7 @@ export function CustomerDetail({ customerSlug }: CustomerDetailProps) {
         open={customerDialogOpen}
         onOpenChange={setCustomerDialogOpen}
         customerId={customer.id}
-        onDeleted={() => router.push("/app/clientes")}
+        onDeleted={() => router.push(`${base}/clientes`)}
       />
       <VehicleDialog
         open={vehicleDialogOpen}

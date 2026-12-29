@@ -21,6 +21,7 @@ import {
   weekDays,
   type CalendarEvent,
 } from "@/lib/calendar";
+import { useAppBase } from "@/lib/hooks/use-app-base";
 import { fetchOrders } from "@/lib/repositories/orders";
 import { useAppointmentStore } from "@/stores/appointment-store";
 import { useCustomerStore } from "@/stores/customer-store";
@@ -39,6 +40,7 @@ function initialView(): View {
 
 export function CalendarView() {
   const router = useRouter();
+  const base = useAppBase();
   const calendarEnabled = useCalendarEnabled();
   const workshopLoaded = useWorkshopStore((s) => s.workshop !== null);
   const canWrite = useCanWrite();
@@ -69,8 +71,8 @@ export function CalendarView() {
   // Opção desligada pelo admin enquanto a página está aberta: volta ao quadro.
   // Só com a oficina carregada (sem ela, «desligada» seria só falta de dados).
   useEffect(() => {
-    if (workshopLoaded && !calendarEnabled) router.replace("/app");
-  }, [workshopLoaded, calendarEnabled, router]);
+    if (workshopLoaded && !calendarEnabled) router.replace(base);
+  }, [workshopLoaded, calendarEnabled, router, base]);
 
   useEffect(() => {
     void loadRange(from, to);
