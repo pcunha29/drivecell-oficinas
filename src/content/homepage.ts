@@ -9,7 +9,7 @@ export const hero = {
   title: "Sabes sempre em que pé está cada carro",
   lead: "O DriveCell é um programa de gestão para oficinas. Junta marcações, ordens de reparação, clientes e pagamentos, no computador e no telemóvel.",
   exampleButton: "Experimenta sem criar conta",
-  exampleNote: "Mexe à vontade numa oficina inventada. Não estragas nada.",
+  exampleNote: "Mexe à vontade numa oficina inventada.",
 };
 
 /**
