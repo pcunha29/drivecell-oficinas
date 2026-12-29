@@ -7,7 +7,7 @@ import { PRICING } from "@/lib/pricing";
 
 export const hero = {
   title: "Sabes sempre em que pé está cada carro",
-  lead: "O DriveCell é um programa de gestão para oficinas. Junta marcações, ordens de reparação, clientes e pagamentos, no computador e no telemóvel.",
+  lead: "A DriveCell é um programa de gestão para oficinas. Junta marcações, ordens de reparação, clientes e pagamentos, no computador e no telemóvel.",
   exampleButton: "Experimenta sem criar conta",
   exampleNote: "Mexe à vontade numa oficina inventada.",
 };
@@ -95,7 +95,7 @@ export const storyCardRows = [
 
 export const video = {
   title: "O programa, tal como é",
-  lead: "Gravado no DriveCell, com outros carros da oficina de exemplo.",
+  lead: "Gravado na DriveCell, com outros carros da oficina de exemplo.",
   exampleTitle: "Preferes mexer tu?",
   exampleLead: "Abre a mesma oficina, sem criar conta.",
   exampleButton: "Abrir a oficina de exemplo",
@@ -132,7 +132,7 @@ export const testimonial = {
   client: "BlackGarage",
   /** Versão branca (mesmo desenho de blackgarage.png): só para fundo escuro. */
   logo: { src: "/clientes/blackgarage-branco.png", width: 838, height: 251 },
-  about: "Oficina independente, a primeira a usar o DriveCell",
+  about: "Oficina independente, a primeira a usar a DriveCell",
   supporting: [
     "Não havia coisas esquecidas, valores por dar, carros em fila de espera devido a falhas nas datas…",
     "Sem ela demorava o triplo do tempo para orçamentar… Consigo ter uma melhor percepção das margens de lucro, coisa que nunca tive.",
@@ -150,7 +150,7 @@ export const features = [
   { title: "Pago ou por pagar", text: "O que está por cobrar, à vista." },
   { title: "Contas do mês", text: "Totais por mês e por ano. Com o custo das peças, vês a margem." },
   { title: "No telemóvel", text: "Atualizas uma ordem sem sair da oficina." },
-  { title: "Exportação dos dados", text: "Tiras clientes, viaturas e ordens quando quiseres." },
+  { title: "Os teus dados são teus", text: "Tiras clientes, viaturas e ordens quando quiseres." },
 ];
 
 export const pricing = {
@@ -172,7 +172,7 @@ export const faqs = [
   },
   {
     q: "Preciso de instalar alguma coisa?",
-    a: "Não. Abres como um site, no computador, tablet ou telemóvel. Nós configuramos a oficina e, se quiseres, passamos os clientes e viaturas que já tens num Excel ou noutro programa.",
+    a: "Não. Abres como um site, no computador, tablet ou telemóvel. Preparamos tudo por ti e, se quiseres, passamos os clientes e viaturas que já tens num Excel ou noutro programa.",
   },
   {
     q: "Emite faturas certificadas?",

@@ -41,8 +41,8 @@ export function AcceptTermsForm({ email, isUpdate }: { email: string; isUpdate: 
       intro={
         <>
           {isUpdate
-            ? "Para continuares a usar o DriveCell Oficinas, lê e aceita a nova versão."
-            : "Para usares o DriveCell Oficinas, lê e aceita os termos de utilização e a política de privacidade."}
+            ? "Para continuares a usar a DriveCell Oficinas, lê e aceita a nova versão."
+            : "Para usares a DriveCell Oficinas, lê e aceita os termos de utilização e a política de privacidade."}
           {email ? (
             <>
               {" "}

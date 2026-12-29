@@ -1,5 +1,5 @@
 /**
- * Preços do DriveCell Oficinas (IVA incluído). Fonte única para o site e os termos.
+ * Preços da DriveCell Oficinas (IVA incluído). Fonte única para o site e os termos.
  * Decisão de 26/09/2026: 49 €/mês, 490 €/ano.
  * Decisão de 07/10/2026: criar a conta e a formação inicial ficam incluídas para todos;
  * a importação dos dados que a oficina já tem é opcional (99 €, uma vez) e grátis

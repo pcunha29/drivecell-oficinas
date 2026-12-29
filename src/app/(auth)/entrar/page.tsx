@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Entrar",
-  description: "Entra na tua oficina no DriveCell Oficinas com Google ou com email e palavra-passe.",
+  description: "Entra na tua oficina na DriveCell Oficinas com Google ou com email e palavra-passe.",
 };
 
 const ERROR_MESSAGES: Record<string, string> = {

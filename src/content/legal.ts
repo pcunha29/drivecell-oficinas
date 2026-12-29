@@ -1,5 +1,5 @@
 /**
- * Texto legal (termos de serviço e política de privacidade) do DriveCell Oficinas.
+ * Texto legal (termos de serviço e política de privacidade) da DriveCell Oficinas.
  * Fonte única: editar aqui. `TERMS_VERSION` deve ser guardado quando um
  * utilizador aceita os termos (ex.: no registo).
  */
@@ -26,7 +26,7 @@ export const termsClauses: readonly TermsClause[] = [
     id: "t1",
     number: "01",
     title: "Quem somos",
-    body: "O DriveCell Oficinas é prestado pela Flachbau Unipessoal, Lda, NIF 518094650, com sede em Paços de Ferreira. Contacto: geral@drivecell.pt.",
+    body: "A DriveCell Oficinas é prestada pela Flachbau Unipessoal, Lda, NIF 518094650, com sede em Paços de Ferreira. Contacto: geral@drivecell.pt.",
   },
   {
     id: "t2",

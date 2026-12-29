@@ -79,8 +79,8 @@ export default function FolhaDeObraPage() {
       }
       pitch={{
         heading: "A mesma folha de obra, no telemóvel",
-        text: "O papel funciona até ao dia em que precisa de saber que carros estão prontos, o que falta cobrar ou o que se fez naquele carro há dois anos. O DriveCell Oficinas guarda tudo isso por si, no computador da receção ou no telemóvel.",
-        whatsapp: "Olá! Vi a folha de obra no site e gostava de experimentar o DriveCell.",
+        text: "O papel funciona até ao dia em que precisa de saber que carros estão prontos, o que falta cobrar ou o que se fez naquele carro há dois anos. A DriveCell Oficinas guarda tudo isso por si, no computador da receção ou no telemóvel.",
+        whatsapp: "Olá! Vi a folha de obra no site e gostava de experimentar a DriveCell.",
       }}
       faq={[
         {

@@ -93,7 +93,7 @@ export function ResendInviteButton({
           </div>
           <Button asChild variant="outline" size="sm">
             <a
-              href={whatsappShareUrl(`Olá! Este é o teu link de acesso ao DriveCell Oficinas: ${result.link}`)}
+              href={whatsappShareUrl(`Olá! Este é o teu link de acesso à DriveCell Oficinas: ${result.link}`)}
               target="_blank"
               rel="noopener noreferrer"
             >

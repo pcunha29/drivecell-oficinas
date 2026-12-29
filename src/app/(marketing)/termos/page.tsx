@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Termos e privacidade",
   alternates: { canonical: "/termos" },
   description:
-    "Termos de serviço e política de privacidade do DriveCell Oficinas: período de experiência, preço e pagamento, cancelamento, dados dos teus clientes e os teus direitos ao abrigo do RGPD.",
+    "Termos de serviço e política de privacidade da DriveCell Oficinas: período de experiência, preço e pagamento, cancelamento, dados dos teus clientes e os teus direitos ao abrigo do RGPD.",
 };
 
 /** "2026-11-06" → "6 de novembro de 2026" */

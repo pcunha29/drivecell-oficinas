@@ -16,7 +16,7 @@ describe("pedido dos dias grátis", () => {
 
   it("o email mantém a mensagem escrita quando leva a etiqueta no assunto", () => {
     const params = new URLSearchParams(withContactTag(TRIAL_MAILTO, "Google, preços").split("?")[1]);
-    expect(params.get("subject")).toBe("30 dias grátis do DriveCell (Google, preços)");
+    expect(params.get("subject")).toBe("30 dias grátis da DriveCell (Google, preços)");
     expect(params.get("body")).toBe(TRIAL_WHATSAPP_TEXT);
   });
 });

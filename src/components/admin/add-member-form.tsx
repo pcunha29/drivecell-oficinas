@@ -23,7 +23,7 @@ export function AddMemberForm({ workshopId, workshopName }: { workshopId: string
   }, [state]);
 
   const inviteText = state.link
-    ? `Olá! Criei o teu acesso ao DriveCell Oficinas (${workshopName}). Define a tua palavra-passe aqui: ${state.link}`
+    ? `Olá! Criei o teu acesso à DriveCell Oficinas (${workshopName}). Define a tua palavra-passe aqui: ${state.link}`
     : "";
 
   async function copy(text: string) {
@@ -92,7 +92,7 @@ export function AddMemberForm({ workshopId, workshopName }: { workshopId: string
             </Button>
             <Button asChild variant="outline" size="sm">
               <a
-                href={`mailto:${state.email ?? ""}?subject=${encodeURIComponent("Acesso ao DriveCell Oficinas")}&body=${encodeURIComponent(inviteText)}`}
+                href={`mailto:${state.email ?? ""}?subject=${encodeURIComponent("Acesso à DriveCell Oficinas")}&body=${encodeURIComponent(inviteText)}`}
               >
                 Enviar por email
               </a>

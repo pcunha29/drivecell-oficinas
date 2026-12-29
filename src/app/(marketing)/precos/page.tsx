@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Preços do software para oficinas",
   alternates: { canonical: "/precos" },
   description:
-    `Um preço, tudo incluído: ${PRICE_LABEL.monthly} por mês ou ${PRICE_LABEL.yearly} por ano, IVA incluído. Pede ${PRICING.trialDays} dias grátis do DriveCell Oficinas, sem cartão: configuramos a tua oficina e cancelas quando quiseres.`,
+    `Um preço, tudo incluído: ${PRICE_LABEL.monthly} por mês ou ${PRICE_LABEL.yearly} por ano, IVA incluído. Pede ${PRICING.trialDays} dias grátis da DriveCell Oficinas, sem cartão: preparamos tudo por ti e cancelas quando quiseres.`,
 };
 
 const INCLUDED = [
@@ -24,7 +24,7 @@ const INCLUDED = [
   "Controlo do que está pago e por pagar",
   "Faturação por mês e por ano, com margem opcional",
   "Computador, tablet e telemóvel",
-  "Exportação de todos os dados",
+  "Os teus dados são teus: tiras tudo quando quiseres",
   "Alojamento na UE com cópias de segurança diárias",
   "Conta criada por nós e formação inicial da equipa",
   "Suporte por email e WhatsApp",
@@ -36,12 +36,12 @@ const START_STEPS = [
     text: "Mandas mensagem por WhatsApp ou email. Perguntamos-te o nome da oficina, o teu email e o que usas hoje.",
   },
   {
-    title: "Configuramos a oficina",
+    title: "Preparamos tudo por ti",
     text: "Criamos a conta da tua oficina e ensinamos a equipa a usar a app. Se quiseres, passamos para lá os clientes e viaturas que já tens.",
   },
   {
     title: "Experimentas e decides",
-    text: `Usas a app ${PRICING.trialDays} dias com os teus clientes, sem cartão. Só começam a contar no dia da formação. Se não continuares, a conta passa a só-leitura e os dados ficam guardados.`,
+    text: `Usas a app ${PRICING.trialDays} dias com os teus clientes, sem cartão. Só começam a contar no dia da formação. Se ficares por aqui, continuas a ver tudo, só não podes alterar.`,
   },
 ] as const;
 
@@ -59,7 +59,7 @@ const FAQ = [
     a: "Não. Cancelas quando quiseres e manténs o acesso até ao fim do período pago.",
   },
   {
-    q: "Há custo de configuração?",
+    q: "Há custo de entrada?",
     a: `Não. Criar a conta, ensinar a tua equipa (até ${PRICING.trainingHours} hora, à distância ou na oficina) e passar para a app os clientes e viaturas que já tens num Excel ou no teu programa de faturação está tudo incluído. Só se os dados estiverem em papel ou precisarem de muita limpeza é que te dizemos o preço antes, e decides tu.`,
   },
   {
@@ -114,7 +114,7 @@ export default function PrecosPage() {
       {/* Como começamos */}
       <section aria-labelledby="t-comecar" className={cn(coluna, entreSeccoes)}>
         <h2 id="t-comecar" className={h2}>
-          Nós tratamos da configuração
+          Como começas
         </h2>
         <StepList steps={START_STEPS} className="mt-8 md:mt-12" />
       </section>

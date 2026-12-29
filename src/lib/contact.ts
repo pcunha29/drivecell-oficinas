@@ -2,7 +2,7 @@ import { isExamplePath } from "@/lib/example/mode";
 import { PRICING } from "@/lib/pricing";
 
 /**
- * Contactos do DriveCell Oficinas (pedir os dias grátis, reativar contas).
+ * Contactos da DriveCell Oficinas (pedir os dias grátis, reativar contas).
  * Marcadores a substituir pelos valores reais antes de publicar.
  */
 export const CONTACT_EMAIL = "geral@drivecell.pt";
@@ -13,12 +13,12 @@ export const CONTACT_PHONE = "+351913614963";
 export const CONTACT_PHONE_LABEL = CONTACT_PHONE.replace(/^\+351/, "").replace(/(\d{3})(?=\d)/g, "$1\u00A0");
 
 /** Pedido dos dias grátis: pronta a enviar, sem espaços por preencher. O nome, a oficina e o email pedem-se na resposta. */
-export const TRIAL_WHATSAPP_TEXT = `Olá! Quero os ${PRICING.trialDays} dias grátis do DriveCell para a minha oficina.`;
-export const TRIAL_EMAIL_SUBJECT = `${PRICING.trialDays} dias grátis do DriveCell`;
+export const TRIAL_WHATSAPP_TEXT = `Olá! Quero os ${PRICING.trialDays} dias grátis da DriveCell para a minha oficina.`;
+export const TRIAL_EMAIL_SUBJECT = `${PRICING.trialDays} dias grátis da DriveCell`;
 /** O mesmo pedido, feito dentro da oficina de exemplo. */
-export const EXAMPLE_WHATSAPP_TEXT = `Olá! Experimentei a oficina de exemplo e quero os ${PRICING.trialDays} dias grátis do DriveCell para a minha oficina.`;
+export const EXAMPLE_WHATSAPP_TEXT = `Olá! Experimentei a oficina de exemplo e quero os ${PRICING.trialDays} dias grátis da DriveCell para a minha oficina.`;
 /** "Fala connosco": quem prefere que lhe mostremos o programa. */
-export const SHOW_WHATSAPP_TEXT = "Olá! Gostava que me mostrassem o DriveCell.";
+export const SHOW_WHATSAPP_TEXT = "Olá! Gostava que me mostrassem a DriveCell.";
 
 export function whatsappUrl(text?: string): string {
   const base = `https://wa.me/${CONTACT_PHONE.replace(/\D/g, "")}`;

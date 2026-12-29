@@ -75,8 +75,8 @@ export default function OrcamentoOficinaPage() {
       }
       pitch={{
         heading: "Do orçamento ao que falta cobrar",
-        text: "No DriveCell Oficinas, as peças e a mão de obra ficam na ordem de reparação de cada carro, com o total calculado. Quando o carro é entregue, vê logo o que está pago e o que falta cobrar.",
-        whatsapp: "Olá! Vi o modelo de orçamento no site e gostava de experimentar o DriveCell.",
+        text: "Na DriveCell Oficinas, as peças e a mão de obra ficam na ordem de reparação de cada carro, com o total calculado. Quando o carro é entregue, vê logo o que está pago e o que falta cobrar.",
+        whatsapp: "Olá! Vi o modelo de orçamento no site e gostava de experimentar a DriveCell.",
       }}
       faq={[
         {

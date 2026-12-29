@@ -87,8 +87,8 @@ export default function OrdemDeReparacaoPage() {
       }
       pitch={{
         heading: "A ordem de reparação, sem papel",
-        text: "No DriveCell Oficinas, cada carro que entra tem a sua ordem de reparação, com o cliente, a viatura e os trabalhos. Passa de «em espera» a «entregue» num quadro, e o histórico fica guardado pela matrícula.",
-        whatsapp: "Olá! Vi a ordem de reparação no site e gostava de experimentar o DriveCell.",
+        text: "Na DriveCell Oficinas, cada carro que entra tem a sua ordem de reparação, com o cliente, a viatura e os trabalhos. Passa de «em espera» a «entregue» num quadro, e o histórico fica guardado pela matrícula.",
+        whatsapp: "Olá! Vi a ordem de reparação no site e gostava de experimentar a DriveCell.",
       }}
       faq={[
         {

@@ -58,11 +58,11 @@ describe("etiqueta no WhatsApp/email do pedido dos dias grátis", () => {
 
   it("acrescenta a etiqueta à mensagem do WhatsApp e ao assunto do email, sem '+'", () => {
     const wa = withContactTag(
-      whatsappUrl("Olá! Quero os 30 dias grátis do DriveCell para a minha oficina."),
+      whatsappUrl("Olá! Quero os 30 dias grátis da DriveCell para a minha oficina."),
       "Google, preços",
     );
     expect(new URL(wa).searchParams.get("text")).toBe(
-      "Olá! Quero os 30 dias grátis do DriveCell para a minha oficina. (Google, preços)",
+      "Olá! Quero os 30 dias grátis da DriveCell para a minha oficina. (Google, preços)",
     );
     expect(wa).not.toContain("+");
 
