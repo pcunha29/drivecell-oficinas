@@ -115,6 +115,7 @@ export function VehicleHistory({ vehicleId, onOpenOrder }: VehicleHistoryProps) 
                 <button
                   type="button"
                   onClick={() => onOpenOrder(order.id)}
+                  data-medir="viatura:abriu_ordem_do_historico"
                   className="mt-2 text-xs font-medium text-primary underline-offset-2 hover:underline"
                 >
                   Abrir ordem

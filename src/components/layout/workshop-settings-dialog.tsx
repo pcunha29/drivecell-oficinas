@@ -40,7 +40,7 @@ export function WorkshopSettingsDialog({ open, onOpenChange }: WorkshopSettingsD
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md" data-janela="definicoes">
         <DialogHeader>
           <DialogTitle>Definições da oficina</DialogTitle>
           <DialogDescription>{workshop?.name ?? ""}</DialogDescription>
@@ -61,6 +61,7 @@ export function WorkshopSettingsDialog({ open, onOpenChange }: WorkshopSettingsD
               id="track-costs"
               checked={trackCosts}
               onCheckedChange={(value) => void change(value)}
+              data-medir={trackCosts ? "opcoes:desligou_custos" : "opcoes:ligou_custos"}
               disabled={!isOwner || saving || !workshop}
               aria-label="Registar o custo das peças"
             />

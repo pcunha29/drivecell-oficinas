@@ -23,13 +23,22 @@ type Props = {
   label?: string;
   /** Mensagem já escrita no WhatsApp. */
   message?: string;
+  /** Marca o botão para as estatísticas da oficina de exemplo. */
+  "data-medir"?: string;
 };
 
 /**
  * "Pedir 30 dias grátis". No computador desce até ao contacto; no telemóvel abre logo o WhatsApp
  * com a mensagem escrita. São dois links e o CSS mostra um: o endereço é sempre o certo, mesmo sem JavaScript.
  */
-export function DemoButton({ origin, className, short, label, message = TRIAL_WHATSAPP_TEXT }: Props) {
+export function DemoButton({
+  origin,
+  className,
+  short,
+  label,
+  message = TRIAL_WHATSAPP_TEXT,
+  "data-medir": medir,
+}: Props) {
   const pathname = usePathname();
   return (
     <>
@@ -40,6 +49,7 @@ export function DemoButton({ origin, className, short, label, message = TRIAL_WH
         target="_blank"
         rel="noopener noreferrer"
         aria-label={label ? `${label} por WhatsApp` : LABEL_MOBILE}
+        data-medir={medir}
         className={cn(className, "md:hidden")}
       >
         {label ?? (short ? LABEL : LABEL_MOBILE)}
@@ -47,6 +57,7 @@ export function DemoButton({ origin, className, short, label, message = TRIAL_WH
       <Link
         href={PAGES_WITH_CONTACT.includes(pathname) ? "#contacto" : "/#contacto"}
         onClick={() => trackDemoCta(origin)}
+        data-medir={medir}
         className={cn(className, "max-md:hidden")}
       >
         {label ?? LABEL}

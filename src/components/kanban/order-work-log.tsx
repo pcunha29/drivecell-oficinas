@@ -128,6 +128,7 @@ export function OrderWorkLog({ orderId }: OrderWorkLogProps) {
           </label>
           <textarea
             id={`log-input-${orderId}`}
+            data-nota
             rows={2}
             maxLength={2000}
             value={draft}

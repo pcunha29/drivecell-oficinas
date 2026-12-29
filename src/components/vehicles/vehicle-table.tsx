@@ -61,6 +61,7 @@ export function VehicleTable() {
           placeholder="Matrícula, marca, modelo ou cliente…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          data-medir="pesquisa"
           className={cn("w-full pl-9 min-h-[44px] text-base")}
         />
       </div>

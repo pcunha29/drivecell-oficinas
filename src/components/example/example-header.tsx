@@ -27,12 +27,12 @@ export function ExampleHeader() {
           <Settings className="h-4 w-4" />
           Definições da oficina
         </DropdownMenuItem>
-        <DropdownMenuItem className={item} onSelect={() => window.location.assign(EXAMPLE_PATH)}>
+        <DropdownMenuItem className={item} data-medir="opcoes:recomecou" onSelect={() => window.location.assign(EXAMPLE_PATH)}>
           <RotateCcw className="h-4 w-4" />
           Recomeçar o exemplo
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/" className={item}>
+          <Link href="/" className={item} data-medir="voltar_ao_site:menu">
             <ArrowLeft className="h-4 w-4" />
             Voltar ao site
           </Link>

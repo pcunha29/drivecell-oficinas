@@ -119,7 +119,7 @@ export function HeaderBar({ userName, avatarUrl, children }: HeaderBarProps) {
                 <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuContent align="end" className="w-56" data-janela="menu">
               {children}
             </DropdownMenuContent>
           </DropdownMenu>

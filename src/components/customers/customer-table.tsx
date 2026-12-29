@@ -61,6 +61,7 @@ export function CustomerTable() {
           placeholder="Procurar cliente…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          data-medir="pesquisa"
           className={cn("w-full pl-9 min-h-[44px] text-base")}
         />
       </div>

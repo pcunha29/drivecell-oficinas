@@ -1,4 +1,10 @@
 import { trackExampleUse } from "@/lib/analytics/events";
+import {
+  trackExampleMove,
+  trackExampleNote,
+  trackExampleOrderSave,
+  trackExampleSave,
+} from "@/lib/analytics/example";
 import { customerSlugNumber } from "@/lib/customer-slug";
 import type { OrderUpdate } from "@/lib/repositories/orders";
 import type { Appointment, AppointmentInput, Customer, OrderNote, OrderStatus, ServiceOrder, Vehicle } from "@/types";
@@ -53,11 +59,13 @@ export async function createCustomer(input: Omit<Customer, "id" | "slug">): Prom
   const last = Math.max(0, ...customers.map((c) => customerSlugNumber(c.slug) ?? 0));
   const customer: Customer = { ...input, id: newId("cliente"), slug: `c-${last + 1}` };
   customers.push(customer);
+  trackExampleSave("cliente", "criou");
   return copy(customer);
 }
 
 export async function updateCustomer(id: string, input: Partial<Omit<Customer, "id" | "slug">>): Promise<Customer> {
   const customer = findOrFail(change().customers, id, "Cliente não encontrado.");
+  trackExampleSave("cliente", "guardou");
   return copy(Object.assign(customer, input));
 }
 
@@ -67,6 +75,7 @@ export async function deleteCustomer(id: string): Promise<void> {
   for (const vehicle of store.vehicles.filter((v) => v.customerId === id)) removeVehicle(store, vehicle.id);
   removeOrders(store, (o) => o.customerId === id);
   for (const a of store.appointments) if (a.customerId === id) a.customerId = null;
+  trackExampleSave("cliente", "eliminou");
 }
 
 // Viaturas ------------------------------------------------------------------
@@ -86,13 +95,16 @@ export async function createVehicle(input: Omit<Vehicle, "id">): Promise<Vehicle
   assertPlateIsFree(vehicles, input.plate);
   const vehicle: Vehicle = { ...input, id: newId("viatura") };
   vehicles.push(vehicle);
+  trackExampleSave("viatura", "criou");
   return copy(vehicle);
 }
 
 export async function updateVehicle(id: string, input: Partial<Omit<Vehicle, "id">>): Promise<Vehicle> {
   const { vehicles } = change();
   assertPlateIsFree(vehicles, input.plate, id);
-  return copy(Object.assign(findOrFail(vehicles, id, "Viatura não encontrada."), input));
+  const vehicle = findOrFail(vehicles, id, "Viatura não encontrada.");
+  trackExampleSave("viatura", "guardou");
+  return copy(Object.assign(vehicle, input));
 }
 
 function removeVehicle(store: ExampleData, id: string) {
@@ -103,6 +115,7 @@ function removeVehicle(store: ExampleData, id: string) {
 
 export async function deleteVehicle(id: string): Promise<void> {
   removeVehicle(change(), id);
+  trackExampleSave("viatura", "eliminou");
 }
 
 // Ordens --------------------------------------------------------------------
@@ -133,7 +146,7 @@ export async function fetchOrderById(id: string): Promise<ServiceOrder | undefin
 }
 
 /** Como a função SQL `save_order`: o que vier a faltar mantém o valor que tinha. */
-export async function saveOrder(orderId: string | null, input: OrderUpdate): Promise<ServiceOrder> {
+function writeOrder(orderId: string | null, input: OrderUpdate) {
   const store = change();
   const now = new Date().toISOString();
   const previous = orderId ? findOrFail(store.orders, orderId, "Ordem não encontrada.") : null;
@@ -165,15 +178,26 @@ export async function saveOrder(orderId: string | null, input: OrderUpdate): Pro
   trackStay(order, previous?.status ?? null, now);
 
   store.orders = previous ? store.orders.map((o) => (o.id === order.id ? order : o)) : [order, ...store.orders];
+  return { previous, order };
+}
+
+/** Guardar na janela da ordem. */
+export async function saveOrder(orderId: string | null, input: OrderUpdate): Promise<ServiceOrder> {
+  const { previous, order } = writeOrder(orderId, input);
+  trackExampleOrderSave(previous, order);
   return copy(order);
 }
 
+/** Largar o carro noutra coluna do quadro. */
 export async function moveOrderStatus(id: string, status: OrderStatus): Promise<ServiceOrder> {
-  return saveOrder(id, { status });
+  const { previous, order } = writeOrder(id, { status });
+  if (previous) trackExampleMove(previous.status, status);
+  return copy(order);
 }
 
 export async function deleteOrder(id: string): Promise<void> {
   removeOrders(change(), (o) => o.id === id);
+  trackExampleSave("ordem", "eliminou");
 }
 
 // Registo de trabalho -------------------------------------------------------
@@ -200,6 +224,7 @@ export async function addOrderNote(orderId: string, body: string): Promise<Order
     createdAt: new Date().toISOString(),
   };
   change().notes.push(note);
+  trackExampleNote("adicionou_nota");
   return copy(note);
 }
 
@@ -207,6 +232,7 @@ export async function deleteOrderNote(id: string): Promise<boolean> {
   const store = change();
   const before = store.notes.length;
   store.notes = store.notes.filter((n) => n.id !== id);
+  trackExampleNote("apagou_nota");
   return store.notes.length < before;
 }
 
@@ -232,15 +258,18 @@ const normalized = (input: AppointmentInput): AppointmentInput => ({
 export async function createAppointment(input: AppointmentInput): Promise<Appointment> {
   const appointment: Appointment = { ...normalized(input), id: newId("marcacao") };
   change().appointments.push(appointment);
+  trackExampleSave("marcacao", "criou");
   return copy(appointment);
 }
 
 export async function updateAppointment(id: string, input: AppointmentInput): Promise<Appointment> {
   const appointment = findOrFail(change().appointments, id, "not_found");
+  trackExampleSave("marcacao", "guardou");
   return copy(Object.assign(appointment, normalized(input)));
 }
 
 export async function deleteAppointment(id: string): Promise<void> {
   const store = change();
   store.appointments = store.appointments.filter((a) => a.id !== id);
+  trackExampleSave("marcacao", "eliminou");
 }

@@ -23,7 +23,7 @@ export function BlockPicker({ blocks, isVisible, setVisible, reset }: BlockPicke
           Personalizar
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72">
+      <DropdownMenuContent align="end" className="w-72" data-janela="personalizar">
         <DropdownMenuPrimitive.Label className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
           Blocos visíveis
         </DropdownMenuPrimitive.Label>
@@ -34,6 +34,7 @@ export function BlockPicker({ blocks, isVisible, setVisible, reset }: BlockPicke
               key={block.id}
               checked={checked}
               onCheckedChange={(value) => setVisible(block.id, value === true)}
+              data-medir={`faturacao:${checked ? "escondeu" : "mostrou"}_${block.id}`}
               onSelect={(e) => e.preventDefault()}
               className="relative flex min-h-[44px] cursor-pointer select-none items-center gap-3 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-muted"
             >
@@ -52,6 +53,7 @@ export function BlockPicker({ blocks, isVisible, setVisible, reset }: BlockPicke
         <DropdownMenuPrimitive.Separator className="my-1 h-px bg-border" />
         <DropdownMenuPrimitive.Item
           onSelect={() => reset()}
+          data-medir="faturacao:repor_blocos"
           className="flex min-h-[44px] cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm text-muted-foreground outline-none focus:bg-muted focus:text-foreground"
         >
           Repor a vista original

@@ -178,6 +178,7 @@ export function OrderCard({ order, onClick, onEdit }: OrderCardProps) {
             {...attributes}
             {...listeners}
             aria-label="Arrastar"
+            data-arrasta="carro"
             onClick={(e) => e.stopPropagation()}
           >
             <GripVertical className="h-5 w-5" />

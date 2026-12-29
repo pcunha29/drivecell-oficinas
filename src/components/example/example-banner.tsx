@@ -42,12 +42,17 @@ export function ExampleBanner() {
         <div className={cn(pageContainer, "flex items-center gap-2 py-1.5 md:gap-8 md:py-2.5")}>
           <p className="m-0 flex-1 text-base leading-snug text-on-dark max-md:hidden">{text}</p>
           <div className="flex flex-1 gap-2 md:flex-none md:gap-3">
-            <Link href="/" className={cn(pill, "border border-white/60 text-white hover:bg-white hover:text-night")}>
+            <Link
+              href="/"
+              data-medir="voltar_ao_site:faixa"
+              className={cn(pill, "border border-white/60 text-white hover:bg-white hover:text-night")}
+            >
               <ArrowLeft className="size-4 shrink-0" aria-hidden />
               Voltar ao site
             </Link>
             <DemoButton
               origin="exemplo"
+              data-medir="pedir_dias"
               label={`Pedir ${PRICING.trialDays} dias grátis`}
               message={EXAMPLE_WHATSAPP_TEXT}
               className={cn(pill, "bg-accent-soft text-night hover:bg-white")}

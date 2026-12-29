@@ -10,6 +10,7 @@ import { useVehicleStore } from "@/stores/vehicle-store";
 import { useWorkshopStore } from "@/stores/workshop-store";
 import { ExampleBanner } from "./example-banner";
 import { ExampleHeader } from "./example-header";
+import { useExampleMetrics } from "./use-example-metrics";
 
 /** Esvazia as lojas ao sair, para a app a sério nunca mostrar dados de exemplo (nem por um instante). */
 function clearStores() {
@@ -23,6 +24,7 @@ function clearStores() {
 /** O mesmo que o AppProvider, sem conta: enche as lojas da app com a oficina de exemplo. */
 export function ExampleShell({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
+  useExampleMetrics();
 
   useEffect(() => {
     let active = true;

@@ -40,6 +40,7 @@ export function DayAgenda({ weekDays, selectedDay, today, events, canCreate, onS
               key={day}
               type="button"
               onClick={() => onSelectDay(day)}
+              data-medir="calendario:escolheu_dia"
               aria-pressed={isSelected}
               aria-label={`${formatDayLong(day)}${count > 0 ? `, ${count} ${count === 1 ? "marcação" : "marcações"}` : ""}`}
               className={cn(

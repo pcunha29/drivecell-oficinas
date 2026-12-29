@@ -14,18 +14,33 @@ export type DemoChannel = "whatsapp" | "email";
  * pedido); no telemóvel abrem logo o WhatsApp e contam como pedido (pedido_demonstracao), com a mesma origem.
  */
 export type DemoCtaOrigin = "cabecalho" | "hero" | "precos" | "perguntas" | "exemplo";
-/** Onde está o botão que abre a oficina de exemplo. */
-export type ExampleOrigin = "hero" | "videos" | "modelos";
+/**
+ * Por onde se entrou na oficina de exemplo: o botão do site em que se clicou, "link_direto" (Facebook,
+ * WhatsApp, endereço escrito) ou "site" (veio do site mas noutro separador, sem passar pela contagem do botão).
+ */
+export type ExampleOrigin = "hero" | "videos" | "modelos" | "link_direto" | "site";
+
+/**
+ * O que se passou com a oficina de exemplo desde que a página foi carregada. Vive só em memória,
+ * não identifica ninguém e desaparece ao recarregar ou fechar.
+ */
+export const exampleVisit = {
+  state: "nao" as "nao" | "abriu" | "mexeu",
+  /** O clique no botão do site já contou esta entrada. */
+  countedByClick: false,
+};
 
 /**
  * Eventos de conversão (Vercel Web Analytics, sem cookies).
  * Nomes curtos e estáveis: mudar o nome parte o histórico no painel.
- * No plano Pro cada evento leva no máximo 2 propriedades: por isso a fonte vai num
- * evento à parte (pedido_por_fonte) em vez de uma 3.ª propriedade no pedido.
+ * No plano Pro cada evento leva até 32 propriedades (vercel.com/docs/analytics/limits-and-pricing). A fonte
+ * do pedido continua num evento à parte (pedido_por_fonte), de quando o limite era 2, para não partir o histórico.
+ * O painel não cruza propriedades: cada valor tem de se perceber sozinho.
+ * `exemplo` diz se quem pediu tinha aberto a oficina de exemplo, ou mexido nela, antes de pedir.
  */
 export function trackDemoRequest(channel: DemoChannel, origin: DemoOrigin) {
   try {
-    track("pedido_demonstracao", { canal: channel, origem: origin });
+    track("pedido_demonstracao", { canal: channel, origem: origin, exemplo: exampleVisit.state });
     const { fonte, campanha } = currentAttribution();
     track("pedido_por_fonte", { fonte, campanha });
   } catch {
@@ -41,10 +56,10 @@ export function trackDemoCta(origin: DemoCtaOrigin) {
   }
 }
 
-/** Clique para abrir a oficina de exemplo. */
+/** Entrada na oficina de exemplo: clique no botão do site, ou chegada direta (ver trackExampleEntry). */
 export function trackExampleOpen(origin: ExampleOrigin) {
   try {
-    track("exemplo_aberto", { origem: origin, fonte: currentAttribution().fonte });
+    track("exemplo_aberto", { origem: origin, ...currentAttribution() });
   } catch {
     // idem
   }
@@ -52,6 +67,7 @@ export function trackExampleOpen(origin: ExampleOrigin) {
 
 /** Primeira alteração feita na oficina de exemplo: alguém mexeu mesmo. Nunca leva o que foi escrito. */
 export function trackExampleUse() {
+  exampleVisit.state = "mexeu";
   try {
     track("exemplo_usado", { fonte: currentAttribution().fonte });
   } catch {

@@ -45,6 +45,7 @@ export function TopCustomers({ rows, customerName, trackCosts }: Props) {
                 type="button"
                 aria-pressed={metric === value}
                 onClick={() => setMetric(value)}
+                data-medir={value === "margin" ? "faturacao:clientes_por_margem" : "faturacao:clientes_por_faturado"}
                 className={cn(
                   "min-h-9 cursor-pointer rounded-[5px] px-3 transition-colors",
                   metric === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",

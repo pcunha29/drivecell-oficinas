@@ -188,6 +188,7 @@ export default function FaturacaoPage() {
         <Label htmlFor="year">Ano</Label>
         <Select
           id="year"
+          data-medir="faturacao:ano"
           value={activeYear}
           onChange={(e) => {
             setSelectedYear(e.target.value);
@@ -206,6 +207,7 @@ export default function FaturacaoPage() {
         <Label htmlFor="month">Mês</Label>
         <Select
           id="month"
+          data-medir="faturacao:mes"
           value={selectedMonth}
           onChange={(e) => setSelectedMonth(e.target.value)}
           className="min-h-[44px] w-full text-base"

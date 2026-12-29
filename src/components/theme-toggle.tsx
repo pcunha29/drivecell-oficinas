@@ -31,6 +31,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       size="icon"
       className={cn("min-h-[44px] min-w-[44px]", className)}
       onClick={() => setTheme(isDark ? "light" : "dark")}
+      data-medir={isDark ? "opcoes:tema_claro" : "opcoes:tema_escuro"}
       aria-label={isDark ? "Modo claro" : "Modo escuro"}
     >
       {isDark ? (

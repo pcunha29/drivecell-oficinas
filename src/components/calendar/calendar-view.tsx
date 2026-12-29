@@ -158,6 +158,7 @@ export function CalendarView() {
             size="icon"
             className="size-11 shrink-0"
             onClick={() => setAnchor(addDays(anchor, -step))}
+            data-medir={view === "semana" ? "calendario:semana_anterior" : "calendario:dia_anterior"}
             aria-label={view === "semana" ? "Semana anterior" : "Dia anterior"}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -167,6 +168,7 @@ export function CalendarView() {
             variant="outline"
             className="min-h-[44px]"
             onClick={() => setAnchor(today)}
+            data-medir="calendario:hoje"
             disabled={view === "semana" ? days.includes(today) : anchor === today}
           >
             Hoje
@@ -177,6 +179,7 @@ export function CalendarView() {
             size="icon"
             className="size-11 shrink-0"
             onClick={() => setAnchor(addDays(anchor, step))}
+            data-medir={view === "semana" ? "calendario:semana_seguinte" : "calendario:dia_seguinte"}
             aria-label={view === "semana" ? "Semana seguinte" : "Dia seguinte"}
           >
             <ChevronRight className="h-4 w-4" />
@@ -194,6 +197,7 @@ export function CalendarView() {
                 key={v}
                 type="button"
                 onClick={() => setView(v)}
+                data-medir={`calendario:vista_${v}`}
                 aria-pressed={view === v}
                 className={cn(
                   "min-h-[40px] rounded-md px-4 text-sm font-medium transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

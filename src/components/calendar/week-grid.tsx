@@ -113,6 +113,7 @@ export function WeekGrid({ days, events, today, nowMinutes, canCreate, onCreate,
                 // Ganchos para o scripts/gravar-demo.mjs (sem efeito visual).
                 data-day={day}
                 data-start-hour={startHour}
+                data-medir="calendario:horario_livre"
                 className={cn("relative border-l border-border", canCreate && "cursor-pointer", isToday && "bg-primary/[0.03]")}
                 style={{ height: gridHeight }}
                 onClick={handleSlotClick(day)}
