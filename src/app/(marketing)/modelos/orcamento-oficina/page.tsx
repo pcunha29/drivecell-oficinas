@@ -14,8 +14,7 @@ export default function OrcamentoOficinaPage() {
   return (
     <TemplateLanding
       modelo={m}
-      titleStart="Orçamento para oficina,"
-      titleEm="claro para o cliente."
+      title="Orçamento para oficina, claro para o cliente"
       intro="Um bom orçamento separa as peças da mão de obra, mostra o IVA e diz até quando é válido. Descarregue o modelo e entregue-o impresso ou envie-o em PDF."
       imageAlt="Exemplo de orçamento de oficina preenchido à mão: peças e mão de obra, totais com IVA, condições e aceitação do cliente"
       downloads={{
@@ -23,7 +22,7 @@ export default function OrcamentoOficinaPage() {
         xlsx: { title: "Faz as contas", text: "Linhas, peças, mão de obra, IVA e total." },
         docx: { title: "Com o nome da oficina", text: "Edite, ponha o logótipo e envie." },
       }}
-      fieldsHeading="O que deve ter um orçamento de oficina."
+      fieldsHeading="O que deve ter um orçamento de oficina"
       fields={[
         { title: "Dados da oficina", text: "Nome, morada, NIF e contacto. O cliente tem de saber a quem ligar." },
         {
@@ -49,7 +48,7 @@ export default function OrcamentoOficinaPage() {
           text: "A assinatura do cliente, ou uma resposta por escrito numa mensagem, a aceitar o orçamento.",
         },
       ]}
-      stepsHeading="Do orçamento à reparação."
+      stepsHeading="Do orçamento à reparação"
       steps={[
         {
           title: "Depois do diagnóstico",
@@ -70,15 +69,14 @@ export default function OrcamentoOficinaPage() {
       ]}
       note={
         <p className="m-0">
-          <strong className="font-semibold text-ink">O orçamento não é uma fatura.</strong> Depois do trabalho
+          <strong className="font-semibold text-night">O orçamento não é uma fatura.</strong> Depois do trabalho
           feito, a fatura tem de ser emitida num programa de faturação certificado.
         </p>
       }
       pitch={{
-        heading: "Do orçamento",
-        headingEm: "ao que falta cobrar.",
-        text: "No DriveCell Oficinas, as peças e a mão de obra ficam na ordem de reparação de cada carro, com o total calculado. Quando o carro é entregue, vê logo o que está pago e o que falta cobrar.",
-        whatsapp: "Olá! Vi o modelo de orçamento no site e gostava de experimentar o DriveCell.",
+        heading: "Do orçamento ao que falta cobrar",
+        text: "Na DriveCell Oficinas, as peças e a mão de obra ficam na ordem de reparação de cada carro, com o total calculado. Quando o carro é entregue, vê logo o que está pago e o que falta cobrar.",
+        whatsapp: "Olá! Vi o modelo de orçamento no site e gostava de experimentar a DriveCell.",
       }}
       faq={[
         {

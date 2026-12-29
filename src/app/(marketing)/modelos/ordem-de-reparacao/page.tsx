@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ligacaoTexto } from "@/components/marketing/styles";
 import { TemplateLanding, templateMetadata } from "@/components/marketing/template-landing";
 import { modelo } from "@/content/modelos";
 
@@ -15,8 +16,7 @@ export default function OrdemDeReparacaoPage() {
   return (
     <TemplateLanding
       modelo={m}
-      titleStart="Ordem de reparação,"
-      titleEm="assinada à entrada."
+      title="Ordem de reparação, assinada à entrada"
       intro="A ordem de reparação é o que o cliente assina quando deixa o carro: o que pediu, o estado em que o carro entrou, o que autoriza e até que valor. Descarregue o modelo, com um desenho do carro para marcar os danos."
       imageAlt="Exemplo de ordem de reparação preenchida à mão: cliente, viatura, danos marcados no desenho do carro, trabalhos autorizados e assinaturas"
       downloads={{
@@ -24,7 +24,7 @@ export default function OrdemDeReparacaoPage() {
         xlsx: { title: "Para o computador", text: "Preencha e guarde uma por matrícula." },
         docx: { title: "Com o nome da oficina", text: "Edite, ponha o logótipo e imprima." },
       }}
-      fieldsHeading="O que deve ter uma ordem de reparação."
+      fieldsHeading="O que deve ter uma ordem de reparação"
       fields={[
         {
           title: "Cliente e contacto",
@@ -56,7 +56,7 @@ export default function OrdemDeReparacaoPage() {
           text: "Do cliente e de quem recebeu o carro, com a data. E, no fim, a assinatura no levantamento.",
         },
       ]}
-      stepsHeading="Como usar a ordem de reparação."
+      stepsHeading="Como usar a ordem de reparação"
       steps={[
         {
           title: "Com o cliente ao lado",
@@ -77,19 +77,18 @@ export default function OrdemDeReparacaoPage() {
       ]}
       note={
         <p className="m-0">
-          <strong className="font-semibold text-ink">Ordem de reparação ou folha de obra?</strong> Muitas oficinas
+          <strong className="font-semibold text-night">Ordem de reparação ou folha de obra?</strong> Muitas oficinas
           usam só uma. A ordem de reparação serve para combinar com o cliente o que se vai fazer; a{" "}
-          <Link href="/modelos/folha-de-obra-oficina" className="text-accent underline underline-offset-2">
+          <Link href="/modelos/folha-de-obra-oficina" className={ligacaoTexto}>
             folha de obra
           </Link>{" "}
           regista o que foi feito, com peças e horas.
         </p>
       }
       pitch={{
-        heading: "A ordem de reparação,",
-        headingEm: "sem papel.",
-        text: "No DriveCell Oficinas, cada carro que entra tem a sua ordem de reparação, com o cliente, a viatura e os trabalhos. Passa de «em espera» a «entregue» num quadro, e o histórico fica guardado pela matrícula.",
-        whatsapp: "Olá! Vi a ordem de reparação no site e gostava de experimentar o DriveCell.",
+        heading: "A ordem de reparação, sem papel",
+        text: "Na DriveCell Oficinas, cada carro que entra tem a sua ordem de reparação, com o cliente, a viatura e os trabalhos. Passa de «em espera» a «entregue» num quadro, e o histórico fica guardado pela matrícula.",
+        whatsapp: "Olá! Vi a ordem de reparação no site e gostava de experimentar a DriveCell.",
       }}
       faq={[
         {

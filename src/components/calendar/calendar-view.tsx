@@ -21,6 +21,7 @@ import {
   weekDays,
   type CalendarEvent,
 } from "@/lib/calendar";
+import { useAppBase } from "@/lib/hooks/use-app-base";
 import { fetchOrders } from "@/lib/repositories/orders";
 import { useAppointmentStore } from "@/stores/appointment-store";
 import { useCustomerStore } from "@/stores/customer-store";
@@ -39,6 +40,7 @@ function initialView(): View {
 
 export function CalendarView() {
   const router = useRouter();
+  const base = useAppBase();
   const calendarEnabled = useCalendarEnabled();
   const workshopLoaded = useWorkshopStore((s) => s.workshop !== null);
   const canWrite = useCanWrite();
@@ -69,8 +71,8 @@ export function CalendarView() {
   // Opção desligada pelo admin enquanto a página está aberta: volta ao quadro.
   // Só com a oficina carregada (sem ela, «desligada» seria só falta de dados).
   useEffect(() => {
-    if (workshopLoaded && !calendarEnabled) router.replace("/app");
-  }, [workshopLoaded, calendarEnabled, router]);
+    if (workshopLoaded && !calendarEnabled) router.replace(base);
+  }, [workshopLoaded, calendarEnabled, router, base]);
 
   useEffect(() => {
     void loadRange(from, to);
@@ -156,6 +158,7 @@ export function CalendarView() {
             size="icon"
             className="size-11 shrink-0"
             onClick={() => setAnchor(addDays(anchor, -step))}
+            data-medir={view === "semana" ? "calendario:semana_anterior" : "calendario:dia_anterior"}
             aria-label={view === "semana" ? "Semana anterior" : "Dia anterior"}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -165,6 +168,7 @@ export function CalendarView() {
             variant="outline"
             className="min-h-[44px]"
             onClick={() => setAnchor(today)}
+            data-medir="calendario:hoje"
             disabled={view === "semana" ? days.includes(today) : anchor === today}
           >
             Hoje
@@ -175,6 +179,7 @@ export function CalendarView() {
             size="icon"
             className="size-11 shrink-0"
             onClick={() => setAnchor(addDays(anchor, step))}
+            data-medir={view === "semana" ? "calendario:semana_seguinte" : "calendario:dia_seguinte"}
             aria-label={view === "semana" ? "Semana seguinte" : "Dia seguinte"}
           >
             <ChevronRight className="h-4 w-4" />
@@ -192,6 +197,7 @@ export function CalendarView() {
                 key={v}
                 type="button"
                 onClick={() => setView(v)}
+                data-medir={`calendario:vista_${v}`}
                 aria-pressed={view === v}
                 className={cn(
                   "min-h-[40px] rounded-md px-4 text-sm font-medium transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

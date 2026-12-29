@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,9 +8,11 @@ import { z } from "zod";
 import type { AuthError } from "@supabase/supabase-js";
 import { safeNextPath } from "@/lib/safe-next-path";
 import { createClient } from "@/lib/supabase/client";
-import { buttonClasses } from "@/components/marketing/button-link";
+import { AuthPage, FormError } from "@/components/auth/auth-page";
 import { Turnstile, TURNSTILE_SITE_KEY } from "@/components/auth/turnstile";
 import { GOOGLE_ENABLED, GoogleIcon } from "@/components/auth/google-icon";
+import { botao, botaoContorno, campo, erroCampo, ligacao, ligacaoTexto, pequeno, rotulo } from "@/components/marketing/styles";
+import { cn } from "@/lib/utils";
 
 /** Página onde o link de recuperação (fluxo PKCE via /auth/callback) deixa o utilizador. */
 const RESET_PASSWORD_PATH = "/conta/definir-palavra-passe";
@@ -74,27 +76,8 @@ function mapRecoverError(error: AuthError): string {
   return mapCommonError(error) ?? MESSAGES.recover_generic;
 }
 
-const inputClass =
-  "h-12 w-full rounded-[4px] border border-field bg-white px-3.5 font-sans text-[15px] text-ink placeholder:text-ink-muted/70 focus:outline-2 focus:outline-offset-1 focus:outline-ink aria-invalid:border-danger";
-const fieldErrorClass = "m-0 text-[13px] text-danger";
-const textButtonClass =
-  "cursor-pointer border-0 bg-transparent p-0 font-[inherit] underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
-const headingClass =
-  "display-serif m-0 text-[40px] leading-[1.05] outline-none sm:text-[48px]";
-const submitClass = `${buttonClasses("primary", "md")} w-full cursor-pointer disabled:cursor-wait disabled:opacity-70`;
-
-/** Caixa de erro do mockup (borda laranja, fundo rosado). */
-function ErrorBox({ message }: { message: string | null }) {
-  return (
-    <div role="alert" className="empty:hidden">
-      {message ? (
-        <p className="m-0 rounded-[4px] border border-danger/40 bg-danger-soft px-3.5 py-3 text-[14px] leading-[1.5] text-danger">
-          {message}
-        </p>
-      ) : null}
-    </div>
-  );
-}
+const submitClass = cn(botao, "min-h-14 w-full text-[18px]");
+const textButtonClass = "cursor-pointer border-0 bg-transparent p-0";
 
 const describedBy = (...ids: (string | false | undefined)[]) =>
   ids.filter(Boolean).join(" ") || undefined;
@@ -106,9 +89,11 @@ type LoginFormProps = {
   next?: string;
   /** Mensagem vinda de `?error=` (ex.: falha no callback OAuth). */
   initialError?: string;
+  /** Ajuda ao lado do formulário (ex.: "Ainda não tens conta?"), renderizada no servidor. */
+  help?: ReactNode;
 };
 
-export function LoginForm({ next, initialError }: LoginFormProps) {
+export function LoginForm({ next, initialError, help }: LoginFormProps) {
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   // A mensagem de `?error=` só aparece na primeira visita ao modo de login.
@@ -133,12 +118,14 @@ export function LoginForm({ next, initialError }: LoginFormProps) {
       next={safeNextPath(next)}
       initialError={showInitialError ? initialError : undefined}
       defaultEmail={email}
+      help={help}
       onForgot={(currentEmail) => switchTo("recover", currentEmail)}
     />
   ) : (
     <RecoverMode
       headingRef={headingRef}
       defaultEmail={email}
+      help={help}
       onBack={(currentEmail) => switchTo("login", currentEmail)}
     />
   );
@@ -147,6 +134,7 @@ export function LoginForm({ next, initialError }: LoginFormProps) {
 type ModeProps = {
   headingRef: RefObject<HTMLHeadingElement | null>;
   defaultEmail: string;
+  help?: ReactNode;
 };
 
 function LoginMode({
@@ -154,6 +142,7 @@ function LoginMode({
   next,
   initialError,
   defaultEmail,
+  help,
   onForgot,
 }: ModeProps & {
   next: string;
@@ -228,113 +217,105 @@ function LoginMode({
   const busy = isSubmitting || redirecting || googleLoading;
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-[22px]"
-    >
-      <div className="flex flex-col gap-2.5">
-        <span className="eyebrow">Entrar</span>
-        <h2 ref={headingRef} tabIndex={-1} className={headingClass}>
-          Entra na tua oficina
-        </h2>
-      </div>
+    <AuthPage title="Entra na tua oficina" titleRef={headingRef} help={help}>
+      <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+        {GOOGLE_ENABLED && (
+          <>
+            <button
+              type="button"
+              onClick={onGoogle}
+              disabled={busy}
+              className={cn(botaoContorno, "min-h-14 w-full gap-3 text-[18px]")}
+            >
+              <GoogleIcon />
+              {googleLoading ? "A abrir a Google…" : "Continuar com Google"}
+            </button>
 
-      {GOOGLE_ENABLED && (
-        <>
-          <button
-            type="button"
-            onClick={onGoogle}
-            disabled={busy}
-            className="flex h-[52px] cursor-pointer items-center justify-center gap-3 rounded-[4px] border border-ink bg-transparent font-sans text-[15px] font-medium text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-wait disabled:opacity-70"
-          >
-            <GoogleIcon />
-            {googleLoading ? "A abrir a Google…" : "Continuar com Google"}
-          </button>
+            <div className={cn(pequeno, "flex items-center gap-4 text-ink-2")} aria-hidden="true">
+              <div className="h-px grow bg-night/20" />
+              <span>ou com email</span>
+              <div className="h-px grow bg-night/20" />
+            </div>
+          </>
+        )}
 
-          <div
-            className="flex items-center gap-3.5 text-[13px] text-ink-muted"
-            aria-hidden="true"
-          >
-            <div className="h-px grow bg-line" />
-            <span>ou com email</span>
-            <div className="h-px grow bg-line" />
-          </div>
-        </>
-      )}
-
-      <div className="flex flex-col gap-2">
-        <label htmlFor="l-email" className="text-[14px] font-medium">
-          Email
-        </label>
-        <input
-          id="l-email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          placeholder="oficina@exemplo.pt"
-          aria-invalid={errors.email ? true : undefined}
-          aria-describedby={describedBy(errors.email && "l-email-error")}
-          className={inputClass}
-          {...register("email")}
-        />
-        {errors.email ? (
-          <p id="l-email-error" className={fieldErrorClass}>
-            {errors.email.message}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between gap-4">
-          <label htmlFor="l-pass" className="text-[14px] font-medium">
-            Palavra-passe
+        <div className="flex flex-col gap-2">
+          <label htmlFor="l-email" className={rotulo}>
+            Email
           </label>
-          <button
-            type="button"
-            onClick={() => onForgot(getValues("email"))}
-            className={`${textButtonClass} text-[13px] text-ink-muted`}
-          >
-            Esqueceste-te?
-          </button>
+          <input
+            id="l-email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            placeholder="oficina@exemplo.pt"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={describedBy(errors.email && "l-email-error")}
+            className={campo}
+            {...register("email")}
+          />
+          {errors.email ? (
+            <p id="l-email-error" className={erroCampo}>
+              {errors.email.message}
+            </p>
+          ) : null}
         </div>
-        <input
-          id="l-pass"
-          type="password"
-          autoComplete="current-password"
-          aria-invalid={errors.password ? true : undefined}
-          aria-describedby={describedBy(errors.password && "l-pass-error")}
-          className={inputClass}
-          {...register("password")}
-        />
-        {errors.password ? (
-          <p id="l-pass-error" className={fieldErrorClass}>
-            {errors.password.message}
-          </p>
-        ) : null}
-      </div>
 
-      <ErrorBox message={formError} />
+        <div className="flex flex-col gap-2">
+          <div className="flex items-baseline justify-between gap-4">
+            <label htmlFor="l-pass" className={rotulo}>
+              Palavra-passe
+            </label>
+            {/* A margem negativa dá 44 px ao toque sem afastar o campo. */}
+            <button
+              type="button"
+              onClick={() => onForgot(getValues("email"))}
+              className={cn(textButtonClass, ligacaoTexto, "-my-2.5 min-h-11 text-[16px]")}
+            >
+              Esqueceste-te?
+            </button>
+          </div>
+          <input
+            id="l-pass"
+            type="password"
+            autoComplete="current-password"
+            aria-invalid={errors.password ? true : undefined}
+            aria-describedby={describedBy(errors.password && "l-pass-error")}
+            className={campo}
+            {...register("password")}
+          />
+          {errors.password ? (
+            <p id="l-pass-error" className={erroCampo}>
+              {errors.password.message}
+            </p>
+          ) : null}
+        </div>
 
-      <Turnstile onToken={setCaptchaToken} resetKey={captchaResetKey} />
+        <FormError message={formError} />
 
-      <button
-        type="submit"
-        disabled={busy}
-        aria-busy={isSubmitting || redirecting || undefined}
-        className={submitClass}
-      >
-        {isSubmitting || redirecting ? "A entrar…" : "Entrar"}
-      </button>
-    </form>
+        <Turnstile onToken={setCaptchaToken} resetKey={captchaResetKey} />
+
+        <button
+          type="submit"
+          disabled={busy}
+          aria-busy={isSubmitting || redirecting || undefined}
+          className={submitClass}
+        >
+          {isSubmitting || redirecting ? "A entrar…" : "Entrar"}
+        </button>
+
+        <p className={cn(pequeno, "m-0 text-ink-2")}>Dados alojados na União Europeia.</p>
+      </form>
+    </AuthPage>
   );
 }
 
 function RecoverMode({
   headingRef,
   defaultEmail,
+  help,
   onBack,
 }: ModeProps & { onBack: (email: string) => void }) {
   const [sent, setSent] = useState(false);
@@ -386,7 +367,7 @@ function RecoverMode({
     <button
       type="button"
       onClick={() => onBack(getValues("email"))}
-      className={`${textButtonClass} text-[14px] text-ink`}
+      className={cn(textButtonClass, ligacao, "self-start text-[18px]")}
     >
       Voltar a entrar
     </button>
@@ -394,77 +375,63 @@ function RecoverMode({
 
   if (sent) {
     return (
-      <div className="flex flex-col gap-[22px]">
-        <div className="flex flex-col gap-2.5">
-          <span className="eyebrow">Recuperar palavra-passe</span>
-          <h2 ref={headingRef} tabIndex={-1} className={headingClass}>
-            Vê o teu email
-          </h2>
-        </div>
-        <p role="status" className="m-0 text-[16px] leading-[1.6] text-ink-2">
-          Se existir uma conta com este email, enviámos um link para definires
-          uma nova palavra-passe.
-        </p>
-        <p className="m-0">{backButton}</p>
-      </div>
+      <AuthPage
+        title="Vê o teu email"
+        titleRef={headingRef}
+        intro={
+          <span role="status">
+            Se existir uma conta com este email, enviámos um link para definires uma nova palavra-passe.
+          </span>
+        }
+        help={help}
+      >
+        {backButton}
+      </AuthPage>
     );
   }
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit(onRecover)}
-      className="flex flex-col gap-[22px]"
+    <AuthPage
+      title="Esqueceste-te da palavra-passe?"
+      titleRef={headingRef}
+      intro="Indica o email da tua conta. Enviamos-te um link para definires uma nova palavra-passe."
+      help={help}
     >
-      <div className="flex flex-col gap-2.5">
-        <span className="eyebrow">Recuperar palavra-passe</span>
-        <h2 ref={headingRef} tabIndex={-1} className={headingClass}>
-          Esqueceste-te da palavra-passe?
-        </h2>
-      </div>
-      <p className="m-0 text-[16px] leading-[1.6] text-ink-2">
-        Indica o email da tua conta. Enviamos-te um link para definires uma nova
-        palavra-passe.
-      </p>
+      <form noValidate onSubmit={handleSubmit(onRecover)} className="flex flex-col gap-6">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="rc-email" className={rotulo}>
+            Email
+          </label>
+          <input
+            id="rc-email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            placeholder="oficina@exemplo.pt"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={describedBy(errors.email && "rc-email-error")}
+            className={campo}
+            {...register("email")}
+          />
+          {errors.email ? (
+            <p id="rc-email-error" className={erroCampo}>
+              {errors.email.message}
+            </p>
+          ) : null}
+        </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="rc-email" className="text-[14px] font-medium">
-          Email
-        </label>
-        <input
-          id="rc-email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          placeholder="oficina@exemplo.pt"
-          aria-invalid={errors.email ? true : undefined}
-          aria-describedby={describedBy(errors.email && "rc-email-error")}
-          className={inputClass}
-          {...register("email")}
-        />
-        {errors.email ? (
-          <p id="rc-email-error" className={fieldErrorClass}>
-            {errors.email.message}
-          </p>
-        ) : null}
-      </div>
+        <FormError message={formError} />
 
-      <ErrorBox message={formError} />
+        <Turnstile onToken={setCaptchaToken} resetKey={captchaResetKey} />
 
-      <Turnstile onToken={setCaptchaToken} resetKey={captchaResetKey} />
+        <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting || undefined} className={submitClass}>
+          {isSubmitting ? "A enviar…" : "Enviar link"}
+        </button>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        aria-busy={isSubmitting || undefined}
-        className={submitClass}
-      >
-        {isSubmitting ? "A enviar…" : "Enviar link"}
-      </button>
-
-      <p className="m-0 text-center">{backButton}</p>
-    </form>
+        {backButton}
+      </form>
+    </AuthPage>
   );
 }

@@ -4,4 +4,4 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://dr
 export const SITE_NAME = "DriveCell Oficinas";
 
 /** Frase curta da marca (hero e imagem de partilha). */
-export const SITE_TAGLINE = "A oficina organizada. Sem papelada.";
+export const SITE_TAGLINE = "Sabes sempre em que pé está cada carro";

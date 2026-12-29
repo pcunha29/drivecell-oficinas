@@ -1,62 +1,64 @@
-import { mailtoUrl, whatsappUrl } from "@/lib/contact";
-import { buttonClasses } from "./button-link";
-import { Container } from "./container";
-import { MailIcon, WhatsAppIcon } from "./contact-icons";
+import { CONTACT_EMAIL, CONTACT_PHONE_LABEL, SHOW_WHATSAPP_TEXT, TRIAL_MAILTO, TRIAL_WHATSAPP_TEXT, whatsappUrl } from "@/lib/contact";
+import { PRICING } from "@/lib/pricing";
+import { cn } from "@/lib/utils";
+import { botaoDourado, coluna, entreSeccoes, h2, ligacao, ligacaoTexto, metades, pequeno } from "./styles";
 import { TrackedContactLink } from "./tracked-contact-link";
+import { WhatsappQr } from "./whatsapp-qr";
 
-/** Bloco final da landing: marcar uma demonstração (sem registo self-service). */
+/** Fecho da página: pedir os dias grátis. É sempre a última secção, pegada ao rodapé (mesmo fundo, uma linha entre os dois). */
 export function ContactSection() {
   return (
-    <Container className="pb-20 md:pb-28">
-      <section
-        id="contacto"
-        aria-labelledby="contacto-titulo"
-        className="relative flex scroll-mt-8 flex-col gap-10 overflow-hidden rounded-lg border border-gold/50 bg-gold-tint p-8 text-night md:p-14 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:p-20"
-      >
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gold" />
-        <div className="flex max-w-[640px] flex-col gap-5">
-          <span className="eyebrow text-ink-2!">Demonstração</span>
-          <h2
-            id="contacto-titulo"
-            className="display-serif m-0 text-display-lg"
-          >
-            Marca uma demonstração.
-          </h2>
-          <p className="m-0 text-[17px] leading-[1.6] text-ink-2 md:text-lg">
-            Mostramos a app com os dados de uma oficina de exemplo e, se fizer
-            sentido, configuramos a tua.
-          </p>
+    <section id="contacto" aria-labelledby="t-contacto" className={cn(entreSeccoes, "scroll-mt-16 bg-night text-white lg:scroll-mt-0")}>
+      <div className={coluna}>
+        <div className={cn(metades, "grid gap-8 border-b border-night-line pt-16 pb-14 md:pt-24 md:pb-20")}>
+          <div>
+            <h2 id="t-contacto" className={h2}>
+              Pede os teus {PRICING.trialDays} dias grátis
+            </h2>
+            <p className="m-0 mt-4 max-w-[34em] text-[18px] leading-[1.6] text-on-dark">
+              Experimentas com os teus clientes. Criamos a conta, ensinamos a equipa e só aí começam a contar os {PRICING.trialDays} dias. Sem
+              cartão. No fim, só continuas se quiseres.
+            </p>
+          </div>
+          {/* No computador, o contacto fica na 3.ª coluna e o código QR na 4.ª. */}
+          <div className="lg:grid lg:grid-cols-2 lg:gap-x-10">
+            <div className="flex flex-col items-start gap-3 text-[18px]">
+              <TrackedContactLink
+                channel="whatsapp"
+                origin="bloco-contacto"
+                href={whatsappUrl(TRIAL_WHATSAPP_TEXT)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(botaoDourado, "min-h-14 px-7 whitespace-nowrap max-md:w-full lg:w-full lg:px-2 lg:text-[16px] xl:text-[18px]")}
+              >
+                WhatsApp {CONTACT_PHONE_LABEL}
+              </TrackedContactLink>
+              <TrackedContactLink channel="email" origin="bloco-contacto" href={TRIAL_MAILTO} className={ligacao}>
+                {CONTACT_EMAIL}
+              </TrackedContactLink>
+              <p className={cn(pequeno, "m-0 text-on-dark")}>
+                Preferes que te mostremos?{" "}
+                <TrackedContactLink
+                  channel="whatsapp"
+                  origin="mostrar"
+                  href={whatsappUrl(SHOW_WHATSAPP_TEXT)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(ligacaoTexto, "whitespace-nowrap text-white")}
+                >
+                  Fala connosco.
+                </TrackedContactLink>
+              </p>
+            </div>
+            <figure className="m-0 max-lg:hidden">
+              <WhatsappQr className="block size-40" />
+              <figcaption className={cn(pequeno, "mt-3 text-on-dark")}>
+                Ou lê com o telemóvel: abre o WhatsApp com a mensagem escrita.
+              </figcaption>
+            </figure>
+          </div>
         </div>
-
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <TrackedContactLink
-              channel="whatsapp"
-              origin="bloco-contacto"
-              href={whatsappUrl(
-                "Olá! Gostava de marcar uma demonstração do DriveCell Oficinas.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses("primary", "lg", "hover:bg-night-2")}
-            >
-              <WhatsAppIcon />
-              WhatsApp
-            </TrackedContactLink>
-            <TrackedContactLink
-              channel="email"
-              origin="bloco-contacto"
-              href={mailtoUrl("Demonstração DriveCell Oficinas")}
-              className={buttonClasses(
-                "light",
-                "lg",
-                "border border-night bg-transparent text-night hover:bg-night hover:text-paper",
-              )}
-            >
-              <MailIcon />
-              Email
-            </TrackedContactLink>
-        </div>
-      </section>
-    </Container>
+      </div>
+    </section>
   );
 }

@@ -355,7 +355,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-lg sm:max-w-2xl lg:max-w-3xl">
+      <DialogContent className="max-w-lg sm:max-w-2xl lg:max-w-3xl" data-janela="ordem" data-nova={!isEdit}>
         <DialogHeader>
           <DialogTitle>
             {!canWrite
@@ -542,6 +542,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                     variant="outline"
                     size="sm"
                     onClick={addItem}
+                    data-medir="ordem:adicionou_linha"
                   >
                     <Plus className="h-4 w-4" />
                     Adicionar
@@ -757,6 +758,7 @@ function ServiceItemRow({
         ref={setActivatorNodeRef}
         className="flex h-11 w-7 touch-none items-center justify-center self-end rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-grab active:cursor-grabbing"
         aria-label="Reordenar linha"
+        data-arrasta="linha"
         {...attributes}
         {...listeners}
       >
@@ -862,6 +864,7 @@ function ServiceItemRow({
         disabled={!canRemove}
         className="col-start-5 row-start-1 self-end sm:col-start-auto sm:row-start-auto"
         aria-label="Remover linha"
+        data-medir="ordem:removeu_linha"
       >
         <Trash2 className="h-4 w-4 text-muted-foreground" />
       </Button>

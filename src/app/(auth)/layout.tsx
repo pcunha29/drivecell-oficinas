@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
+import { SiteShell } from "@/components/marketing/site-shell";
 
-/**
- * Layout partilhado das páginas de autenticação (/entrar).
- * Sem SiteHeader/SiteFooter; o ecrã dividido vive em `<AuthSplit>`.
- */
+/** Entrada (/entrar): mesmo cabeçalho e rodapé do resto do site. */
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return <div className="min-h-dvh bg-paper text-ink">{children}</div>;
+  return <SiteShell>{children}</SiteShell>;
 }

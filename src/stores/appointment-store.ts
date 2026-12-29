@@ -4,7 +4,7 @@ import * as appointmentsRepo from "@/lib/repositories/appointments";
 
 type AppointmentStore = {
   appointments: Appointment[];
-  /** Dias carregados (inclusive); null = nada carregado. */
+  /** Último intervalo de dias pedido (inclusive); null = ainda nenhum. */
   range: { from: string; to: string } | null;
   isLoading: boolean;
   error: string | null;
@@ -22,14 +22,19 @@ export const useAppointmentStore = create<AppointmentStore>((set, get) => ({
   error: null,
 
   loadRange: async (from, to, options) => {
-    if (!options?.silent) set({ isLoading: true, error: null });
+    // O intervalo pedido fica registado antes da resposta: é com ele que se decide se ela ainda interessa.
+    set(options?.silent ? { range: { from, to } } : { range: { from, to }, isLoading: true, error: null });
+    const isCurrent = () => {
+      const range = get().range;
+      return range?.from === from && range.to === to;
+    };
     try {
       const appointments = await appointmentsRepo.fetchAppointments(from, to);
       // Ignora respostas de um intervalo que entretanto deixou de ser o pedido.
-      const current = get().range;
-      if (current && (current.from !== from || current.to !== to)) return;
-      set({ appointments, range: { from, to }, isLoading: false, error: null });
+      if (!isCurrent()) return;
+      set({ appointments, isLoading: false, error: null });
     } catch {
+      if (!isCurrent()) return;
       set({ isLoading: false, error: "Não foi possível carregar as marcações." });
     }
   },

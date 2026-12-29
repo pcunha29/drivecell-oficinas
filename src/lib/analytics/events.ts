@@ -3,21 +3,44 @@
 import { track } from "@vercel/analytics";
 import { demoContactTag, withContactTag } from "@/lib/contact";
 
-/** De onde veio o pedido de demonstração (para comparar no painel da Vercel). */
-export type DemoOrigin = "cabecalho" | "bloco-contacto" | "entrar" | "modelos";
+/**
+ * De onde veio o pedido dos dias grátis (para comparar no painel da Vercel).
+ * "mostrar" é a ligação "Preferes que te mostremos? Fala connosco."
+ */
+export type DemoOrigin = DemoCtaOrigin | "bloco-contacto" | "mostrar" | "entrar" | "modelos";
 export type DemoChannel = "whatsapp" | "email";
-/** Botões "Pedir demonstração" que levam à secção de contacto (ainda não é o pedido). */
-export type DemoCtaOrigin = "hero" | "precos";
+/**
+ * Botões "Pedir 30 dias grátis" (até 29/12/2026, "Pedir demonstração"; os nomes dos eventos vêm daí). No computador levam à secção de contacto (cta_demonstracao, ainda não é o
+ * pedido); no telemóvel abrem logo o WhatsApp e contam como pedido (pedido_demonstracao), com a mesma origem.
+ */
+export type DemoCtaOrigin = "cabecalho" | "hero" | "precos" | "perguntas" | "exemplo";
+/**
+ * Por onde se entrou na oficina de exemplo: o botão do site em que se clicou, "link_direto" (Facebook,
+ * WhatsApp, endereço escrito) ou "site" (veio do site mas noutro separador, sem passar pela contagem do botão).
+ */
+export type ExampleOrigin = "hero" | "videos" | "modelos" | "link_direto" | "site";
+
+/**
+ * O que se passou com a oficina de exemplo desde que a página foi carregada. Vive só em memória,
+ * não identifica ninguém e desaparece ao recarregar ou fechar.
+ */
+export const exampleVisit = {
+  state: "nao" as "nao" | "abriu" | "mexeu",
+  /** O clique no botão do site já contou esta entrada. */
+  countedByClick: false,
+};
 
 /**
  * Eventos de conversão (Vercel Web Analytics, sem cookies).
  * Nomes curtos e estáveis: mudar o nome parte o histórico no painel.
- * No plano Pro cada evento leva no máximo 2 propriedades: por isso a fonte vai num
- * evento à parte (pedido_por_fonte) em vez de uma 3.ª propriedade no pedido.
+ * No plano Pro cada evento leva até 32 propriedades (vercel.com/docs/analytics/limits-and-pricing). A fonte
+ * do pedido continua num evento à parte (pedido_por_fonte), de quando o limite era 2, para não partir o histórico.
+ * O painel não cruza propriedades: cada valor tem de se perceber sozinho.
+ * `exemplo` diz se quem pediu tinha aberto a oficina de exemplo, ou mexido nela, antes de pedir.
  */
 export function trackDemoRequest(channel: DemoChannel, origin: DemoOrigin) {
   try {
-    track("pedido_demonstracao", { canal: channel, origem: origin });
+    track("pedido_demonstracao", { canal: channel, origem: origin, exemplo: exampleVisit.state });
     const { fonte, campanha } = currentAttribution();
     track("pedido_por_fonte", { fonte, campanha });
   } catch {
@@ -33,8 +56,27 @@ export function trackDemoCta(origin: DemoCtaOrigin) {
   }
 }
 
+/** Entrada na oficina de exemplo: clique no botão do site, ou chegada direta (ver trackExampleEntry). */
+export function trackExampleOpen(origin: ExampleOrigin) {
+  try {
+    track("exemplo_aberto", { origem: origin, ...currentAttribution() });
+  } catch {
+    // idem
+  }
+}
+
+/** Primeira alteração feita na oficina de exemplo: alguém mexeu mesmo. Nunca leva o que foi escrito. */
+export function trackExampleUse() {
+  exampleVisit.state = "mexeu";
+  try {
+    track("exemplo_usado", { fonte: currentAttribution().fonte });
+  } catch {
+    // idem
+  }
+}
+
 /**
- * No clique num link de contacto (wa.me/mailto): acrescenta a etiqueta "fonte · página"
+ * No clique num link de contacto (wa.me/mailto): acrescenta a etiqueta "fonte, página"
  * à mensagem/assunto, a partir do href original (cliques repetidos não acumulam).
  */
 export function tagContactLink(link: HTMLAnchorElement) {

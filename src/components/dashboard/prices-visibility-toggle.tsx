@@ -19,6 +19,7 @@ export function PricesVisibilityToggle() {
       variant="ghost"
       size="icon"
       onClick={togglePricesVisible}
+      data-medir={pricesVisible ? "opcoes:escondeu_precos" : "opcoes:mostrou_precos"}
       className="min-h-[44px] min-w-[44px]"
       aria-label={pricesVisible ? "Ocultar preços" : "Mostrar preços"}
       title={

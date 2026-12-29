@@ -1,5 +1,5 @@
 /**
- * Preços do DriveCell Oficinas (IVA incluído). Fonte única para o site e os termos.
+ * Preços da DriveCell Oficinas (IVA incluído). Fonte única para o site e os termos.
  * Decisão de 26/09/2026: 49 €/mês, 490 €/ano.
  * Decisão de 07/10/2026: criar a conta e a formação inicial ficam incluídas para todos;
  * a importação dos dados que a oficina já tem é opcional (99 €, uma vez) e grátis
@@ -39,8 +39,8 @@ export const YEARLY_FREE_MONTHS = Math.round(
 /** "3 meses grátis" */
 export const YEARLY_FREE_LABEL = `${YEARLY_FREE_MONTHS} ${YEARLY_FREE_MONTHS === 1 ? "mês grátis" : "meses grátis"}`;
 
-/** "30 dias de experiência com os dados da tua oficina, sem cartão." */
-export const TRIAL_NOTE = `${PRICING.trialDays} dias de experiência com os dados da tua oficina, sem cartão.`;
+/** "30 dias de experiência com os teus clientes, sem cartão." */
+export const TRIAL_NOTE = `${PRICING.trialDays} dias de experiência com os teus clientes, sem cartão.`;
 
 /**
  * Linha "não fatura" (topo da landing e perguntas): a primeira pergunta de quem vê o produto.

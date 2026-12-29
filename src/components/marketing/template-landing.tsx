@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRightIcon, ButtonLink, buttonClasses } from "@/components/marketing/button-link";
-import { Container } from "@/components/marketing/container";
-import { WhatsAppIcon } from "@/components/marketing/contact-icons";
-import { TemplateDownloadLink } from "@/components/marketing/template-download-link";
-import { TrackedContactLink } from "@/components/marketing/tracked-contact-link";
+import { MODELOS, type Modelo } from "@/content/modelos";
 import type { TemplateFormat } from "@/lib/analytics/events";
 import { whatsappUrl } from "@/lib/contact";
 import { PRICING } from "@/lib/pricing";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { MODELOS, type Modelo } from "@/content/modelos";
+import { cn } from "@/lib/utils";
+import { FaqSection } from "./faq-section";
+import { PageHero } from "./page-hero";
+import { StepList } from "./step-list";
+import { botaoDourado, botaoGrande, coluna, entreSeccoes, h2, h3, ligacao, metades, pequeno, texto } from "./styles";
+import { TemplateDownloadLink } from "./template-download-link";
+import { ExampleLink } from "./example-link";
+import { TrackedContactLink } from "./tracked-contact-link";
 
 /**
  * Página de um modelo grátis (folha de obra, ordem de reparação, orçamento).
@@ -22,8 +25,7 @@ type Item = { title: string; text: string };
 
 export type TemplateLandingProps = {
   modelo: Modelo;
-  titleStart: string;
-  titleEm: string;
+  title: string;
   intro: string;
   imageAlt: string;
   downloads: Record<TemplateFormat, Item>;
@@ -32,11 +34,15 @@ export type TemplateLandingProps = {
   stepsHeading: string;
   steps: Item[];
   note: ReactNode;
-  pitch: { heading: string; headingEm: string; text: string; whatsapp: string };
+  pitch: { heading: string; text: string; whatsapp: string };
   faq: { q: string; a: string }[];
 };
 
-const FORMAT_LABEL: Record<TemplateFormat, string> = { pdf: "PDF", xlsx: "Excel", docx: "Word" };
+const FORMATS: { id: TemplateFormat; label: string }[] = [
+  { id: "pdf", label: "PDF" },
+  { id: "xlsx", label: "Excel" },
+  { id: "docx", label: "Word" },
+];
 
 const DRIVECELL_POINTS = [
   "Todos os carros num quadro, de «em espera» a «entregue».",
@@ -79,190 +85,135 @@ export function TemplateLanding(props: TemplateLandingProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
-      {/* Topo: o que é e os downloads */}
-      <Container className="grid grid-cols-1 items-start gap-y-12 pt-14 pb-20 md:pt-20 md:pb-24 lg:grid-cols-12 lg:gap-x-6">
-        <div className="flex flex-col gap-7 lg:col-span-6">
-          <span className="eyebrow">
-            <Link href="/modelos" className="hover:text-accent">Modelos grátis</Link>
-          </span>
-          <h1 className="display-serif m-0 text-display-lg">
-            {props.titleStart} <em className="text-accent">{props.titleEm}</em>
-          </h1>
-          <p className="m-0 max-w-[560px] text-lg leading-[1.55] text-ink-2">{props.intro}</p>
-
-          <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3" aria-label="Descarregar o modelo">
-            {(Object.keys(FORMAT_LABEL) as TemplateFormat[]).map((formato) => (
-              <li key={formato}>
+      {/* O que é e os ficheiros */}
+      <PageHero title={props.title} lead={props.intro}>
+        <div>
+          <ul aria-label="Descarregar o modelo" className="m-0 list-none border-b border-night-line p-0 lg:mt-1.5">
+            {FORMATS.map((format) => (
+              <li key={format.id} className="border-t border-night-line">
                 <TemplateDownloadLink
                   modelo={m.id}
-                  formato={formato}
-                  href={`/modelos/${m.file}.${formato}`}
-                  className="group flex h-full flex-col gap-1.5 rounded-[6px] border border-night bg-paper-card p-4 transition-colors hover:bg-night hover:text-paper"
+                  formato={format.id}
+                  href={`/modelos/${m.file}.${format.id}`}
+                  className="group flex items-center justify-between gap-4 py-4"
                 >
-                  <span className="flex items-center justify-between font-mono text-[13px] tracking-[0.08em] uppercase text-accent group-hover:text-accent-soft">
-                    {FORMAT_LABEL[formato]}
-                    <DownloadIcon />
+                  <span className="flex flex-col">
+                    <span className="text-[18px] leading-[1.5] font-semibold">{props.downloads[format.id].title}</span>
+                    <span className={cn(pequeno, "text-on-dark-2")}>{props.downloads[format.id].text}</span>
                   </span>
-                  <span className="text-[17px] font-semibold">{props.downloads[formato].title}</span>
-                  <span className="text-sm leading-[1.45] text-ink-2 group-hover:text-on-dark-2">
-                    {props.downloads[formato].text}
+                  <span className={cn(botaoDourado, "min-h-12 w-[104px] shrink-0 gap-2 text-[16px] group-hover:bg-white")}>
+                    {format.label}
+                    <DownloadIcon />
                   </span>
                 </TemplateDownloadLink>
               </li>
             ))}
           </ul>
-          <p className="m-0 font-mono text-[13px] text-ink-muted">Grátis e sem registo.</p>
+          <p className={cn(pequeno, "m-0 mt-4 text-on-dark-2")}>Grátis e sem registo.</p>
         </div>
+      </PageHero>
 
-        <figure className="m-0 flex flex-col gap-3 lg:col-span-5 lg:col-start-8">
-          <Image
-            src={m.image.src}
-            alt={props.imageAlt}
-            width={m.image.width}
-            height={m.image.height}
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="h-auto w-full rounded-[4px] border border-line shadow-[0_18px_40px_-24px_rgba(13,44,74,0.45)]"
-            priority
-          />
-          <figcaption className="text-sm text-ink-muted">Exemplo preenchido, com dados inventados.</figcaption>
-        </figure>
-      </Container>
-
-      {/* O que deve ter */}
-      <section aria-labelledby="campos-titulo" className="border-t border-line">
-        <Container className="flex flex-col gap-12 py-16 md:py-24">
-          <div className="flex flex-col gap-4">
-            <span className="eyebrow">O que deve ter</span>
-            <h2 id="campos-titulo" className="display-serif m-0 max-w-[760px] text-display-md">
-              {props.fieldsHeading}
-            </h2>
+      {/* O que deve ter: a folha fica ao lado enquanto se lê a lista */}
+      <section aria-labelledby="t-campos" className={cn(coluna, "mt-16 md:mt-28")}>
+        <h2 id="t-campos" className={cn(h2, "max-w-[20em]")}>
+          {props.fieldsHeading}
+        </h2>
+        <div className={cn(metades, "mt-8 grid gap-y-10 md:mt-12")}>
+          <div>
+            <figure className="m-0 lg:sticky lg:top-8">
+              <Image
+                src={m.image.src}
+                alt={props.imageAlt}
+                width={m.image.width}
+                height={m.image.height}
+                sizes="(min-width: 1160px) 528px, (min-width: 1024px) 46vw, 100vw"
+                className="h-auto w-full border border-line lg:max-h-[calc(100dvh-7rem)] lg:w-auto"
+              />
+              <figcaption className={cn(pequeno, "mt-3 text-ink-2")}>Exemplo preenchido, com dados inventados.</figcaption>
+            </figure>
           </div>
-          <ol className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-9 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {props.fields.map((f, i) => (
-              <li key={f.title} className="flex flex-col gap-2.5 border-t-2 border-ink pt-5">
-                <span className="font-mono text-[13px] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="m-0 text-xl font-semibold">{f.title}</h3>
-                <p className="m-0 text-[15px] leading-[1.6] text-ink-2">{f.text}</p>
+          <ol className="m-0 list-none border-t border-night/20 p-0">
+            {props.fields.map((f) => (
+              <li key={f.title} className="border-b border-night/20 py-6">
+                <h3 className={h3}>{f.title}</h3>
+                <p className={cn(texto, "mt-2")}>{f.text}</p>
               </li>
             ))}
           </ol>
-        </Container>
+        </div>
       </section>
 
       {/* Como usar */}
-      <section aria-labelledby="usar-titulo" className="border-t border-line">
-        <Container className="grid grid-cols-1 gap-y-10 py-16 md:py-24 lg:grid-cols-12 lg:gap-x-6">
-          <div className="flex flex-col gap-4 lg:col-span-4">
-            <span className="eyebrow">No dia a dia</span>
-            <h2 id="usar-titulo" className="display-serif m-0 text-display-md">
-              {props.stepsHeading}
-            </h2>
-          </div>
-          <div className="flex flex-col gap-8 lg:col-span-7 lg:col-start-6">
-            <ol className="m-0 flex list-none flex-col border-b border-line p-0">
-              {props.steps.map((s) => (
-                <li key={s.title} className="flex flex-col gap-2 border-t border-line py-6">
-                  <h3 className="m-0 text-xl font-semibold">{s.title}</h3>
-                  <p className="m-0 text-base leading-[1.6] text-ink-2">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="m-0 border-l-2 border-gold pl-4 text-[15px] leading-[1.6] text-ink-2">{props.note}</div>
-          </div>
-        </Container>
+      <section aria-labelledby="t-usar" className={cn(coluna, entreSeccoes)}>
+        <h2 id="t-usar" className={h2}>
+          {props.stepsHeading}
+        </h2>
+        <StepList steps={props.steps} className="mt-8 md:mt-12" />
+        <div className={cn(texto, "mt-8 max-w-[38em] md:ml-[240px] lg:ml-[calc((100%+40px)/4)]")}>{props.note}</div>
       </section>
 
       {/* Quando o papel deixa de chegar */}
-      <section aria-labelledby="drivecell-titulo" className="bg-night text-on-dark">
-        <Container className="grid grid-cols-1 gap-y-10 py-20 md:py-28 lg:grid-cols-12 lg:gap-x-6">
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <span className="eyebrow text-on-dark-3!">Quando o papel deixa de chegar</span>
-            <h2 id="drivecell-titulo" className="display-serif m-0 text-display-md">
-              {props.pitch.heading} <em className="text-accent-soft">{props.pitch.headingEm}</em>
+      <section aria-labelledby="t-drivecell" className={cn(entreSeccoes, "bg-night text-white")}>
+        <div className={cn(coluna, metades, "grid gap-10 py-16 md:py-24")}>
+          <div>
+            <h2 id="t-drivecell" className={h2}>
+              {props.pitch.heading}
             </h2>
-            <p className="m-0 max-w-[540px] text-[17px] leading-[1.6] text-on-dark-2">{props.pitch.text}</p>
+            <p className="m-0 mt-4 max-w-[33em] text-[18px] leading-[1.6] text-pretty text-on-dark">{props.pitch.text}</p>
           </div>
-          <div className="flex flex-col gap-8 lg:col-span-5 lg:col-start-8">
-            <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+          <div className="lg:mt-2">
+            <ul className="m-0 list-none border-b border-night-line p-0">
               {DRIVECELL_POINTS.map((point) => (
-                <li key={point} className="flex gap-3 text-[17px] leading-[1.5]">
-                  <span aria-hidden="true" className="mt-[9px] size-2 shrink-0 rotate-45 bg-accent-soft" />
+                <li key={point} className="border-t border-night-line py-3.5 text-[18px] leading-[1.5]">
                   {point}
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col items-start gap-y-2">
               <TrackedContactLink
                 channel="whatsapp"
                 origin="modelos"
                 href={whatsappUrl(props.pitch.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonClasses("light", "md", "bg-paper hover:bg-white")}
+                className={cn(botaoDourado, botaoGrande)}
               >
-                <WhatsAppIcon />
                 Experimentar {PRICING.trialDays} dias grátis
               </TrackedContactLink>
-              <ButtonLink
-                href="/"
-                variant="ghost"
-                className="border-on-dark-3 px-5 text-on-dark hover:bg-paper hover:text-night"
-              >
-                Ver como funciona
-                <ArrowRightIcon />
-              </ButtonLink>
+              <ExampleLink origin="modelos" className={cn(ligacao, "text-[18px]")}>
+                Experimentar numa oficina de exemplo, sem criar conta
+              </ExampleLink>
             </div>
-            <p className="m-0 text-sm leading-[1.55] text-on-dark-3">
-              Com os dados da sua oficina e sem cartão. O {SITE_NAME} não emite faturas: continua a
-              usar o seu programa de faturação.
+            <p className={cn(pequeno, "m-0 mt-2 text-on-dark-2")}>
+              Com os seus clientes e sem cartão. A {SITE_NAME} não emite faturas: continua a usar o seu programa de
+              faturação.
             </p>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* Perguntas */}
-      <section aria-labelledby="perguntas-titulo">
-        <Container className="grid grid-cols-1 gap-y-10 py-20 md:py-28 lg:grid-cols-12 lg:gap-x-6">
-          <div className="flex flex-col gap-4 lg:col-span-4">
-            <span className="eyebrow">Perguntas</span>
-            <h2 id="perguntas-titulo" className="display-serif m-0 text-display-md">
-              Sobre o modelo.
-            </h2>
-          </div>
-          <div className="flex flex-col border-b border-line lg:col-span-7 lg:col-start-6">
-            {props.faq.map((item) => (
-              <div key={item.q} className="flex flex-col gap-2.5 border-t border-line py-7">
-                <h3 className="m-0 text-xl font-semibold">{item.q}</h3>
-                <p className="m-0 text-base leading-[1.6] text-ink-2">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <FaqSection id="perguntas" title="Sobre o modelo" items={props.faq} />
 
       {/* Outros modelos */}
-      <section aria-labelledby="outros-titulo" className="border-t border-line">
-        <Container className="flex flex-col gap-8 py-16 md:py-20">
-          <h2 id="outros-titulo" className="display-serif m-0 text-[32px] leading-[1.05] md:text-[40px]">
-            Outros modelos grátis.
+      <section aria-labelledby="t-outros" className={cn(coluna, metades, entreSeccoes, "mb-20 grid gap-y-8 md:mb-32")}>
+        <div>
+          <h2 id="t-outros" className={h2}>
+            Outros modelos grátis
           </h2>
-          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
-            {others.map((o) => (
-              <li key={o.id}>
-                <Link
-                  href={o.path}
-                  className="group flex h-full flex-col gap-2 rounded-[6px] border border-line bg-paper-card p-6 transition-colors hover:border-night"
-                >
-                  <span className="flex items-center justify-between text-xl font-semibold">
-                    {o.name}
-                    <ArrowRightIcon className="text-accent transition-transform group-hover:translate-x-1" />
-                  </span>
-                  <span className="text-[15px] leading-[1.55] text-ink-2">{o.summary}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
+          <Link href="/modelos" className={cn(ligacao, "mt-3 text-[18px]")}>
+            Ver todos os modelos
+          </Link>
+        </div>
+        <ul className="m-0 list-none border-t border-night/20 p-0 lg:mt-2">
+          {others.map((o) => (
+            <li key={o.id} className="border-b border-night/20">
+              <Link href={o.path} className="group block py-6">
+                <span className={cn(h3, "block decoration-1 underline-offset-[6px] group-hover:underline")}>{o.name}</span>
+                <span className={cn(texto, "mt-2 block")}>{o.summary}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
@@ -270,14 +221,8 @@ export function TemplateLanding(props: TemplateLandingProps) {
 
 function DownloadIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" />
     </svg>
   );
 }

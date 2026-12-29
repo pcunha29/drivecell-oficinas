@@ -164,7 +164,7 @@ export function CustomerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent data-janela="cliente" data-nova={!isEdit}>
         <DialogHeader>
           <DialogTitle>
             {!canWrite ? "Cliente" : isEdit ? "Editar cliente" : "Novo cliente"}

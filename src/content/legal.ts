@@ -1,11 +1,11 @@
 /**
- * Texto legal (termos de serviço e política de privacidade) do DriveCell Oficinas.
+ * Texto legal (termos de serviço e política de privacidade) da DriveCell Oficinas.
  * Fonte única: editar aqui. `TERMS_VERSION` deve ser guardado quando um
  * utilizador aceita os termos (ex.: no registo).
  */
 
-export const TERMS_VERSION = "1.1.0";
-export const TERMS_UPDATED_AT = "2026-11-06";
+export const TERMS_VERSION = "1.2.0";
+export const TERMS_UPDATED_AT = "2026-12-29";
 
 export type TermsClause = {
   /** Âncora na página /termos (ex.: "t1"). */
@@ -26,7 +26,7 @@ export const termsClauses: readonly TermsClause[] = [
     id: "t1",
     number: "01",
     title: "Quem somos",
-    body: "O DriveCell Oficinas é prestado pela Flachbau Unipessoal, Lda, NIF 518094650, com sede em Paços de Ferreira. Contacto: geral@drivecell.pt.",
+    body: "A DriveCell Oficinas é prestada pela Flachbau Unipessoal, Lda, NIF 518094650, com sede em Paços de Ferreira. Contacto: geral@drivecell.pt.",
   },
   {
     id: "t2",
@@ -38,7 +38,7 @@ export const termsClauses: readonly TermsClause[] = [
     id: "t3",
     number: "03",
     title: "Conta e teste gratuito",
-    body: "A conta de cada oficina é criada por nós, depois de uma demonstração, e o acesso é enviado por email ao responsável. Cada oficina tem um período de experiência gratuito de 30 dias, sem dados de pagamento; no fim, decide se subscreve. Sem subscrição ativa, a conta passa a só-leitura: consultas e exportas os dados, mas não crias nem alteras registos.",
+    body: "A conta de cada oficina é criada por nós, a pedido da oficina, e o acesso é enviado por email ao responsável. Cada oficina tem um período de experiência gratuito de 30 dias, sem dados de pagamento; no fim, decide se subscreve. Sem subscrição ativa, a conta passa a só-leitura: consultas e exportas os dados, mas não crias nem alteras registos.",
   },
   {
     id: "t4",
@@ -79,7 +79,7 @@ export const privacySections: readonly PrivacySection[] = [
   },
   {
     title: "Para que os usamos",
-    body: "Para prestar o serviço, gerir a subscrição, enviar avisos da conta e cumprir obrigações legais. O email da lista de interessados serve só para avisar do lançamento e é apagado a pedido. Medimos as visitas ao site de forma anónima e sem cookies (Vercel Web Analytics), para saber que páginas são vistas. Não vendemos dados nem fazemos publicidade com eles.",
+    body: "Para prestar o serviço, gerir a subscrição, enviar avisos da conta e cumprir obrigações legais. O email da lista de interessados serve só para avisar do lançamento e é apagado a pedido. Medimos as visitas ao site de forma anónima e sem cookies (Vercel Web Analytics), para saber que páginas são vistas e que funcionalidades são experimentadas na oficina de exemplo, nunca o que lá se escreve. Não vendemos dados nem fazemos publicidade com eles.",
   },
   {
     title: "Onde ficam e com quem",

@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { History, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
 import { addOrderNote, deleteOrderNote, fetchOrderNotes } from "@/lib/repositories/order-notes";
+import { fetchCurrentUserId } from "@/lib/repositories/session";
 import { formatDayTime } from "@/lib/vehicle-history";
 import { useCanWrite, useIsOwner } from "@/stores/workshop-store";
 import type { OrderNote } from "@/types";
@@ -29,11 +29,9 @@ export function OrderWorkLog({ orderId }: OrderWorkLogProps) {
 
   useEffect(() => {
     let active = true;
-    void createClient()
-      .auth.getSession()
-      .then(({ data }) => {
-        if (active) setUserId(data.session?.user.id ?? null);
-      });
+    void fetchCurrentUserId().then((id) => {
+      if (active) setUserId(id);
+    });
     fetchOrderNotes([orderId])
       .then((rows) => {
         if (!active) return;
@@ -130,6 +128,7 @@ export function OrderWorkLog({ orderId }: OrderWorkLogProps) {
           </label>
           <textarea
             id={`log-input-${orderId}`}
+            data-nota
             rows={2}
             maxLength={2000}
             value={draft}

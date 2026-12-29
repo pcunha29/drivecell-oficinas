@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AuthSplit } from "@/components/auth/auth-split";
-import { buttonClasses } from "@/components/marketing/button-link";
+import { AuthPage } from "@/components/auth/auth-page";
+import { SiteShell } from "@/components/marketing/site-shell";
+import { botao, botaoContorno, ligacao } from "@/components/marketing/styles";
 import { mailtoUrl, whatsappUrl } from "@/lib/contact";
 import { isAdminEmail } from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Conta sem oficina",
@@ -33,61 +35,44 @@ export default async function SemOficinaPage() {
   if (membership) redirect("/app");
 
   return (
-    <div className="min-h-dvh bg-paper text-ink">
-      <AuthSplit
-        headline={
+    <SiteShell account>
+      <AuthPage
+        title="Ainda sem oficina"
+        intro={
           <>
-            Quase lá.
-            <br />
-            <em className="text-accent-soft">Falta a oficina.</em>
-          </>
-        }
-      >
-        <div className="flex flex-col gap-[22px]">
-          <div className="flex flex-col gap-2.5">
-            <span className="eyebrow">A tua conta</span>
-            <h2 className="display-serif m-0 text-[40px] leading-[1.05] sm:text-[48px]">
-              Ainda sem oficina
-            </h2>
-          </div>
-          <p className="m-0 text-[16px] leading-[1.6] text-ink-2">
             A tua conta
             {user.email ? (
               <>
                 {" "}
-                (<strong className="font-medium text-ink">{user.email}</strong>)
+                (<strong className="font-semibold break-words text-night">{user.email}</strong>)
               </>
             ) : null}{" "}
             ainda não está associada a uma oficina. Fala connosco.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a
-              href={whatsappUrl(
-                "Olá! A minha conta DriveCell Oficinas ainda não tem oficina associada.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses("primary", "md", "sm:flex-1")}
-            >
-              WhatsApp
-            </a>
-            <a
-              href={mailtoUrl("Conta sem oficina - DriveCell Oficinas")}
-              className={buttonClasses("ghost", "md", "sm:flex-1")}
-            >
-              Email
-            </a>
-          </div>
-          <form action="/auth/signout" method="post" className="m-0">
-            <button
-              type="submit"
-              className="cursor-pointer border-0 bg-transparent p-0 font-[inherit] text-[14px] text-ink underline hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              Sair
-            </button>
-          </form>
+          </>
+        }
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:gap-x-10">
+          <a
+            href={whatsappUrl("Olá! A minha conta DriveCell Oficinas ainda não tem oficina associada.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(botao, "min-h-14 px-7 text-[18px]")}
+          >
+            WhatsApp
+          </a>
+          <a
+            href={mailtoUrl("Conta sem oficina - DriveCell Oficinas")}
+            className={cn(botaoContorno, "min-h-14 px-7 text-[18px]")}
+          >
+            Email
+          </a>
         </div>
-      </AuthSplit>
-    </div>
+        <form action="/auth/signout" method="post" className="m-0 mt-4">
+          <button type="submit" className={cn(ligacao, "min-w-12 cursor-pointer border-0 bg-transparent p-0 text-[18px]")}>
+            Sair
+          </button>
+        </form>
+      </AuthPage>
+    </SiteShell>
   );
 }

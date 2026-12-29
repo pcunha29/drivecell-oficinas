@@ -62,6 +62,7 @@ export function OrderMarginTable({ rows, customerName, plate }: Props) {
             onChange={(e) => setSort(e.target.value as SortKey)}
             className="h-9 min-h-0 w-auto text-sm"
             aria-label="Ordenar ordens"
+            data-medir="faturacao:ordenou_margens"
           >
             <option value="pior">Menor margem primeiro</option>
             <option value="melhor">Maior margem primeiro</option>
@@ -162,6 +163,7 @@ export function OrderMarginTable({ rows, customerName, plate }: Props) {
                   variant="ghost"
                   size="sm"
                   onClick={() => setShowAll((v) => !v)}
+                  data-medir={showAll ? undefined : "faturacao:viu_todas_as_ordens"}
                 >
                   {showAll
                     ? "Mostrar menos"

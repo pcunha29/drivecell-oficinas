@@ -242,7 +242,7 @@ export function AppointmentDialog({ open, onOpenChange, appointmentId, initialDa
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent data-janela="marcacao" data-nova={!isEdit}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription className="first-letter:uppercase">

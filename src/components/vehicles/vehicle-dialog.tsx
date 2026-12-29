@@ -158,7 +158,11 @@ export function VehicleDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={vehicleId ? "max-w-lg sm:max-w-2xl" : undefined}>
+      <DialogContent
+        className={vehicleId ? "max-w-lg sm:max-w-2xl" : undefined}
+        data-janela="viatura"
+        data-nova={!isEdit}
+      >
         <DialogHeader>
           <DialogTitle>
             {!canWrite ? "Viatura" : isEdit ? "Editar viatura" : "Nova viatura"}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AuthSplit } from "@/components/auth/auth-split";
 import { AcceptTermsForm } from "@/components/auth/accept-terms-form";
 import { createClient } from "@/lib/supabase/server";
 import { ACCEPT_TERMS_PATH, hasAcceptedCurrentTerms } from "@/lib/terms";
@@ -28,17 +27,5 @@ export default async function AceitarTermosPage() {
     .select("version", { count: "exact", head: true })
     .eq("user_id", user.id);
 
-  return (
-    <AuthSplit
-      headline={
-        <>
-          Uma última
-          <br />
-          <em className="text-accent-soft">confirmação.</em>
-        </>
-      }
-    >
-      <AcceptTermsForm email={user.email ?? ""} isUpdate={(count ?? 0) > 0} />
-    </AuthSplit>
-  );
+  return <AcceptTermsForm email={user.email ?? ""} isUpdate={(count ?? 0) > 0} />;
 }

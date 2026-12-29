@@ -42,31 +42,33 @@ describe("fonte da visita (attributionFrom)", () => {
   });
 });
 
-describe("etiqueta no WhatsApp/email do pedido de demonstração", () => {
+describe("etiqueta no WhatsApp/email do pedido dos dias grátis", () => {
   it("traduz a fonte e a página para uma etiqueta curta", () => {
-    expect(demoContactTag("google", "/precos")).toBe("Google · preços");
-    expect(demoContactTag("google.com", "/")).toBe("Google · página inicial");
-    expect(demoContactTag("l.facebook.com", "/")).toBe("Facebook · página inicial");
-    expect(demoContactTag("instagram", "/entrar")).toBe("Instagram · entrar");
-    expect(demoContactTag("folheto", "/termos")).toBe("folheto · site");
-    expect(demoContactTag("direto", "/")).toBe("site · página inicial");
-    expect(demoContactTag("google.com", "/modelos/folha-de-obra-oficina")).toBe("Google · folha de obra");
-    expect(demoContactTag("direto", "/modelos/orcamento-oficina")).toBe("site · orçamento");
+    expect(demoContactTag("google", "/precos")).toBe("Google, preços");
+    expect(demoContactTag("google.com", "/")).toBe("Google, página inicial");
+    expect(demoContactTag("l.facebook.com", "/")).toBe("Facebook, página inicial");
+    expect(demoContactTag("instagram", "/entrar")).toBe("Instagram, entrar");
+    expect(demoContactTag("folheto", "/termos")).toBe("folheto, site");
+    expect(demoContactTag("direto", "/")).toBe("site, página inicial");
+    expect(demoContactTag("direto", "/termos")).toBe("site");
+    expect(demoContactTag("google.com", "/modelos/folha-de-obra-oficina")).toBe("Google, folha de obra");
+    expect(demoContactTag("direto", "/modelos/orcamento-oficina")).toBe("site, orçamento");
+    expect(demoContactTag("google", "/exemplo/clientes/c-1")).toBe("Google, oficina de exemplo");
   });
 
   it("acrescenta a etiqueta à mensagem do WhatsApp e ao assunto do email, sem '+'", () => {
     const wa = withContactTag(
-      whatsappUrl("Olá! Gostava de marcar uma demonstração do DriveCell Oficinas."),
-      "Google · preços",
+      whatsappUrl("Olá! Quero os 30 dias grátis da DriveCell para a minha oficina."),
+      "Google, preços",
     );
     expect(new URL(wa).searchParams.get("text")).toBe(
-      "Olá! Gostava de marcar uma demonstração do DriveCell Oficinas. (Google · preços)",
+      "Olá! Quero os 30 dias grátis da DriveCell para a minha oficina. (Google, preços)",
     );
     expect(wa).not.toContain("+");
 
-    const mail = withContactTag(mailtoUrl("Demonstração DriveCell Oficinas"), "site · página inicial");
+    const mail = withContactTag(mailtoUrl("Demonstração DriveCell Oficinas"), "site, página inicial");
     expect(mail.startsWith("mailto:geral@drivecell.pt?subject=")).toBe(true);
-    expect(decodeURIComponent(mail.split("subject=")[1])).toBe("Demonstração DriveCell Oficinas (site · página inicial)");
+    expect(decodeURIComponent(mail.split("subject=")[1])).toBe("Demonstração DriveCell Oficinas (site, página inicial)");
     expect(mail).not.toContain("+");
   });
 });
