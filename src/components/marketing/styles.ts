@@ -37,8 +37,6 @@ export const botao = `${base} bg-night text-white hover:bg-night-2`;
 export const botaoDourado = `${base} bg-accent-soft text-night hover:bg-white`;
 /** Segunda ação em fundo branco (ex.: "Continuar com Google"). */
 export const botaoContorno = `${base} border border-solid border-night/60 bg-white text-night hover:border-night hover:bg-gold-tint`;
-/** Segunda ação em fundo azul-marinho. */
-export const botaoContornoEscuro = `${base} border border-solid border-white/60 bg-transparent text-white hover:bg-white hover:text-night`;
 /** Tamanho normal, a toda a largura no telemóvel. */
 export const botaoGrande =
   "min-h-14 px-7 text-[18px] whitespace-nowrap max-md:w-full max-md:px-3 max-[359px]:whitespace-normal";

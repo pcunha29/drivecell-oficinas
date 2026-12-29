@@ -8,7 +8,8 @@ import { PRICING } from "@/lib/pricing";
 export const hero = {
   title: "Sabes sempre em que pé está cada carro",
   lead: "O DriveCell é um programa de gestão para oficinas. Junta marcações, ordens de reparação, clientes e pagamentos, no computador e no telemóvel.",
-  exampleButton: "Ver por dentro, sem registo",
+  exampleButton: "Experimenta sem criar conta",
+  exampleNote: "Mexe à vontade numa oficina inventada. Não estragas nada.",
 };
 
 /**
@@ -95,7 +96,7 @@ export const storyCardRows = [
 export const video = {
   title: "O programa, tal como é",
   lead: "Gravado no DriveCell, com outros carros da oficina de exemplo.",
-  exampleLead: "Preferes mexer tu? Abre a mesma oficina e experimenta, sem registo.",
+  exampleLead: "Preferes mexer tu? Abre a mesma oficina, sem criar conta.",
   exampleButton: "Abrir a oficina de exemplo",
 };
 
@@ -166,7 +167,7 @@ export const faqTitle = "Perguntas frequentes";
 export const faqs = [
   {
     q: "Posso ver o programa antes de falar convosco?",
-    a: "Sim. Abre a oficina de exemplo e mexe à vontade, sem registo. Os dados são inventados e nada do que escreves lá fica guardado.",
+    a: "Sim. Abre a oficina de exemplo e mexe à vontade, sem criar conta. Os dados são inventados e nada do que escreves lá fica guardado.",
   },
   {
     q: "Preciso de instalar alguma coisa?",

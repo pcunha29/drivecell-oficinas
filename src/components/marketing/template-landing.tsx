@@ -181,7 +181,7 @@ export function TemplateLanding(props: TemplateLandingProps) {
                 Experimentar {PRICING.trialDays} dias grátis
               </TrackedContactLink>
               <ExampleLink origin="modelos" className={cn(ligacao, "text-[18px]")}>
-                Ver uma oficina de exemplo, sem registo
+                Experimentar numa oficina de exemplo, sem criar conta
               </ExampleLink>
             </div>
             <p className={cn(pequeno, "m-0 mt-2 text-on-dark-2")}>

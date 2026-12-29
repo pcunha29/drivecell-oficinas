@@ -37,7 +37,7 @@ Os títulos não levam ponto final.
 
 ## Botões e campos
 
-- Cápsula com pelo menos 44 px de altura: `botao` em fundo claro, `botaoDourado` em azul-marinho, `botaoContorno` para a segunda ação (`botaoContornoEscuro` em azul-marinho). `botaoGrande` ocupa a largura toda no telemóvel.
+- Cápsula com pelo menos 44 px de altura: `botao` em fundo claro, `botaoDourado` em azul-marinho, `botaoContorno` para a segunda ação. `botaoGrande` ocupa a largura toda no telemóvel.
 - Um pedido de demonstração é sempre `DemoButton`: no telemóvel abre o WhatsApp, no computador desce ao contacto, e conta nas estatísticas.
 - Ligações sublinhadas: `ligacao` sozinha, `ligacaoTexto` no meio de uma frase.
 - Campos com `rotulo`, `campo` e `erroCampo`. A etiqueta está sempre visível; o exemplo dentro do campo não a substitui.

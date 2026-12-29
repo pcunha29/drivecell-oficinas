@@ -11,7 +11,6 @@ import { PriceTable } from "@/components/marketing/price-table";
 import {
   botao,
   botaoContorno,
-  botaoContornoEscuro,
   botaoDourado,
   botaoGrande,
   coluna,
@@ -113,8 +112,8 @@ const jsonLd = JSON.stringify({
 /** Factos do topo, em linhas finas. */
 const heroFacts: [string, React.ReactNode][] = [
   ["Preço", `${PRICE_LABEL.monthly} por mês`],
-  ["Experiência", `${PRICING.trialDays} dias, sem cartão`],
-  ["Instalação", "Nenhuma"],
+  [`${PRICING.trialDays} dias grátis`, "Com os teus carros"],
+  ["Cartão ou instalação", "Não é preciso"],
   [
     "Fala connosco",
     <TrackedContactLink
@@ -140,13 +139,12 @@ export default function LandingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <PageHero title={hero.title} lead={hero.lead} action={
-          <div className="flex flex-wrap gap-3">
+          <>
             <ExampleLink origin="hero" className={cn(botaoDourado, botaoGrande)}>
               {hero.exampleButton}
             </ExampleLink>
-            {/* No telemóvel o mesmo botão já está no cabeçalho, sempre à vista. */}
-            <DemoButton origin="hero" short className={cn(botaoContornoEscuro, botaoGrande, "max-md:min-[360px]:hidden")} />
-          </div>
+            <p className={cn(pequeno, "m-0 mt-3 text-balance text-on-dark")}>{hero.exampleNote}</p>
+          </>
         }
       >
         <dl className="m-0 text-[18px] leading-[1.5] lg:-mt-0.5">
