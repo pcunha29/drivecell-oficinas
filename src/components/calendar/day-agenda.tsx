@@ -48,7 +48,11 @@ export function DayAgenda({ weekDays, selectedDay, today, events, canCreate, onS
                 isSelected ? "bg-primary text-primary-foreground" : "hover:bg-muted",
               )}
             >
-              <span className={cn("uppercase", !isSelected && "text-muted-foreground")}>{formatWeekdayShort(day).replace(".", "")}</span>
+              {/* "SEGUNDA" não cabe num telemóvel: aí ficam as três primeiras letras. O nome completo está no aria-label. */}
+              <span className={cn("uppercase", !isSelected && "text-muted-foreground")}>
+                <span className="sm:hidden">{formatWeekdayShort(day).slice(0, 3)}</span>
+                <span className="max-sm:hidden">{formatWeekdayShort(day).replace(".", "")}</span>
+              </span>
               <span className={cn("text-base font-semibold tabular-nums", isToday && !isSelected && "text-primary underline underline-offset-4")}>
                 {Number(day.slice(8))}
               </span>
