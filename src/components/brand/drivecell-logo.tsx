@@ -11,10 +11,6 @@ type DrivecellLogoProps = {
   variant?: Variant;
   /** Altura em px (a largura segue a proporção). */
   height?: number;
-  /** Mostra "OFICINAS" ao lado, separado por um traço. */
-  product?: boolean;
-  /** Classes extra para o rótulo "Oficinas" (ex.: "hidden sm:inline"). */
-  productClassName?: string;
   /** Altura responsiva por classes (a `height` passa a ser só a base do tamanho intrínseco). */
   heightClassName?: string;
   priority?: boolean;
@@ -48,25 +44,16 @@ function LogoImage({
   );
 }
 
-/** Logótipo DriveCell (+ "Oficinas" opcional). */
+/** Logótipo DriveCell. */
 export function DrivecellLogo({
   variant = "color",
   height = 24,
-  product = false,
-  productClassName,
   heightClassName,
   priority,
   className,
 }: DrivecellLogoProps) {
-  const productTone =
-    variant === "white"
-      ? "border-white/25 text-on-dark-3"
-      : variant === "auto"
-        ? "border-border text-muted-foreground"
-        : "border-line text-ink-muted";
-
   return (
-    <span className={cn("inline-flex items-center gap-3", className)}>
+    <span className={cn("inline-flex items-center", className)}>
       {variant === "auto" ? (
         <>
           <LogoImage tone="color" height={height} priority={priority} responsive={heightClassName} className="dark:hidden" />
@@ -74,17 +61,6 @@ export function DrivecellLogo({
         </>
       ) : (
         <LogoImage tone={variant} height={height} priority={priority} responsive={heightClassName} />
-      )}
-      {product && (
-        <span
-          className={cn(
-            "border-l pl-3 font-mono text-[11px] uppercase leading-none tracking-[0.14em]",
-            productTone,
-            productClassName,
-          )}
-        >
-          Oficinas
-        </span>
       )}
     </span>
   );
