@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
 import { vehicleName } from "@/lib/format";
 import {
   NEW_RECORD,
@@ -165,6 +166,9 @@ export function OrderCustomerFields({ form, canCreate }: OrderCustomerFieldsProp
         </div>
       </div>
 
+      {/* No telemóvel, a viatura nova fica por baixo do cliente escolhido: a linha mostra onde começa. */}
+      {newVehicle && !newCustomer && <Separator className="sm:hidden" />}
+
       <div role="group" aria-labelledby="order-vehicle" className="flex flex-col gap-4">
         <div className="grid gap-2">
           <div className={header}>
@@ -266,6 +270,9 @@ export function OrderCustomerFields({ form, canCreate }: OrderCustomerFieldsProp
           {newCustomer ? "O cliente e a viatura ficam guardados com a ordem." : "A viatura fica guardada com a ordem."}
         </p>
       )}
+
+      {/* Acaba aqui o que é da ficha nova; daqui para baixo é a ordem. */}
+      {newVehicle && <Separator className="sm:col-span-2" />}
     </div>
   );
 }
