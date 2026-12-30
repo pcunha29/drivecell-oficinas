@@ -37,12 +37,12 @@ export async function updateVehicle(
 ): Promise<Vehicle> {
   if (isExampleMode()) return (await loadExample()).updateVehicle(id, input);
   const supabase = createClient();
-  const row: Record<string, string | number> = {};
+  const row: Record<string, string | number | null> = {};
   if (input.customerId !== undefined) row.customer_id = input.customerId;
   if (input.plate !== undefined) row.plate = input.plate;
   if (input.make !== undefined) row.make = input.make;
   if (input.model !== undefined) row.model = input.model;
-  if (input.year !== undefined) row.year = input.year;
+  if (input.year !== undefined) row.year = input.year || null;
 
   const { data, error } = await supabase
     .from("vehicles")

@@ -162,7 +162,7 @@ export function CustomerTable() {
                         {c.name}
                       </Link>
                     </TableCell>
-                    <TableCell>{c.phone}</TableCell>
+                    <TableCell>{c.phone || "-"}</TableCell>
                     <TableCell className="hidden lg:table-cell">
                       {c.email || "-"}
                     </TableCell>

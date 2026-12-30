@@ -59,6 +59,13 @@ export const EXAMPLE_ACTIONS = {
     "adicionou_linha",
     "removeu_linha",
     "chegada_rapida",
+    // Cliente e viatura criados na própria ordem.
+    "novo_cliente",
+    "nova_viatura",
+    "voltou_a_lista",
+    "usou_cliente_repetido",
+    "usou_viatura_repetida",
+    "mudou_de_dono",
   ],
   marcacao: RECORD_ACTIONS,
   cliente: RECORD_ACTIONS,

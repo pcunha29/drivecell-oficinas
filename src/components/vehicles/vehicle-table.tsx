@@ -17,6 +17,7 @@ import { Plus, Pencil, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { VehicleDialog } from "./vehicle-dialog";
 import { PageHeader } from "@/components/layout/page-header";
+import { vehicleName } from "@/lib/format";
 import { mobileCard, pageStack } from "@/lib/layout";
 import { useCanWrite } from "@/stores/workshop-store";
 
@@ -109,7 +110,7 @@ export function VehicleTable() {
                   <div className="min-w-0">
                     <p className="font-semibold text-foreground">{v.plate}</p>
                     <p className="text-sm text-muted-foreground">
-                      {v.make} {v.model} · {v.year}
+                      {vehicleName(v)}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {customer?.name ?? "-"}
@@ -157,7 +158,7 @@ export function VehicleTable() {
                     <TableCell>
                       {v.make} {v.model}
                     </TableCell>
-                    <TableCell>{v.year}</TableCell>
+                    <TableCell>{v.year || "-"}</TableCell>
                     <TableCell>{customer?.name ?? "-"}</TableCell>
                     <TableCell>
                       <Button

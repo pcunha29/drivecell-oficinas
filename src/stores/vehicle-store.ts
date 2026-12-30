@@ -9,6 +9,8 @@ type VehicleStore = {
   error: string | null;
   setVehicles: (vehicles: Vehicle[]) => void;
   load: () => Promise<void>;
+  /** Volta a ler a lista sem `isLoading`, que desmonta o ecrã e fechava a janela aberta. Não dá erro. */
+  refresh: () => Promise<void>;
   addVehicle: (input: Omit<Vehicle, "id">) => Promise<Vehicle>;
   updateVehicle: (
     id: string,
@@ -38,6 +40,11 @@ export const useVehicleStore = create<VehicleStore>((set, get) => ({
         error: err instanceof Error ? err.message : "Erro ao carregar viaturas",
       });
     }
+  },
+
+  refresh: async () => {
+    const vehicles = await vehiclesRepo.fetchVehicles().catch(() => null);
+    if (vehicles) set({ vehicles });
   },
 
   addVehicle: async (input) => {

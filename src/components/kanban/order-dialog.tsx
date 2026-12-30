@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type BaseSyntheticEvent } from "react";
 import {
   useForm,
   useFieldArray,
@@ -25,10 +25,12 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { toast } from "sonner";
 import type { OrderDates, ServiceItem, OrderStatus } from "@/types";
 import { useOrderStore } from "@/stores/order-store";
 import { useCustomerStore } from "@/stores/customer-store";
 import { useVehicleStore } from "@/stores/vehicle-store";
+import { NEW_RECORD, OrderCustomerError, hasPlateConflict, saveOrderCustomer } from "@/lib/order-customer";
 import { orderFormSchema, type OrderFormValues } from "@/lib/order-form-schema";
 import {
   Dialog,
@@ -56,6 +58,7 @@ import {
 import { ReadOnlyDialogFooter } from "@/components/layout/read-only-dialog-footer";
 import { useCalendarEnabled, useCanWrite, useTrackCosts } from "@/stores/workshop-store";
 import { ExpectedArrivalFields } from "@/components/kanban/expected-arrival-fields";
+import { OrderCustomerFields } from "@/components/kanban/order-customer-fields";
 import { OrderWorkLog } from "@/components/kanban/order-work-log";
 
 /**
@@ -110,12 +113,8 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
   const canWrite = useCanWrite();
   const trackCosts = useTrackCosts();
   const calendarEnabled = useCalendarEnabled();
-  const customers = useCustomerStore((s) => s.customers);
-  const getVehiclesByCustomerId = useVehicleStore(
-    (s) => s.getVehiclesByCustomerId,
-  );
-
   const isEdit = !!orderId && !!order;
+  const canCreateCustomer = canWrite && !orderId;
 
   const defaultValues: OrderFormValues = useMemo(
     () =>
@@ -159,6 +158,8 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
             checkedOutAt: "",
             expectedOn: "",
             expectedTime: "",
+            newCustomer: { name: "", phone: "" },
+            newVehicle: { plate: "", make: "", model: "", movedId: "" },
             items: [
               { description: "", quantity: 1, unitPrice: 0, unitCost: null },
             ],
@@ -166,52 +167,62 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
     [order],
   );
 
+  const form = useForm<OrderFormValues>({
+    resolver: zodResolver(orderFormSchema),
+    defaultValues,
+    shouldFocusError: !isTouch(),
+  });
   const {
     register,
     handleSubmit,
     reset,
     watch,
     setValue,
+    setError,
     control,
     formState: { errors },
-  } = useForm<OrderFormValues>({
-    resolver: zodResolver(orderFormSchema),
-    defaultValues,
-    shouldFocusError: !isTouch(),
-  });
+  } = form;
+  // Registados primeiro, pela ordem do ecrã: com erros, o cursor vai para o primeiro campo por corrigir.
+  register("customerId");
+  register("newCustomer.name");
+  register("vehicleId");
+  register("newVehicle.plate");
 
   const { fields, append, remove, move } = useFieldArray({
     control,
     name: "items",
   });
 
-  const customerId = watch("customerId");
-  const availableVehicles = useMemo(
-    () => (customerId ? getVehiclesByCustomerId(customerId) : []),
-    [customerId, getVehiclesByCustomerId],
-  );
+  // Já está a gravar, ou já gravou e a janela está a fechar: um segundo toque não cria outra ordem.
+  const saving = useRef(false);
+  /** Cliente criado nesta janela enquanto a ordem ainda não ficou guardada. */
+  const createdCustomer = useRef<string | null>(null);
 
   const [deleteStep, setDeleteStep] = useState<"idle" | "confirm">("idle");
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     if (open) {
-      reset(defaultValues);
+      // Oficina ainda sem clientes: não há lista para escolher, começa-se logo a escrever.
+      const noCustomers = canCreateCustomer && useCustomerStore.getState().customers.length === 0;
+      reset(noCustomers ? { ...defaultValues, customerId: NEW_RECORD, vehicleId: NEW_RECORD } : defaultValues);
       setSubmitError(null);
+      setIsSubmitting(false);
       setDeleteStep("idle");
+      saving.current = false;
+      createdCustomer.current = null;
     }
-  }, [open, orderId, defaultValues, reset]);
+  }, [open, orderId, defaultValues, reset, canCreateCustomer]);
 
   const handleOpenChange = (next: boolean) => {
+    // A meio de criar cliente, viatura e ordem, fechar escondia um erro.
+    if (!next && saving.current && canCreateCustomer) return;
+    if (!next && createdCustomer.current) {
+      toast(`A ordem não foi criada, mas a ficha de ${createdCustomer.current} ficou guardada.`);
+    }
     onOpenChange(next);
   };
 
-  const handleCustomerChange = (newCustomerId: string) => {
-    const avail = newCustomerId ? getVehiclesByCustomerId(newCustomerId) : [];
-    setValue("vehicleId", avail[0]?.id ?? "");
-  };
-
-  const customerField = register("customerId");
   const paid = watch("paid") ?? false;
   const status = watch("status");
   const checkedInValue = watch("checkedInAt") ?? "";
@@ -244,9 +255,20 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const onSubmit = async (data: OrderFormValues) => {
-    if (!canWrite) return;
+  const onSubmit = async (data: OrderFormValues, event?: BaseSyntheticEvent) => {
+    if (!canWrite || saving.current) return;
     setSubmitError(null);
+    const { vehicles, addVehicle, updateVehicle } = useVehicleStore.getState();
+    if (hasPlateConflict(data, vehicles)) {
+      setError(
+        "newVehicle.plate",
+        { message: "Escolhe se usas essa ficha ou se o carro mudou de dono." },
+        { shouldFocus: !isTouch() },
+      );
+      showFirstError(null, event);
+      return;
+    }
+    saving.current = true;
     setIsSubmitting(true);
     try {
       const rawItems = data.items ?? [];
@@ -286,9 +308,19 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
         }
       }
 
+      const { customerId, vehicleId } = await saveOrderCustomer(data, vehicles, {
+        addCustomer: useCustomerStore.getState().addCustomer,
+        addVehicle,
+        updateVehicle,
+        onSaved: (field, id) => {
+          setValue(field, id);
+          if (field === "customerId") createdCustomer.current = data.newCustomer?.name?.trim() ?? "";
+        },
+      });
+
       const payload = {
-        customerId: data.customerId,
-        vehicleId: data.vehicleId,
+        customerId,
+        vehicleId,
         status: data.status,
         description: data.description,
         notes: data.notes ?? "",
@@ -304,10 +336,18 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
       }
       onOpenChange(false);
     } catch (err) {
+      if (err instanceof OrderCustomerError) {
+        // Outro telemóvel pode ter acabado de criar este cliente ou carro: com a lista fresca, a janela diz qual é.
+        await Promise.all([useCustomerStore.getState().refresh(), useVehicleStore.getState().refresh()]);
+      }
       setSubmitError(
-        err instanceof Error ? err.message : "Erro ao guardar ordem",
+        !(err instanceof OrderCustomerError) && (createdCustomer.current || data.vehicleId === NEW_RECORD)
+          ? "O cliente e a viatura ficaram guardados, mas a ordem não. Tenta outra vez."
+          : err instanceof Error
+            ? err.message
+            : "Erro ao guardar ordem",
       );
-    } finally {
+      saving.current = false;
       setIsSubmitting(false);
     }
   };
@@ -362,7 +402,18 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-lg sm:max-w-2xl lg:max-w-3xl" data-janela="ordem" data-nova={!isEdit}>
+      <DialogContent
+        className="max-w-lg sm:max-w-2xl lg:max-w-3xl"
+        data-janela="ordem"
+        data-nova={!isEdit}
+        onOpenAutoFocus={(event) => {
+          // Com rato e teclado começa-se na lista de clientes, e não no botão «Novo cliente» que vem antes.
+          const first = (event.currentTarget as HTMLElement).querySelector<HTMLElement>("select:enabled, input:enabled");
+          if (isTouch() || !first) return;
+          event.preventDefault();
+          first.focus();
+        }}
+      >
         <DialogHeader>
           <DialogTitle>
             {!canWrite
@@ -400,51 +451,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
               disabled={!canWrite}
               className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0"
             >
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="grid content-start gap-2">
-                  <Label htmlFor="customerId">Cliente</Label>
-                  <Select
-                    id="customerId"
-                    aria-invalid={errors.customerId ? true : undefined}
-                    name={customerField.name}
-                    ref={customerField.ref}
-                    onBlur={customerField.onBlur}
-                    onChange={(e) => {
-                      customerField.onChange(e);
-                      handleCustomerChange(e.target.value);
-                    }}
-                  >
-                    <option value="">Escolher…</option>
-                    {customers.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </Select>
-                  {errors.customerId && (
-                    <p className="text-sm text-red-600 dark:text-red-400">
-                      {errors.customerId.message}
-                    </p>
-                  )}
-                </div>
-
-                <div className="grid content-start gap-2">
-                  <Label htmlFor="vehicleId">Viatura</Label>
-                  <Select id="vehicleId" aria-invalid={errors.vehicleId ? true : undefined} {...register("vehicleId")}>
-                    <option value="">Escolher…</option>
-                    {availableVehicles.map((v) => (
-                      <option key={v.id} value={v.id}>
-                        {v.plate} - {v.make} {v.model} ({v.year})
-                      </option>
-                    ))}
-                  </Select>
-                  {errors.vehicleId && (
-                    <p className="text-sm text-red-600 dark:text-red-400">
-                      {errors.vehicleId.message}
-                    </p>
-                  )}
-                </div>
-              </div>
+              <OrderCustomerFields form={form} canCreate={canCreateCustomer} />
 
               <div className="grid gap-2">
                 <Label htmlFor="description">Descrição do serviço</Label>
