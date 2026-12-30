@@ -48,15 +48,18 @@ export function customerOptions(customers: Customer[]): { id: string; label: str
     }));
 }
 
-/** O que fica em "Viatura" ao escolher um cliente da lista: o carro que já se estava a escrever, ou o primeiro dele. */
+/**
+ * O que fica em "Viatura" ao mudar de cliente. Nunca se escolhe um carro sozinho, nem quando só há um: fica por
+ * escolher, ou continua a viatura nova que já se estava a escrever. Sem carros na ficha, não há lista: escreve-se um.
+ */
 export function vehicleForCustomer(
   vehicles: Vehicle[],
   customerId: string,
-  { canCreate, typedPlate }: { canCreate: boolean; typedPlate: string },
+  { canCreate, keepNew }: { canCreate: boolean; keepNew: boolean },
 ): string {
-  if (!customerId) return "";
-  if (canCreate && typedPlate.trim()) return NEW_RECORD;
-  return vehicles.find((v) => v.customerId === customerId)?.id ?? (canCreate ? NEW_RECORD : "");
+  if (!canCreate) return "";
+  if (keepNew || customerId === NEW_RECORD) return NEW_RECORD;
+  return customerId && !vehicles.some((v) => v.customerId === customerId) ? NEW_RECORD : "";
 }
 
 /** A matrícula escrita é de um carro doutro cliente e falta dizer se mudou de dono. */

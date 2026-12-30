@@ -60,18 +60,29 @@ describe("cliente e viatura que já existem", () => {
 });
 
 describe("viatura ao escolher um cliente", () => {
-  const pick = (id: string, canCreate = true, typedPlate = "") => vehicleForCustomer(vehicles, id, { canCreate, typedPlate });
+  const pick = (id: string, { canCreate = true, keepNew = false } = {}) => vehicleForCustomer(vehicles, id, { canCreate, keepNew });
 
-  it("a primeira dele; sem nenhuma, escreve-se uma nova; o que já estava escrito não se perde", () => {
-    expect(pick("1")).toBe("v1");
-    expect(pick("2")).toBe(NEW_RECORD);
-    expect(pick("1", true, "CC-22-DD")).toBe(NEW_RECORD);
+  it("nunca escolhe um carro sozinho, nem quando o cliente só tem um", () => {
+    expect(pick("1")).toBe("");
+    expect(vehicleForCustomer([vehicles[0]], "1", { canCreate: true, keepNew: false })).toBe("");
     expect(pick("")).toBe("");
   });
 
+  it("sem carros na ficha, ou com um cliente novo, escreve-se um; o que já estava começado não se perde", () => {
+    expect(pick("2")).toBe(NEW_RECORD);
+    expect(pick(NEW_RECORD)).toBe(NEW_RECORD);
+    expect(pick("1", { keepNew: true })).toBe(NEW_RECORD);
+    expect(pick("", { keepNew: true })).toBe(NEW_RECORD);
+  });
+
   it("ao editar, ou só de leitura, nunca propõe criar", () => {
-    expect(pick("2", false)).toBe("");
-    expect(pick("1", false, "CC-22-DD")).toBe("v1");
+    expect(pick("2", { canCreate: false })).toBe("");
+    expect(pick("1", { canCreate: false, keepNew: true })).toBe("");
+  });
+
+  it("a viatura é obrigatória", () => {
+    const parsed = orderFormSchema.safeParse({ customerId: "1", vehicleId: "", status: "waiting", description: "Revisão" });
+    expect(parsed.error?.issues.map((i) => [i.path.join("."), i.message])).toEqual([["vehicleId", "Escolhe uma viatura"]]);
   });
 
   it("matrícula de outro cliente tem de ser esclarecida; a do próprio não", () => {

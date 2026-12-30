@@ -63,8 +63,10 @@ export function OrderCustomerFields({ form, canCreate }: OrderCustomerFieldsProp
     if (focus && !isTouch()) requestAnimationFrame(() => setFocus(focus));
   };
 
-  const chooseCustomer = (id: string, focus?: "customerId") =>
-    choose(id, vehicleForCustomer(vehicles, id, { canCreate, typedPlate: newVehicle ? typedPlate : "" }), focus);
+  // Uma viatura nova já começada continua, mesmo que só depois se escolha ou troque o cliente.
+  const keepNew = newVehicle && (typedPlate.trim() !== "" || !customerId);
+  const chooseCustomer = (id: string, focus?: "customerId" | "newCustomer.name") =>
+    choose(id, vehicleForCustomer(vehicles, id, { canCreate, keepNew }), focus);
 
   const customerField = register("customerId");
   // No computador as duas colunas ficam lado a lado: a altura do botão mantém os campos alinhados.
@@ -84,9 +86,7 @@ export function OrderCustomerFields({ form, canCreate }: OrderCustomerFieldsProp
                 variant="outline"
                 size="sm"
                 data-medir={newCustomer ? "ordem:voltou_a_lista" : "ordem:novo_cliente"}
-                onClick={() =>
-                  newCustomer ? choose("", "", "customerId") : choose(NEW_RECORD, NEW_RECORD, "newCustomer.name")
-                }
+                onClick={() => (newCustomer ? chooseCustomer("", "customerId") : chooseCustomer(NEW_RECORD, "newCustomer.name"))}
               >
                 {newCustomer ? "Escolher da lista" : <><Plus />Novo cliente</>}
               </Button>
@@ -171,16 +171,15 @@ export function OrderCustomerFields({ form, canCreate }: OrderCustomerFieldsProp
             <Label id="order-vehicle" htmlFor={newVehicle ? undefined : "vehicleId"} className={newVehicle ? sectionTitle : undefined}>
               {newVehicle ? "Nova viatura" : "Viatura"}
             </Label>
-            {canCreate && ownVehicles.length > 0 && (
+            {/* Um cliente novo, ou ainda sem carros na ficha, não tem lista a que voltar. */}
+            {canCreate && (ownVehicles.length > 0 || !customerId) && (
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 data-medir={newVehicle ? "ordem:voltou_a_lista" : "ordem:nova_viatura"}
                 onClick={() =>
-                  newVehicle
-                    ? choose(customerId, ownVehicles[0].id, "vehicleId")
-                    : choose(customerId, NEW_RECORD, "newVehicle.plate")
+                  newVehicle ? choose(customerId, "", "vehicleId") : choose(customerId, NEW_RECORD, "newVehicle.plate")
                 }
               >
                 {newVehicle ? "Escolher da lista" : <><Plus />Nova viatura</>}
@@ -192,10 +191,10 @@ export function OrderCustomerFields({ form, canCreate }: OrderCustomerFieldsProp
               id="vehicleId"
               aria-invalid={errors.vehicleId ? true : undefined}
               {...register("vehicleId")}
-              // Controlado: as viaturas do cliente só entram na lista depois de ele ser escolhido.
+              // Controlado: a lista mostra sempre o que vai ficar gravado.
               value={vehicleId}
             >
-              <option value="">Escolher…</option>
+              <option value="">{customerId ? "Escolher…" : "Escolhe primeiro o cliente"}</option>
               {ownVehicles.map((v) => (
                 <option key={v.id} value={v.id}>
                   {[v.plate, vehicleName(v)].filter(Boolean).join(" - ")}
@@ -233,10 +232,15 @@ export function OrderCustomerFields({ form, canCreate }: OrderCustomerFieldsProp
                     vehicle={vehicleName(known)}
                     moved={movedId === known.id}
                     onUse={() => choose(known.customerId, known.id, "customerId")}
-                    onMove={(moved) => {
-                      setValue("newVehicle.movedId", moved ? known.id : "", { shouldDirty: true });
-                      clearErrors("newVehicle");
-                    }}
+                    // Sem cliente escolhido, ainda não há novo dono.
+                    onMove={
+                      customerId
+                        ? (moved) => {
+                            setValue("newVehicle.movedId", moved ? known.id : "", { shouldDirty: true });
+                            clearErrors("newVehicle");
+                          }
+                        : undefined
+                    }
                   />
                 )}
               </div>
@@ -258,7 +262,7 @@ export function OrderCustomerFields({ form, canCreate }: OrderCustomerFieldsProp
       </div>
 
       {newVehicle && !known && (
-        <p className="m-0 text-xs text-muted-foreground sm:col-span-2">
+        <p className={cn("m-0 text-xs text-muted-foreground", newCustomer ? "sm:col-span-2" : "sm:col-start-2")}>
           {newCustomer ? "O cliente e a viatura ficam guardados com a ordem." : "A viatura fica guardada com a ordem."}
         </p>
       )}
@@ -281,7 +285,7 @@ type KnownVehicleProps = {
   /** Escolheu «Mudou de dono». */
   moved: boolean;
   onUse: () => void;
-  onMove: (moved: boolean) => void;
+  onMove?: (moved: boolean) => void;
 };
 
 /** A matrícula já existe na ficha de outro cliente. */
@@ -297,17 +301,19 @@ function KnownVehicle({ owner, vehicle, moved, onUse, onMove }: KnownVehicleProp
         <Button type="button" variant="outline" size="sm" data-medir="ordem:usou_viatura_repetida" onClick={onUse}>
           Usar essa ficha
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          aria-pressed={moved}
-          data-medir="ordem:mudou_de_dono"
-          onClick={() => onMove(!moved)}
-        >
-          {moved && <Check />}
-          Mudou de dono
-        </Button>
+        {onMove && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            aria-pressed={moved}
+            data-medir="ordem:mudou_de_dono"
+            onClick={() => onMove(!moved)}
+          >
+            {moved && <Check />}
+            Mudou de dono
+          </Button>
+        )}
       </div>
     </>
   );
