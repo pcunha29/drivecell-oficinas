@@ -12,6 +12,7 @@ import { ArrowLeft, Plus, Pencil, Car, Mail, Phone } from "lucide-react";
 import { CustomerDialog } from "./customer-dialog";
 import { VehicleDialog } from "@/components/vehicles/vehicle-dialog";
 import { cn } from "@/lib/utils";
+import { vehicleName } from "@/lib/format";
 import { mobileCard, pageStack } from "@/lib/layout";
 import { useCanWrite } from "@/stores/workshop-store";
 
@@ -105,12 +106,14 @@ export function CustomerDetail({ customerSlug }: CustomerDetailProps) {
             {customer.name}
           </h1>
           {/* No telemóvel, tocar no número liga ao cliente. */}
-          <p className="m-0">
-            <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`} className={contactLink}>
-              <Phone className="size-4 shrink-0" aria-hidden />
-              {customer.phone}
-            </a>
-          </p>
+          {customer.phone && (
+            <p className="m-0">
+              <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`} className={contactLink}>
+                <Phone className="size-4 shrink-0" aria-hidden />
+                {customer.phone}
+              </a>
+            </p>
+          )}
           {customer.email && (
             <p className="m-0">
               <a href={`mailto:${customer.email}`} className={contactLink}>
@@ -169,7 +172,7 @@ export function CustomerDetail({ customerSlug }: CustomerDetailProps) {
                   <div className="min-w-0">
                     <p className="font-semibold text-foreground">{v.plate}</p>
                     <p className="text-sm text-muted-foreground">
-                      {v.make} {v.model} ({v.year})
+                      {vehicleName(v)}
                     </p>
                   </div>
                   <Button

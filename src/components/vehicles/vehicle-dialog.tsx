@@ -24,6 +24,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { VehicleHistory } from "@/components/vehicles/vehicle-history";
 import { OrderDialog } from "@/components/kanban/order-dialog";
+import { vehicleName } from "@/lib/format";
 import { isTouch, showFirstError } from "@/lib/touch";
 
 type VehicleDialogProps = {
@@ -77,7 +78,7 @@ export function VehicleDialog({
             plate: vehicle.plate,
             make: vehicle.make,
             model: vehicle.model,
-            year: vehicle.year,
+            year: vehicle.year || "",
           }
         : {
             customerId: defaultCustomerId ?? "",
@@ -124,8 +125,8 @@ export function VehicleDialog({
       const payload = {
         customerId: data.customerId,
         plate: data.plate,
-        make: data.make,
-        model: data.model,
+        make: data.make ?? "",
+        model: data.model ?? "",
         year: Number(data.year),
       };
       if (isEdit && vehicle) {
@@ -174,7 +175,7 @@ export function VehicleDialog({
         {deleteStep === "confirm" && canWrite && vehicle ? (
           <DialogDeleteConfirm
             title={`Eliminar ${vehicle.plate}?`}
-            description={`${vehicle.make} ${vehicle.model}`}
+            description={vehicleName({ make: vehicle.make, model: vehicle.model })}
             warning={[
               "Ação permanente.",
               orderCount > 0

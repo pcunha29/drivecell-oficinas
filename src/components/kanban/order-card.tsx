@@ -1,6 +1,6 @@
 "use client";
 
-import type { ServiceOrder } from "@/types";
+import type { ServiceOrder, Vehicle } from "@/types";
 import { useVehicleStore } from "@/stores/vehicle-store";
 import { useCustomerStore } from "@/stores/customer-store";
 import { useDraggable } from "@dnd-kit/core";
@@ -8,7 +8,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { formatEuro } from "@/lib/format";
+import { formatEuro, vehicleName } from "@/lib/format";
 import { usePreferencesStore } from "@/stores/preferences-store";
 import { useState } from "react";
 import { AlertTriangle, CalendarClock, CheckCircle2, Clock, GripVertical, Pencil } from "lucide-react";
@@ -22,6 +22,9 @@ type OrderCardProps = {
   onClick?: () => void;
   onEdit?: () => void;
 };
+
+const vehicleLine = ({ plate, make, model }: Vehicle) =>
+  [plate, vehicleName({ make, model })].filter(Boolean).join(" · ");
 
 /** Versão só visual do cartão para o DragOverlay (fica por cima de tudo). */
 const PRICES_HIDDEN = "••••";
@@ -50,7 +53,7 @@ export function OrderCardPreview({ order }: { order: ServiceOrder }) {
           </p>
           <p className="text-xs text-muted-foreground">
             {vehicle
-              ? `${vehicle.plate} · ${vehicle.make} ${vehicle.model}`
+              ? vehicleLine(vehicle)
               : "-"}
           </p>
         </div>
@@ -190,7 +193,7 @@ export function OrderCard({ order, onClick, onEdit }: OrderCardProps) {
           </p>
           <p className="text-xs text-muted-foreground">
             {vehicle
-              ? `${vehicle.plate} · ${vehicle.make} ${vehicle.model}`
+              ? vehicleLine(vehicle)
               : "-"}
           </p>
         </div>

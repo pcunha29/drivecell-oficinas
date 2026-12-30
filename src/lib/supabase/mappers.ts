@@ -132,6 +132,6 @@ export function vehicleToRow(
     plate: data.plate,
     make: data.make,
     model: data.model,
-    year: data.year,
+    year: data.year || null,
   };
 }

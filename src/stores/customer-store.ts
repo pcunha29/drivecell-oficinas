@@ -10,6 +10,8 @@ type CustomerStore = {
   error: string | null;
   setCustomers: (customers: Customer[]) => void;
   load: () => Promise<void>;
+  /** Volta a ler a lista sem `isLoading`, que desmonta o ecrã e fechava a janela aberta. Não dá erro. */
+  refresh: () => Promise<void>;
   addCustomer: (input: Omit<Customer, "id" | "slug">) => Promise<Customer>;
   updateCustomer: (
     id: string,
@@ -38,6 +40,11 @@ export const useCustomerStore = create<CustomerStore>((set, get) => ({
         error: err instanceof Error ? err.message : "Erro ao carregar clientes",
       });
     }
+  },
+
+  refresh: async () => {
+    const customers = await customersRepo.fetchCustomers().catch(() => null);
+    if (customers) set({ customers });
   },
 
   addCustomer: async (input) => {
