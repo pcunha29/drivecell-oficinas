@@ -41,9 +41,9 @@ export function DashboardStats() {
   return (
     <div className="space-y-4 md:space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-foreground md:text-2xl">
-          {getGreeting()},
-        </h2>
+        <h1 className="text-xl font-semibold text-foreground md:text-2xl">
+          {getGreeting()}
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground md:text-base">
           Isto é o que precisa da tua atenção hoje.
         </p>

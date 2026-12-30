@@ -52,7 +52,8 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ThemeProvider>{children}</ThemeProvider>
-        <Toaster richColors position="bottom-right" />
+        {/* No telemóvel os avisos ficam acima da barra de navegação da app. */}
+        <Toaster richColors position="bottom-right" mobileOffset={{ bottom: "5.5rem" }} />
         <SiteAnalytics />
         <AuthHashRedirect />
       </body>

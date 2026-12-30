@@ -38,10 +38,13 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { DateTimeField } from "@/components/ui/date-time-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
+import { isTouch, showFirstError } from "@/lib/touch";
 import { cn } from "@/lib/utils";
 import { formatEuro } from "@/lib/format";
 import { daysInWorkshop, fromDateTimeLocal, inWorkshopLabel, toDateTimeLocal } from "@/lib/stay";
@@ -58,7 +61,7 @@ import { OrderWorkLog } from "@/components/kanban/order-work-log";
 /**
  * Colunas das linhas de peças.
  * sm+: pega · descrição · qtd. · preço · (custo) · total · remover, numa linha.
- * Telemóvel: 1.ª linha pega · descrição · remover; 2.ª linha qtd. · preço · (custo), com rótulos.
+ * Telemóvel: 1.ª linha pega · descrição · remover; 2.ª linha qtd. · (custo) · preço, com rótulos e a largura toda.
  */
 /** Números alinhados à direita e sem as setas do browser (que empurravam os valores). */
 const NUMBER_INPUT =
@@ -77,9 +80,12 @@ function EuroSuffix() {
 }
 
 const ITEM_GRID =
-  "grid gap-2 grid-cols-[28px_repeat(3,minmax(0,1fr))_40px] sm:grid-cols-[28px_minmax(0,1fr)_84px_108px_96px_40px]";
+  "grid gap-2 grid-cols-[28px_minmax(0,1fr)_44px] sm:grid-cols-[28px_minmax(0,1fr)_84px_108px_96px_40px]";
 const ITEM_GRID_COST =
-  "grid gap-2 grid-cols-[28px_repeat(3,minmax(0,1fr))_40px] sm:grid-cols-[28px_minmax(0,1fr)_72px_100px_100px_96px_40px]";
+  "grid gap-2 grid-cols-[28px_minmax(0,1fr)_44px] sm:grid-cols-[28px_minmax(0,1fr)_72px_100px_100px_96px_40px]";
+
+/** 34.8 lê-se "34,80" no campo. Valores com mais de duas casas ficam como estão, para nada mudar ao guardar. */
+const withCents = (value: number) => (Number(value.toFixed(2)) === value ? value.toFixed(2) : value);
 
 const STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
   { value: "waiting", label: "Em espera" },
@@ -130,8 +136,8 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                 ? order.items.map((i) => ({
                     description: i.description,
                     quantity: i.quantity,
-                    unitPrice: i.unitPrice,
-                    unitCost: i.unitCost ?? null,
+                    unitPrice: withCents(i.unitPrice),
+                    unitCost: i.unitCost == null ? null : withCents(i.unitCost),
                   }))
                 : [
                     {
@@ -171,6 +177,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
   } = useForm<OrderFormValues>({
     resolver: zodResolver(orderFormSchema),
     defaultValues,
+    shouldFocusError: !isTouch(),
   });
 
   const { fields, append, remove, move } = useFieldArray({
@@ -386,7 +393,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
           />
         ) : (
           <form
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleSubmit(onSubmit, showFirstError)}
             className="flex flex-col gap-4"
           >
             <fieldset
@@ -398,6 +405,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                   <Label htmlFor="customerId">Cliente</Label>
                   <Select
                     id="customerId"
+                    aria-invalid={errors.customerId ? true : undefined}
                     name={customerField.name}
                     ref={customerField.ref}
                     onBlur={customerField.onBlur}
@@ -422,7 +430,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
 
                 <div className="grid content-start gap-2">
                   <Label htmlFor="vehicleId">Viatura</Label>
-                  <Select id="vehicleId" {...register("vehicleId")}>
+                  <Select id="vehicleId" aria-invalid={errors.vehicleId ? true : undefined} {...register("vehicleId")}>
                     <option value="">Escolher…</option>
                     {availableVehicles.map((v) => (
                       <option key={v.id} value={v.id}>
@@ -443,6 +451,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                 <Input
                   id="description"
                   placeholder="Ex.: Troca de pastilhas dianteiras"
+                  aria-invalid={errors.description ? true : undefined}
                   {...register("description")}
                 />
                 {errors.description && (
@@ -486,17 +495,21 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
               {calendarEnabled && (
                 <ExpectedArrivalFields
                   register={register}
+                  watch={watch}
+                  setValue={setValue}
                   errors={errors}
                   arrived={Boolean(order?.checkedInAt)}
+                  readOnly={!canWrite}
                 />
               )}
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid content-start gap-2">
                   <Label htmlFor="checkedInAt">Entrada na oficina</Label>
-                  <Input
+                  <DateTimeField
                     id="checkedInAt"
                     type="datetime-local"
+                    current={checkedInValue}
                     aria-describedby="checkedInAt-hint"
                     {...register("checkedInAt")}
                   />
@@ -508,11 +521,13 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                       : "Fica marcada quando a ordem passa a Em curso."}
                   </p>
                 </div>
-                <div className="grid content-start gap-2">
+                {/* No telemóvel a saída só aparece quando há saída para marcar. */}
+                <div className={cn("grid content-start gap-2", status !== "delivered" && !checkedOutValue && "max-sm:hidden")}>
                   <Label htmlFor="checkedOutAt">Saída</Label>
-                  <Input
+                  <DateTimeField
                     id="checkedOutAt"
                     type="datetime-local"
+                    current={checkedOutValue}
                     disabled={status !== "delivered"}
                     aria-invalid={errors.checkedOutAt ? true : undefined}
                     aria-describedby="checkedOutAt-hint"
@@ -548,15 +563,15 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                     Adicionar
                   </Button>
                 </div>
-                <div className="space-y-3 rounded-md border border-border p-3">
+                <div className="space-y-3 rounded-md border border-border p-3 max-sm:pt-4">
                   <div
                     className={cn(
                       trackCosts ? ITEM_GRID_COST : ITEM_GRID,
-                      "items-center px-1 text-sm font-medium text-muted-foreground",
+                      "items-center px-1 text-sm font-medium text-muted-foreground max-sm:hidden",
                     )}
                   >
                     <span aria-hidden />
-                    <span className="col-span-3 sm:col-span-1">Descrição</span>
+                    <span>Descrição</span>
                     <span className="hidden whitespace-nowrap text-right sm:block">
                       Qtd.
                     </span>
@@ -580,7 +595,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                       items={fields.map((f) => f.id)}
                       strategy={verticalListSortingStrategy}
                     >
-                      <div className="space-y-3">
+                      <div className="space-y-3 max-sm:divide-y max-sm:divide-border max-sm:[&>*:not(:last-child)]:pb-4">
                         {fields.map((field, index) => (
                           <ServiceItemRow
                             key={field.id}
@@ -618,6 +633,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                       </span>
                     </div>
                     {trackCosts && (
+                      <>
                       <dl className="m-0 mt-2 grid gap-1 text-sm">
                         <div className="flex items-baseline justify-between gap-4">
                           <dt className="text-muted-foreground">
@@ -649,11 +665,11 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
                             )}
                           </dd>
                         </div>
-                        <p className="m-0 text-xs text-muted-foreground">
-                          Linhas sem custo (como a mão de obra) contam como
-                          custo zero.
-                        </p>
                       </dl>
+                      <p className="m-0 mt-1 text-xs text-muted-foreground">
+                        Linhas sem custo (como a mão de obra) contam como custo zero.
+                      </p>
+                      </>
                     )}
                   </div>
                 </div>
@@ -661,13 +677,7 @@ export function OrderDialog({ open, onOpenChange, orderId }: OrderDialogProps) {
 
               <div className="grid gap-2">
                 <Label htmlFor="notes">Nota no cartão</Label>
-                <textarea
-                  id="notes"
-                  rows={2}
-                  placeholder="Observações internas…"
-                  className="flex min-h-[64px] w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  {...register("notes")}
-                />
+                <Textarea id="notes" rows={2} placeholder="Observações internas…" {...register("notes")} />
               </div>
             </fieldset>
 
@@ -738,6 +748,10 @@ function ServiceItemRow({
     isDragging,
   } = useSortable({ id });
 
+  const lineErrors = errors.items?.[index];
+  const numberError =
+    lineErrors?.quantity?.message ?? lineErrors?.unitCost?.message ?? lineErrors?.unitPrice?.message;
+
   const style = {
     transform: CSS.Translate.toString(transform),
     transition,
@@ -756,7 +770,7 @@ function ServiceItemRow({
       <button
         type="button"
         ref={setActivatorNodeRef}
-        className="flex h-11 w-7 touch-none items-center justify-center self-end rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-grab active:cursor-grabbing"
+        className="relative flex h-11 w-7 touch-none items-center justify-center self-end rounded-md before:absolute before:inset-y-0 before:-inset-x-2 before:content-[''] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-grab active:cursor-grabbing"
         aria-label="Reordenar linha"
         data-arrasta="linha"
         {...attributes}
@@ -764,7 +778,7 @@ function ServiceItemRow({
       >
         <GripVertical className="h-4 w-4" />
       </button>
-      <div className="col-span-3 space-y-1.5 sm:col-span-1">
+      <div className="space-y-1.5">
         <Label htmlFor={`items.${index}.description`} className="sr-only">
           Descrição
         </Label>
@@ -781,7 +795,8 @@ function ServiceItemRow({
           </p>
         )}
       </div>
-      <div className="col-start-2 space-y-1 sm:col-start-auto sm:space-y-1.5">
+      <div className={cn("grid gap-2 max-sm:order-last max-sm:col-span-3 sm:contents", trackCosts ? "grid-cols-3" : "grid-cols-2")}>
+      <div className="space-y-1 sm:space-y-1.5">
         <Label
           htmlFor={`items.${index}.quantity`}
           className="text-xs font-normal text-muted-foreground whitespace-nowrap sm:sr-only"
@@ -797,6 +812,7 @@ function ServiceItemRow({
           step="0.01"
           placeholder="1"
           defaultValue={defaultQuantity}
+          aria-invalid={errors.items?.[index]?.quantity ? true : undefined}
           {...register(`items.${index}.quantity`)}
           inputMode="decimal"
           className={NUMBER_INPUT}
@@ -822,6 +838,7 @@ function ServiceItemRow({
               inputMode="decimal"
               placeholder="0,00"
               defaultValue={defaultUnitCost}
+              aria-invalid={errors.items?.[index]?.unitCost ? true : undefined}
               {...register(`items.${index}.unitCost`)}
               className={cn(NUMBER_INPUT, "pr-7 text-muted-foreground")}
             />
@@ -847,11 +864,13 @@ function ServiceItemRow({
             inputMode="decimal"
             placeholder="0,00"
             defaultValue={defaultUnitPrice}
+            aria-invalid={errors.items?.[index]?.unitPrice ? true : undefined}
             {...register(`items.${index}.unitPrice`)}
             className={cn(NUMBER_INPUT, "pr-7")}
           />
           <EuroSuffix />
         </div>
+      </div>
       </div>
       <span className="hidden h-11 items-center justify-end text-sm tabular-nums text-muted-foreground sm:flex">
         {Number.isFinite(lineTotal) ? formatEuro(lineTotal) : "-"}
@@ -862,12 +881,15 @@ function ServiceItemRow({
         size="icon"
         onClick={onRemove}
         disabled={!canRemove}
-        className="col-start-5 row-start-1 self-end sm:col-start-auto sm:row-start-auto"
+        className="self-end"
         aria-label="Remover linha"
         data-medir="ordem:removeu_linha"
       >
         <Trash2 className="h-4 w-4 text-muted-foreground" />
       </Button>
+      {numberError && (
+        <p className="order-last col-span-full text-xs text-red-600 dark:text-red-400">{numberError}</p>
+      )}
     </div>
   );
 }

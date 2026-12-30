@@ -8,12 +8,15 @@ import { useVehicleStore } from "@/stores/vehicle-store";
 import { useAppBase } from "@/lib/hooks/use-app-base";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Plus, Pencil, Car } from "lucide-react";
+import { ArrowLeft, Plus, Pencil, Car, Mail, Phone } from "lucide-react";
 import { CustomerDialog } from "./customer-dialog";
 import { VehicleDialog } from "@/components/vehicles/vehicle-dialog";
 import { cn } from "@/lib/utils";
 import { mobileCard, pageStack } from "@/lib/layout";
 import { useCanWrite } from "@/stores/workshop-store";
+
+const contactLink =
+  "inline-flex min-h-11 max-w-full items-center gap-2 text-base text-foreground underline decoration-border underline-offset-4 touch-manipulation hover:decoration-current md:min-h-8";
 
 type CustomerDetailProps = {
   customerSlug: string;
@@ -101,9 +104,20 @@ export function CustomerDetail({ customerSlug }: CustomerDetailProps) {
           <h1 className="text-2xl font-bold text-foreground md:text-3xl">
             {customer.name}
           </h1>
-          <p className="text-base text-muted-foreground">{customer.phone}</p>
+          {/* No telemóvel, tocar no número liga ao cliente. */}
+          <p className="m-0">
+            <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`} className={contactLink}>
+              <Phone className="size-4 shrink-0" aria-hidden />
+              {customer.phone}
+            </a>
+          </p>
           {customer.email && (
-            <p className="text-muted-foreground">{customer.email}</p>
+            <p className="m-0">
+              <a href={`mailto:${customer.email}`} className={contactLink}>
+                <Mail className="size-4 shrink-0" aria-hidden />
+                <span className="min-w-0 break-all">{customer.email}</span>
+              </a>
+            </p>
           )}
           {customer.notes && (
             <p className="mt-2 text-sm text-muted-foreground">

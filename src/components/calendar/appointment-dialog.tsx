@@ -11,9 +11,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { DateTimeField } from "@/components/ui/date-time-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { DialogDeleteConfirm, DialogFormActions } from "@/components/ui/dialog-form-actions";
 import { ReadOnlyDialogFooter } from "@/components/layout/read-only-dialog-footer";
 import {
@@ -29,6 +31,7 @@ import { useCustomerStore } from "@/stores/customer-store";
 import { useVehicleStore } from "@/stores/vehicle-store";
 import { useCanWrite } from "@/stores/workshop-store";
 import type { AppointmentInput } from "@/types";
+import { isTouch, showFirstError } from "@/lib/touch";
 
 const STATUS_OPTIONS = [
   { value: "scheduled", label: "Marcada" },
@@ -118,6 +121,7 @@ export function AppointmentDialog({ open, onOpenChange, appointmentId, initialDa
   } = useForm<AppointmentFormValues, unknown, AppointmentFormOutput>({
     resolver: zodResolver(appointmentFormSchema),
     defaultValues,
+    shouldFocusError: !isTouch(),
   });
 
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -134,6 +138,7 @@ export function AppointmentDialog({ open, onOpenChange, appointmentId, initialDa
 
   const customerId = watch("customerId");
   const startTime = watch("startTime");
+  const endTime = watch("endTime");
   const day = watch("day");
   const customerVehicles = useMemo(
     () => (customerId ? vehicles.filter((v) => v.customerId === customerId) : []),
@@ -264,7 +269,7 @@ export function AppointmentDialog({ open, onOpenChange, appointmentId, initialDa
             onConfirm={() => void handleDelete()}
           />
         ) : (
-          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
+          <form onSubmit={handleSubmit(onSubmit, showFirstError)} className="flex flex-col gap-4" noValidate>
             <fieldset disabled={!canWrite} className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
               <div className="grid gap-2">
                 <Label htmlFor="ap-service">Tipo de serviço</Label>
@@ -322,6 +327,7 @@ export function AppointmentDialog({ open, onOpenChange, appointmentId, initialDa
                     id="ap-phone"
                     type="tel"
                     inputMode="tel"
+                    autoComplete="off"
                     placeholder="912 345 678"
                     maxLength={APPOINTMENT_LIMITS.phone}
                     {...register("phone")}
@@ -355,17 +361,25 @@ export function AppointmentDialog({ open, onOpenChange, appointmentId, initialDa
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
-                <div className="grid content-start gap-2">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] sm:gap-x-4">
+                <div className="col-span-2 grid content-start gap-2 sm:col-span-1">
                   <Label htmlFor="ap-day">Data</Label>
-                  <Input id="ap-day" type="date" aria-invalid={errors.day ? true : undefined} {...register("day")} />
+                  <DateTimeField
+                    id="ap-day"
+                    type="date"
+                    current={String(day ?? "")}
+                    required
+                    aria-invalid={errors.day ? true : undefined}
+                    {...register("day")}
+                  />
                   {errors.day && <p className={errorText}>{errors.day.message}</p>}
                 </div>
                 <div className="grid content-start gap-2">
                   <Label htmlFor="ap-start">Início</Label>
-                  <Input
+                  <DateTimeField
                     id="ap-start"
                     type="time"
+                    current={String(startTime ?? "")}
                     step={300}
                     aria-invalid={errors.startTime ? true : undefined}
                     aria-describedby="ap-time-hint"
@@ -379,9 +393,10 @@ export function AppointmentDialog({ open, onOpenChange, appointmentId, initialDa
                 </div>
                 <div className="grid content-start gap-2">
                   <Label htmlFor="ap-end">Fim (opcional)</Label>
-                  <Input
+                  <DateTimeField
                     id="ap-end"
                     type="time"
+                    current={String(endTime ?? "")}
                     step={300}
                     disabled={!startTime}
                     aria-invalid={errors.endTime ? true : undefined}
@@ -410,11 +425,10 @@ export function AppointmentDialog({ open, onOpenChange, appointmentId, initialDa
 
               <div className="grid gap-2">
                 <Label htmlFor="ap-notes">Notas (opcional)</Label>
-                <textarea
+                <Textarea
                   id="ap-notes"
                   rows={2}
                   maxLength={APPOINTMENT_LIMITS.notes}
-                  className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
                   {...register("notes")}
                 />
                 {errors.notes && <p className={errorText}>{errors.notes.message}</p>}

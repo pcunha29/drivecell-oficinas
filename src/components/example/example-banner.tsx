@@ -38,7 +38,7 @@ export function ExampleBanner() {
   );
   return (
     <>
-      <aside aria-label="Oficina de exemplo" className="sticky top-14 z-20 bg-night text-white md:top-16">
+      <aside aria-label="Oficina de exemplo" className="sticky top-14 z-20 bg-night text-white md:top-16 [@media(max-height:500px)]:static">
         <div className={cn(pageContainer, "flex items-center gap-2 py-1.5 md:gap-8 md:py-2.5")}>
           <p className="m-0 flex-1 text-base leading-snug text-on-dark max-md:hidden">{text}</p>
           <div className="flex flex-1 gap-2 md:flex-none md:gap-3">

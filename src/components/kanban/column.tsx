@@ -44,7 +44,7 @@ export function KanbanColumn({
           {count}
         </span>
       </div>
-      <div className="flex max-h-[min(52vh,520px)] flex-col gap-3 overflow-y-auto overscroll-y-contain md:max-h-[min(58vh,640px)]">
+      <div className="flex max-h-[min(52vh,520px)] flex-col gap-3 overflow-y-auto md:overscroll-y-contain md:max-h-[min(58vh,640px)]">
         {children}
       </div>
     </div>

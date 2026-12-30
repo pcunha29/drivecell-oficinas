@@ -70,7 +70,8 @@ export function EventChip({ event, onClick, style, variant, dense = false, class
       className={cn(
         "group flex min-w-0 touch-manipulation flex-col overflow-hidden rounded-md border-l-[3px] text-left text-foreground transition-[filter] hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:brightness-125",
         SOURCE_STYLE[event.source],
-        muted && "opacity-60",
+        // Já entrou, cancelada ou faltou: só contorno. Com transparência, o texto não se lia.
+        muted && "bg-background shadow-[inset_0_0_0_1px_var(--border)]",
         variant === "compact" ? "gap-0 px-1.5 py-1 text-[11px] leading-tight" : "w-full gap-0.5 px-3 py-2.5 text-sm",
         className,
       )}
@@ -91,7 +92,7 @@ export function EventChip({ event, onClick, style, variant, dense = false, class
         <span
           className={cn(
             "pl-[18px] font-medium uppercase tracking-wide text-muted-foreground",
-            variant === "compact" ? "text-[9px]" : "text-[11px]",
+            variant === "compact" ? "text-[10px]" : "text-xs",
           )}
         >
           {status}

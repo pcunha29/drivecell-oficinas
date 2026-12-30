@@ -7,7 +7,7 @@
   --background: #f8fafc;
   --foreground: #0f172a;
   --muted: #f1f5f9;
-  --muted-foreground: #64748b;
+  --muted-foreground: #526077; /* 5,1:1 no bege das marcações, 6,1:1 no fundo */
   --border: #e2e8f0;
   --ring: #0d2c4a;
   --primary: #0d2c4a;
@@ -26,6 +26,8 @@
   --primary-foreground: #f8fafc;
   --card: #ffffff;
   --card-foreground: #0f172a;
+  /* Eliminar e mensagens de erro (6,5:1 no fundo). */
+  --destructive: #b91c1c;
   --radius: 0.625rem;
   --content-max: 72rem;
 }
@@ -37,6 +39,7 @@
  * contorno dos campos 3,3:1 nos cartões.
  */
 .dark {
+  color-scheme: dark; /* calendários, listas e barras de scroll nativas também em escuro */
   --background: #08182a;
   --foreground: #f4f1ea;
   --muted: #163352;
@@ -55,6 +58,7 @@
   --primary-foreground: #0d2c4a;
   --card: #0f2740;
   --card-foreground: #f4f1ea;
+  --destructive: #f87171;
 }
 
 @theme inline {
@@ -69,6 +73,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-destructive: var(--destructive);
   --color-event-order: var(--event-order);
   --color-event-order-bg: var(--event-order-bg);
   --color-event-manual: var(--event-manual);
@@ -135,6 +140,8 @@ body {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
+  /* A coluna para alinhada com a margem da página, não encostada ao ecrã. */
+  scroll-padding-inline: 1rem;
 }
 
 .kanban-scroll > * {
@@ -148,6 +155,31 @@ body {
 
   .kanban-scroll > * {
     scroll-snap-align: unset;
+  }
+}
+
+/*
+ * Campos nativos de data e hora: o Safari do iPhone dá-lhes uma largura mínima própria, que ignora a caixa
+ * onde estão e empurra a página para o lado. Assim obedecem sempre ao espaço que têm.
+ */
+@layer base {
+  input:is([type="date"], [type="time"], [type="datetime-local"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+  input::-webkit-date-and-time-value {
+    text-align: left;
+  }
+  /* Tablets com Windows: tocar em qualquer ponto do campo abre o calendário, não só no ícone. */
+  @media (pointer: coarse) {
+    input::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
   }
 }
 

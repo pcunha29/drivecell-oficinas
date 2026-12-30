@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { OrderDialog } from "@/components/kanban/order-dialog";
 import { AppointmentDialog } from "@/components/calendar/appointment-dialog";
 import { DayAgenda } from "@/components/calendar/day-agenda";
+import { WeekAgenda } from "@/components/calendar/week-agenda";
 import { WeekGrid } from "@/components/calendar/week-grid";
 import { CalendarLegend } from "@/components/calendar/event-chip";
 import {
@@ -64,7 +65,15 @@ export function CalendarView() {
   const to = days[6];
 
   const events = useMemo(
-    () => buildCalendarEvents({ orders, appointments, customers, vehicles, from, to }),
+    () =>
+      buildCalendarEvents({
+        orders,
+        appointments,
+        customers,
+        vehicles,
+        from,
+        to,
+      }),
     [orders, appointments, customers, vehicles, from, to],
   );
 
@@ -105,7 +114,10 @@ export function CalendarView() {
   // Diálogos
   const [appointmentOpen, setAppointmentOpen] = useState(false);
   const [appointmentId, setAppointmentId] = useState<string | null>(null);
-  const [prefill, setPrefill] = useState<{ day: string; time: string | null }>({ day: today, time: null });
+  const [prefill, setPrefill] = useState<{ day: string; time: string | null }>({
+    day: today,
+    time: null,
+  });
   const [orderOpen, setOrderOpen] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
 
@@ -150,47 +162,56 @@ export function CalendarView() {
         }
       />
 
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="size-11 shrink-0"
-            onClick={() => setAnchor(addDays(anchor, -step))}
-            data-medir={view === "semana" ? "calendario:semana_anterior" : "calendario:dia_anterior"}
-            aria-label={view === "semana" ? "Semana anterior" : "Dia anterior"}
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 md:flex-nowrap">
+        <div className="contents md:flex md:items-center md:gap-2">
+          <div className="flex items-center gap-1.5 md:gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="size-11 shrink-0"
+              onClick={() => setAnchor(addDays(anchor, -step))}
+              data-medir={view === "semana" ? "calendario:semana_anterior" : "calendario:dia_anterior"}
+              aria-label={view === "semana" ? "Semana anterior" : "Dia anterior"}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-[44px]"
+              onClick={() => setAnchor(today)}
+              data-medir="calendario:hoje"
+              disabled={view === "semana" ? days.includes(today) : anchor === today}
+            >
+              Hoje
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="size-11 shrink-0"
+              onClick={() => setAnchor(addDays(anchor, step))}
+              data-medir={view === "semana" ? "calendario:semana_seguinte" : "calendario:dia_seguinte"}
+              aria-label={view === "semana" ? "Semana seguinte" : "Dia seguinte"}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
+          {/* Na vista Dia do telemóvel a data já é o título da lista. */}
+          <p
+            className={cn(
+              "text-sm font-medium first-letter:uppercase md:ml-1 md:min-w-0 md:truncate md:text-base",
+              view === "dia" ? "max-md:sr-only" : "max-md:order-last max-md:w-full",
+            )}
+            aria-live="polite"
           >
-            <ChevronLeft className="h-4 w-4" />
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="min-h-[44px]"
-            onClick={() => setAnchor(today)}
-            data-medir="calendario:hoje"
-            disabled={view === "semana" ? days.includes(today) : anchor === today}
-          >
-            Hoje
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="size-11 shrink-0"
-            onClick={() => setAnchor(addDays(anchor, step))}
-            data-medir={view === "semana" ? "calendario:semana_seguinte" : "calendario:dia_seguinte"}
-            aria-label={view === "semana" ? "Semana seguinte" : "Dia seguinte"}
-          >
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-          <p className="ml-1 min-w-0 truncate text-sm font-medium first-letter:uppercase md:text-base" aria-live="polite">
             {view === "semana" ? formatWeekRange(anchor) : formatDayLong(anchor)}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
-          <CalendarLegend />
+        <div className="flex items-center gap-3 md:justify-end">
+          <CalendarLegend className="max-lg:hidden" />
           <div className="inline-flex rounded-lg border border-border p-0.5" role="group" aria-label="Vista">
             {(["semana", "dia"] as const).map((v) => (
               <button
@@ -200,8 +221,10 @@ export function CalendarView() {
                 data-medir={`calendario:vista_${v}`}
                 aria-pressed={view === v}
                 className={cn(
-                  "min-h-[40px] rounded-md px-4 text-sm font-medium transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  "min-h-[40px] rounded-md px-3 text-sm md:px-4 pointer-coarse:min-h-11 font-medium transition-colors touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  view === v
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 {v === "semana" ? "Semana" : "Dia"}
@@ -221,15 +244,29 @@ export function CalendarView() {
       ) : (
         <div className={cn("transition-opacity", isLoading && "opacity-60")} aria-busy={isLoading || undefined}>
           {view === "semana" ? (
-            <WeekGrid
-              days={gridDays}
-              events={events}
-              today={today}
-              nowMinutes={minutesNow}
-              canCreate={canWrite}
-              onCreate={openNew}
-              onOpen={openEvent}
-            />
+            <>
+              <div className="max-md:hidden">
+                <WeekGrid
+                  days={gridDays}
+                  events={events}
+                  today={today}
+                  nowMinutes={minutesNow}
+                  canCreate={canWrite}
+                  onCreate={openNew}
+                  onOpen={openEvent}
+                />
+              </div>
+              <div className="md:hidden">
+                <WeekAgenda
+                  days={gridDays}
+                  events={events}
+                  today={today}
+                  canCreate={canWrite}
+                  onCreate={openNew}
+                  onOpen={openEvent}
+                />
+              </div>
+            </>
           ) : (
             <DayAgenda
               weekDays={days}
@@ -244,6 +281,8 @@ export function CalendarView() {
           )}
         </div>
       )}
+
+      <CalendarLegend className="lg:hidden" />
 
       <AppointmentDialog
         open={appointmentOpen}

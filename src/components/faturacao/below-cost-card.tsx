@@ -46,7 +46,7 @@ export function BelowCostCard({ rows, customerName, plate }: Props) {
                   <span className="min-w-0">
                     <span className="font-medium">{r.description || "Sem descrição"}</span>
                     <span className="text-muted-foreground">
-                      {" "}· {customerName(r.order.customerId)} · {plate(r.order.vehicleId)}
+                      {" "}· {customerName(r.order.customerId)} · <span className="whitespace-nowrap">{plate(r.order.vehicleId)}</span>
                     </span>
                   </span>
                   <span className="tabular-nums text-muted-foreground">

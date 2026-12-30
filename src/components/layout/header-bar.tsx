@@ -58,10 +58,11 @@ export function HeaderBar({ userName, avatarUrl, children }: HeaderBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
       <div className={cn(pageContainer, "flex h-14 items-center justify-between gap-4 md:h-16")}>
-        <div className="flex min-w-0 flex-1 items-center gap-4 md:gap-8">
+        {/* Entre md e lg (telemóvel deitado, tablet) o espaço é para o nome da oficina: a etiqueta e o nome do utilizador só voltam em lg. */}
+        <div className="flex min-w-0 flex-1 items-center gap-4 lg:gap-8">
           <Link
             href={base}
-            className="flex min-w-0 shrink items-center gap-2.5 touch-manipulation"
+            className="flex min-h-11 min-w-0 shrink items-center gap-2.5 touch-manipulation"
             title={workshopName}
           >
             <DrivecellIcon variant="auto" size={24} />
@@ -69,10 +70,14 @@ export function HeaderBar({ userName, avatarUrl, children }: HeaderBarProps) {
             <span className="truncate text-base font-semibold text-foreground md:max-w-[200px] lg:max-w-[260px]">
               {workshopName}
             </span>
-            {workshop?.is_demo && <DemoBadge />}
+            {workshop?.is_demo && (
+              <span className="contents md:max-lg:hidden">
+                <DemoBadge />
+              </span>
+            )}
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
+          <nav className="hidden shrink-0 items-center gap-1 md:flex" aria-label="Principal">
             {navItems
               .filter((item) => calendarEnabled || item.path !== "/marcacoes")
               .map((item) => {
@@ -85,7 +90,7 @@ export function HeaderBar({ userName, avatarUrl, children }: HeaderBarProps) {
                     key={item.path}
                     href={href}
                     className={cn(
-                      "flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors touch-manipulation",
+                      "flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors touch-manipulation lg:px-4",
                       isActive
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -100,23 +105,24 @@ export function HeaderBar({ userName, avatarUrl, children }: HeaderBarProps) {
         </div>
 
         <div className="flex shrink-0 items-center gap-1 md:gap-2">
-          <ThemeToggle />
+          {/* A oficina de exemplo é sempre clara, como o site: aí o botão não fazia nada. */}
+          {base === "/app" && <ThemeToggle />}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                className="flex max-w-[180px] items-center gap-2 rounded-lg px-2 py-1.5 min-h-[44px] hover:bg-muted touch-manipulation"
+                className="flex max-w-[180px] items-center gap-2 rounded-lg px-1 py-1 min-h-[44px] hover:bg-muted touch-manipulation md:px-2 md:py-1.5"
                 aria-label="Menu do utilizador"
               >
-                <div className="relative hidden h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-xs font-semibold text-muted-foreground md:flex">
+                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-muted text-xs font-semibold text-foreground md:text-muted-foreground">
                   {avatarUrl ? (
                     <Image src={avatarUrl} alt="" fill className="object-cover" unoptimized />
                   ) : (
                     <span aria-hidden>{initials(userName)}</span>
                   )}
                 </div>
-                <span className="hidden truncate text-sm font-medium text-foreground sm:block">{userName ?? "…"}</span>
-                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="hidden truncate text-sm font-medium text-foreground lg:block">{userName ?? "…"}</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground max-lg:hidden" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56" data-janela="menu">

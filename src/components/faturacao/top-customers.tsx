@@ -47,7 +47,7 @@ export function TopCustomers({ rows, customerName, trackCosts }: Props) {
                 onClick={() => setMetric(value)}
                 data-medir={value === "margin" ? "faturacao:clientes_por_margem" : "faturacao:clientes_por_faturado"}
                 className={cn(
-                  "min-h-9 cursor-pointer rounded-[5px] px-3 transition-colors",
+                  "min-h-9 cursor-pointer touch-manipulation rounded-[5px] px-3 transition-colors pointer-coarse:min-h-11",
                   metric === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
