@@ -11,12 +11,10 @@ import {
   type CalendarEvent,
 } from "@/lib/calendar";
 import { cn } from "@/lib/utils";
-import { EventChip } from "./event-chip";
+import { EventBlock } from "./event-chip";
 
 /** Altura de uma hora na grelha (px): meia hora = 28 px, o mínimo para uma linha legível. */
 const HOUR_HEIGHT = 56;
-/** Abaixo desta altura o bloco mostra só uma linha. */
-const DENSE_BELOW = 44;
 /** Clicar num espaço vazio arredonda para a meia hora. */
 const SLOT_MINUTES = 30;
 
@@ -82,7 +80,7 @@ export function WeekGrid({ days, events, today, nowMinutes, canCreate, onCreate,
                 {(byDay.get(day) ?? [])
                   .filter((e) => !e.start)
                   .map((event) => (
-                    <EventChip key={event.key} event={event} variant="compact" onClick={() => onOpen(event)} />
+                    <EventBlock key={event.key} event={event} onClick={() => onOpen(event)} />
                   ))}
               </div>
             ))}
@@ -138,16 +136,14 @@ export function WeekGrid({ days, events, today, nowMinutes, canCreate, onCreate,
                   const top = ((start - startHour * 60) / 60) * HOUR_HEIGHT;
                   const height = Math.max(((end - start) / 60) * HOUR_HEIGHT - 2, 20);
                   return (
-                    <EventChip
+                    <EventBlock
                       key={event.key}
                       event={event}
-                      variant="compact"
-                      dense={height < DENSE_BELOW}
+                      height={height}
                       onClick={() => onOpen(event)}
-                      className="absolute z-[5] shadow-sm"
+                      className="absolute z-[5]"
                       style={{
                         top: top + 1,
-                        height,
                         left: `calc(${(column / cols) * 100}% + 2px)`,
                         width: `calc(${100 / cols}% - 4px)`,
                       }}

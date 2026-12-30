@@ -9,7 +9,7 @@ import {
   type CalendarEvent,
 } from "@/lib/calendar";
 import { cn } from "@/lib/utils";
-import { EventChip } from "./event-chip";
+import { EventRow } from "./event-chip";
 
 type DayAgendaProps = {
   /** Os 7 dias da semana do dia escolhido (faixa no topo). */
@@ -84,20 +84,10 @@ export function DayAgenda({ weekDays, selectedDay, today, events, canCreate, onS
           )}
         </div>
       ) : (
-        <ol className="space-y-2">
+        <ol className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
           {dayEvents.map((event) => (
-            <li key={event.key} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-3">
-              <span className="pt-2.5 text-sm tabular-nums text-muted-foreground">
-                {event.start ? (
-                  <>
-                    {event.start}
-                    {event.end && <span className="block text-xs">até {event.end}</span>}
-                  </>
-                ) : (
-                  <span className="text-xs">Sem hora</span>
-                )}
-              </span>
-              <EventChip event={event} variant="row" onClick={() => onOpen(event)} />
+            <li key={event.key}>
+              <EventRow event={event} onClick={() => onOpen(event)} />
             </li>
           ))}
         </ol>
