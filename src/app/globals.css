@@ -18,7 +18,7 @@
   --chart-margin: #2a5a94;
   --chart-cost: #c4903f;
   /* Marcações: ordens com chegada prevista (azul-marinho) e marcações manuais (dourado).
-     Fundo suave + barra à esquerda na cor forte; o texto fica em foreground (AA). */
+     Cor forte no ícone, fundo suave nos blocos da grelha da semana; o texto fica em foreground (AA). */
   --event-order: #0d2c4a;
   --event-order-bg: #e6ecf3;
   --event-manual: #86652f;
@@ -52,9 +52,9 @@
   --chart-margin: #5f8fd6;
   --chart-cost: #b8862f;
   --event-order: #5f8fd6;
-  --event-order-bg: #163352;
+  --event-order-bg: #1c3f65; /* texto secundário 5:1; destaca-se do cartão sem contorno */
   --event-manual: #c9a66b;
-  --event-manual-bg: #c9a66b26;
+  --event-manual-bg: #2b3a46; /* opaco: as linhas das horas não passam por trás do texto */
   --primary-foreground: #0d2c4a;
   --card: #0f2740;
   --card-foreground: #f4f1ea;
@@ -132,6 +132,35 @@ body {
 
 .pt-safe {
   padding-top: max(0px, env(safe-area-inset-top, 0px));
+}
+
+/* Navegação do telemóvel: o ícone salta ao ser escolhido; a marca pulsa se a página demorar mais de 0,3 s. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-pop {
+    animation: nav-pop 320ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .nav-waiting {
+    animation: nav-waiting 900ms ease-in-out 300ms infinite;
+  }
+}
+
+@keyframes nav-pop {
+  0% {
+    transform: scale(0.8);
+  }
+  55% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nav-waiting {
+  50% {
+    opacity: 0.35;
+  }
 }
 
 /* Kanban: scroll horizontal suave em mobile */

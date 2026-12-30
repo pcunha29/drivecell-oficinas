@@ -3,7 +3,7 @@
 import { Plus } from "lucide-react";
 import { eventsByDay, formatDayLong, type CalendarEvent } from "@/lib/calendar";
 import { cn } from "@/lib/utils";
-import { EventChip } from "./event-chip";
+import { EventRow } from "./event-chip";
 
 type WeekAgendaProps = {
   days: string[];
@@ -18,12 +18,12 @@ type WeekAgendaProps = {
 export function WeekAgenda({ days, events, today, canCreate, onCreate, onOpen }: WeekAgendaProps) {
   const byDay = eventsByDay(events);
   return (
-    <ol className="divide-y divide-border rounded-lg border border-border bg-card">
+    <ol className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
       {days.map((day) => {
         const dayEvents = byDay.get(day) ?? [];
         return (
-          <li key={day} className="px-3 py-1.5">
-            <div className="flex min-h-11 items-center justify-between gap-2">
+          <li key={day} className="py-1.5">
+            <div className="flex min-h-11 items-center justify-between gap-2 px-3">
               <h2
                 className={cn(
                   "text-sm first-letter:uppercase",
@@ -50,14 +50,10 @@ export function WeekAgenda({ days, events, today, canCreate, onCreate, onOpen }:
               )}
             </div>
             {dayEvents.length > 0 && (
-              <ol className="space-y-2 pb-2">
+              <ol className="pb-1.5">
                 {dayEvents.map((event) => (
-                  <li key={event.key} className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-start gap-2">
-                    <span className="pt-2.5 text-sm tabular-nums text-muted-foreground">
-                      {event.start ?? <span className="text-xs">Sem hora</span>}
-                      {event.start && event.end && <span className="block whitespace-nowrap text-xs">até {event.end}</span>}
-                    </span>
-                    <EventChip event={event} variant="row" onClick={() => onOpen(event)} />
+                  <li key={event.key}>
+                    <EventRow event={event} onClick={() => onOpen(event)} />
                   </li>
                 ))}
               </ol>
