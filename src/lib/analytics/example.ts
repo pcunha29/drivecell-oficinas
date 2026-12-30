@@ -58,6 +58,7 @@ export const EXAMPLE_ACTIONS = {
     "apagou_nota",
     "adicionou_linha",
     "removeu_linha",
+    "chegada_rapida",
   ],
   marcacao: RECORD_ACTIONS,
   cliente: RECORD_ACTIONS,
@@ -72,6 +73,7 @@ export const EXAMPLE_ACTIONS = {
     "vista_semana",
     "vista_dia",
     "horario_livre",
+    "semana_novo",
   ],
   faturacao: [
     "ano",

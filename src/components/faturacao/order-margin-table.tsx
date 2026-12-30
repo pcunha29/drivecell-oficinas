@@ -60,7 +60,7 @@ export function OrderMarginTable({ rows, customerName, plate }: Props) {
           <Select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="h-9 min-h-0 w-auto text-sm"
+            className="h-9 min-h-0 w-auto text-sm pointer-coarse:h-11"
             aria-label="Ordenar ordens"
             data-medir="faturacao:ordenou_margens"
           >

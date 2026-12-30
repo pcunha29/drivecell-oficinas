@@ -24,54 +24,61 @@ export function DialogFormActions({
   error,
 }: DialogFormActionsProps) {
   const showDelete = deleteLabel && onDelete;
+  const deleteButton = (className: string) => (
+    <Button
+      type="button"
+      variant="ghost"
+      className={cn(
+        "min-h-[44px] text-destructive hover:bg-destructive/10 hover:text-destructive touch-manipulation",
+        className,
+      )}
+      onClick={onDelete}
+      disabled={isSubmitting}
+    >
+      <Trash2 className="h-4 w-4 shrink-0" />
+      {deleteLabel}
+    </Button>
+  );
 
   return (
-    <div
-      className={cn(
-        // A partir de sm fica colado ao fundo do modal quando há scroll (-bottom-6 compensa o padding).
-        // No telemóvel os botões empilhados ocupariam meio ecrã, por isso ficam no fim do formulário.
-        "-mx-6 -mb-6 mt-2 border-t border-border bg-background px-6 py-4 sm:sticky sm:-bottom-6 sm:z-10",
-        showDelete && "rounded-b-lg",
-      )}
-    >
-      {error && (
-        <p className="mb-3 text-sm text-destructive" role="alert">
-          {error}
-        </p>
-      )}
-      <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:justify-between">
-        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onCancel}
-            disabled={cancelDisabled || isSubmitting}
-            className="min-h-[44px] touch-manipulation"
-          >
-            Cancelar
-          </Button>
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="min-h-[44px] touch-manipulation sm:min-w-[140px]"
-          >
-            {isSubmitting ? "A guardar..." : submitLabel}
-          </Button>
-        </div>
-        {showDelete && (
-          <Button
-            type="button"
-            variant="ghost"
-            className="min-h-[44px] text-destructive hover:bg-destructive/10 hover:text-destructive touch-manipulation sm:-ml-3"
-            onClick={onDelete}
-            disabled={isSubmitting}
-          >
-            <Trash2 className="h-4 w-4 shrink-0" />
-            {deleteLabel}
-          </Button>
+    <>
+      {/* No telemóvel, eliminar fica no fim do formulário, longe do polegar que guarda. */}
+      {showDelete && deleteButton("w-full sm:hidden")}
+      <div
+        className={cn(
+          // Colado ao fundo da janela quando há scroll (o -bottom compensa o padding): Guardar está sempre à vista.
+          "sticky -bottom-4 z-10 -mx-4 -mb-4 border-t border-border bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-bottom-6 sm:-mx-6 sm:-mb-6 sm:mt-2 sm:px-6 sm:py-4",
+          showDelete && "sm:rounded-b-lg",
         )}
+      >
+        {error && (
+          <p className="mb-3 text-sm text-destructive" role="alert">
+            {error}
+          </p>
+        )}
+        <div className="flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:justify-between">
+          <div className="flex gap-2 sm:justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onCancel}
+              disabled={cancelDisabled || isSubmitting}
+              className="min-h-[44px] touch-manipulation max-sm:flex-1"
+            >
+              Cancelar
+            </Button>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="min-h-[44px] touch-manipulation max-sm:flex-[2] sm:min-w-[140px]"
+            >
+              {isSubmitting ? "A guardar..." : submitLabel}
+            </Button>
+          </div>
+          {showDelete && deleteButton("max-sm:hidden sm:-ml-3")}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

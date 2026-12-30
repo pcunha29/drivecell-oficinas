@@ -24,6 +24,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { VehicleHistory } from "@/components/vehicles/vehicle-history";
 import { OrderDialog } from "@/components/kanban/order-dialog";
+import { isTouch, showFirstError } from "@/lib/touch";
 
 type VehicleDialogProps = {
   open: boolean;
@@ -103,6 +104,7 @@ export function VehicleDialog({
   } = useForm<VehicleFormValues>({
     resolver: zodResolver(vehicleFormSchema),
     defaultValues,
+    shouldFocusError: !isTouch(),
   });
 
   useEffect(() => {
@@ -190,14 +192,14 @@ export function VehicleDialog({
             onConfirm={() => void handleDelete()}
           />
         ) : (
-          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit(onSubmit, showFirstError)} className="flex flex-col gap-4">
             <fieldset
               disabled={!canWrite}
               className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0"
             >
             <div className="grid gap-2">
               <Label htmlFor="customerId">Cliente</Label>
-              <Select id="customerId" {...register("customerId")}>
+              <Select id="customerId" aria-invalid={errors.customerId ? true : undefined} {...register("customerId")}>
                 <option value="">Escolher…</option>
                 {customers.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -216,6 +218,9 @@ export function VehicleDialog({
               <Input
                 id="plate"
                 placeholder="12-AB-34"
+                autoCapitalize="characters"
+                autoComplete="off"
+                aria-invalid={errors.plate ? true : undefined}
                 {...register("plate")}
               />
               {errors.plate && (
@@ -225,14 +230,14 @@ export function VehicleDialog({
             <div className="grid grid-cols-2 gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="make">Marca</Label>
-                <Input id="make" placeholder="Ex.: Renault" {...register("make")} />
+                <Input id="make" placeholder="Ex.: Renault" aria-invalid={errors.make ? true : undefined} {...register("make")} />
                 {errors.make && (
                   <p className="text-sm text-red-600 dark:text-red-400">{errors.make.message}</p>
                 )}
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="model">Modelo</Label>
-                <Input id="model" placeholder="Ex.: Clio" {...register("model")} />
+                <Input id="model" placeholder="Ex.: Clio" aria-invalid={errors.model ? true : undefined} {...register("model")} />
                 {errors.model && (
                   <p className="text-sm text-red-600 dark:text-red-400">{errors.model.message}</p>
                 )}
@@ -240,7 +245,7 @@ export function VehicleDialog({
             </div>
             <div className="grid gap-2">
               <Label htmlFor="year">Ano</Label>
-              <Input id="year" type="number" {...register("year")} />
+              <Input id="year" type="number" inputMode="numeric" aria-invalid={errors.year ? true : undefined} {...register("year")} />
               {errors.year && (
                 <p className="text-sm text-red-600 dark:text-red-400">{errors.year.message}</p>
               )}

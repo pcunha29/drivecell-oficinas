@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { History, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { addOrderNote, deleteOrderNote, fetchOrderNotes } from "@/lib/repositories/order-notes";
 import { fetchCurrentUserId } from "@/lib/repositories/session";
 import { formatDayTime } from "@/lib/vehicle-history";
@@ -107,7 +108,7 @@ export function OrderWorkLog({ orderId }: OrderWorkLogProps) {
                     <button
                       type="button"
                       onClick={() => void remove(note.id)}
-                      className="-m-2 rounded p-2 text-muted-foreground hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="-m-2 flex min-h-9 min-w-9 touch-manipulation items-center justify-center rounded p-2 text-muted-foreground pointer-coarse:-my-3.5 pointer-coarse:-mr-3 pointer-coarse:min-h-11 pointer-coarse:min-w-11 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       aria-label="Apagar nota"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden />
@@ -126,7 +127,7 @@ export function OrderWorkLog({ orderId }: OrderWorkLogProps) {
           <label htmlFor={`log-input-${orderId}`} className="sr-only">
             Nova nota
           </label>
-          <textarea
+          <Textarea
             id={`log-input-${orderId}`}
             data-nota
             rows={2}
@@ -140,7 +141,6 @@ export function OrderWorkLog({ orderId }: OrderWorkLogProps) {
               }
             }}
             placeholder="Ex.: Pastilhas trocadas. Discos no limite, avisar o cliente na próxima."
-            className="flex min-h-[64px] w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           />
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs text-muted-foreground">Fica com o teu nome, o dia e a hora.</p>

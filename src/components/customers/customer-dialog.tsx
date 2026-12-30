@@ -25,6 +25,7 @@ import { ReadOnlyDialogFooter } from "@/components/layout/read-only-dialog-foote
 import { useCanWrite } from "@/stores/workshop-store";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { isTouch, showFirstError } from "@/lib/touch";
 
 type CustomerDialogProps = {
   open: boolean;
@@ -110,6 +111,7 @@ export function CustomerDialog({
   } = useForm<CustomerFormValues>({
     resolver: zodResolver(customerFormSchema),
     defaultValues,
+    shouldFocusError: !isTouch(),
   });
 
   useEffect(() => {
@@ -206,7 +208,7 @@ export function CustomerDialog({
           />
         ) : (
           <form
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleSubmit(onSubmit, showFirstError)}
             className="flex flex-col gap-4"
           >
             <fieldset
@@ -218,6 +220,9 @@ export function CustomerDialog({
               <Input
                 id="name"
                 placeholder="Nome completo"
+                autoCapitalize="words"
+                autoComplete="off"
+                aria-invalid={errors.name ? true : undefined}
                 {...register("name")}
               />
               {errors.name && (
@@ -228,7 +233,10 @@ export function CustomerDialog({
               <Label htmlFor="phone">Telefone</Label>
               <Input
                 id="phone"
+                type="tel"
+                autoComplete="off"
                 placeholder="912 345 678"
+                aria-invalid={errors.phone ? true : undefined}
                 {...register("phone")}
               />
               {errors.phone && (
@@ -240,7 +248,10 @@ export function CustomerDialog({
               <Input
                 id="email"
                 type="email"
+                spellCheck={false}
+                autoComplete="off"
                 placeholder="email@exemplo.com"
+                aria-invalid={errors.email ? true : undefined}
                 {...register("email")}
               />
               {errors.email && (
