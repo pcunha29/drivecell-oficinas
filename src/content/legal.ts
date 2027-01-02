@@ -75,11 +75,11 @@ export const termsClauses: readonly TermsClause[] = [
 export const privacySections: readonly PrivacySection[] = [
   {
     title: "Que dados recolhemos",
-    body: "Nome, email e dados de autenticação de quem usa a conta; nome, telefone e NIF da oficina; dados de faturação. Na página de lançamento, só o email que deixares na lista de interessados. Se pagares com cartão, o pagamento é processado pela Stripe e não guardamos números de cartão.",
+    body: "Nome, email e dados de autenticação de quem usa a conta; nome, telefone e NIF da oficina; dados de faturação. Na página de lançamento, só o email que deixares na lista de interessados. Se pedires os 30 dias grátis, o nome da oficina, como preferes ser contactado, o teu telemóvel ou email, e a página ou campanha de onde veio o pedido. Se pagares com cartão, o pagamento é processado pela Stripe e não guardamos números de cartão.",
   },
   {
     title: "Para que os usamos",
-    body: "Para prestar o serviço, gerir a subscrição, enviar avisos da conta e cumprir obrigações legais. O email da lista de interessados serve só para avisar do lançamento e é apagado a pedido. Medimos as visitas ao site de forma anónima e sem cookies (Vercel Web Analytics), para saber que páginas são vistas, em que botões se carrega e que funcionalidades são experimentadas na oficina de exemplo, nunca o que se escreve. Não vendemos dados nem fazemos publicidade com eles.",
+    body: "Para prestar o serviço, gerir a subscrição, enviar avisos da conta e cumprir obrigações legais. O email da lista de interessados serve só para avisar do lançamento e é apagado a pedido. O contacto que deixares no pedido dos 30 dias grátis serve só para te respondermos. É apagado ao fim de 6 meses, ou antes, se o pedires. Medimos as visitas ao site de forma anónima e sem cookies (Vercel Web Analytics), para saber que páginas são vistas, em que botões se carrega e que funcionalidades são experimentadas na oficina de exemplo, nunca o que se escreve. Não vendemos dados nem fazemos publicidade com eles.",
   },
   {
     title: "Onde ficam e com quem",

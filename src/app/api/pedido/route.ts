@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { sendTrialAlert } from "@/lib/telegram";
 import { checkTrialRequest } from "@/lib/trial-request";
 import {
   cleanTrialSource,
@@ -63,11 +64,15 @@ export async function POST(request: Request) {
   const visitor = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim();
   if (visitor && tooManyFrom(visitor)) return fail(429, "limite");
 
+  let result: Awaited<ReturnType<typeof saveTrialRequest>>;
   try {
-    const result = await saveTrialRequest(check.request, cleanTrialSource(body));
-    return result === "limite" ? fail(429, "limite") : NextResponse.json({ ok: true });
+    result = await saveTrialRequest(check.request, cleanTrialSource(body));
   } catch (error) {
     console.error("[pedido] falha ao guardar", error instanceof Error ? error.message : "erro desconhecido");
     return fail(503, "envio");
   }
+  if (result === "limite") return fail(429, "limite");
+  // Depois de responder: quem pede não fica à espera do Telegram, nem vê um erro se o aviso falhar.
+  if (result === "novo") after(sendTrialAlert);
+  return NextResponse.json({ ok: true });
 }

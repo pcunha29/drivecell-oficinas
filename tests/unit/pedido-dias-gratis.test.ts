@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { checkTrialRequest, formatPhone, parseEmail, parsePhone, parseWorkshopName, trialErrorText } from "@/lib/trial-request";
 
+// O aviso no Telegram tem testes próprios (telegram.test.ts).
+vi.mock("next/server", async (original) => ({ ...(await original<typeof import("next/server")>()), after: vi.fn() }));
+
 describe("telefone", () => {
   it.each([
     ["912345678", "+351912345678"],

@@ -28,8 +28,11 @@ export function cleanTrialSource(input: { origem?: unknown; fonte?: unknown; cam
   };
 }
 
-/** Guarda o pedido. "limite": houve pedidos a mais na última hora (ver a migração). */
-export async function saveTrialRequest(request: TrialRequest, source: TrialSource): Promise<"guardado" | "limite"> {
+/**
+ * Guarda o pedido. "repetido": o mesmo contacto já esperava resposta, fica só um. "limite": houve pedidos a mais na
+ * última hora (ver a migração).
+ */
+export async function saveTrialRequest(request: TrialRequest, source: TrialSource): Promise<"novo" | "repetido" | "limite"> {
   const { data, error } = await createAdminClient().rpc("registar_pedido_contacto", {
     p_oficina: request.oficina,
     p_canal: request.canal,
@@ -39,7 +42,8 @@ export async function saveTrialRequest(request: TrialRequest, source: TrialSourc
     p_campanha: source.campanha,
   });
   if (error) throw new Error(`${error.code}: ${error.message}`);
-  return data === "limite" ? "limite" : "guardado";
+  // Na dúvida conta como novo: mais vale um aviso a mais do que um pedido sem resposta.
+  return data === "limite" || data === "repetido" ? data : "novo";
 }
 
 // ---------------------------------------------------------------------------

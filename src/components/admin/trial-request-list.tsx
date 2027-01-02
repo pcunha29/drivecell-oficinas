@@ -67,10 +67,16 @@ function ContactButtons({ request }: { request: AdminTrialRequest }) {
   return request.canal === "chamada" ? [call, whatsapp] : [whatsapp, call];
 }
 
-type Props = { requests: AdminTrialRequest[]; error: string | null; invented: boolean };
+type Props = {
+  requests: AdminTrialRequest[];
+  error: string | null;
+  invented: boolean;
+  /** Faltam as chaves do Telegram: ninguém é avisado quando entra um pedido. */
+  alertOff: boolean;
+};
 
 /** Pedidos dos dias grátis. Em linhas e não em tabela, para se responder a partir do telemóvel. */
-export function TrialRequestList({ requests, error, invented }: Props) {
+export function TrialRequestList({ requests, error, invented, alertOff }: Props) {
   const waiting = requests.filter((request) => !request.contacted_at).length;
   return (
     <section aria-labelledby="pedidos" className="space-y-3">
@@ -87,6 +93,14 @@ export function TrialRequestList({ requests, error, invented }: Props) {
         <p className="rounded-md border border-border bg-muted px-4 py-3 text-sm">
           Pedidos inventados, só para veres a lista no localhost. Os contactos são os da DriveCell.
         </p>
+      )}
+      {alertOff && (
+        <FormMessage
+          state={{
+            status: "error",
+            message: "O aviso no Telegram está desligado: faltam TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID na Vercel. Até lá, vê esta lista todos os dias.",
+          }}
+        />
       )}
       {error && (
         <FormMessage

@@ -19,6 +19,7 @@ import { requireAdminPage } from "@/lib/admin/auth";
 import { formatDate, formatDateTime } from "@/lib/admin/format";
 import { loadTrialRequests } from "@/lib/admin/trial-requests";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { telegramIsOn } from "@/lib/telegram";
 import { trialRequestsAreSimulated } from "@/lib/trial-request-server";
 
 export const dynamic = "force-dynamic";
@@ -81,7 +82,7 @@ export default async function AdminSitePage() {
         </p>
       </div>
 
-      <TrialRequestList {...await requests} invented={invented} />
+      <TrialRequestList {...await requests} invented={invented} alertOff={!invented && !telegramIsOn()} />
 
       {loadError && (
         <FormMessage
