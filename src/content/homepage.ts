@@ -184,7 +184,7 @@ export const faqs = [
   },
   {
     q: "Como começo?",
-    a: `Pedes os ${PRICING.trialDays} dias grátis por WhatsApp ou email. Criamos a conta da tua oficina e ensinamos a equipa, e os ${PRICING.trialDays} dias só começam a contar nesse dia. No fim, só continuas se quiseres. Se não continuares, deixas de poder alterar, mas podes ver tudo e não perdes nada.`,
+    a: `Pedes os ${PRICING.trialDays} dias grátis, dizes como queres que te contactemos e falamos contigo em 24 horas. Criamos a conta da tua oficina e ensinamos a equipa, e os ${PRICING.trialDays} dias só começam a contar nesse dia. No fim, só continuas se quiseres. Se não continuares, deixas de poder alterar, mas podes ver tudo e não perdes nada.`,
   },
   {
     q: "Os dados são meus?",

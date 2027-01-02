@@ -1,8 +1,10 @@
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Download, ExternalLink } from "lucide-react";
 import { FormMessage } from "@/components/admin/form-feedback";
 import { InteressadoActions } from "@/components/admin/interessado-actions";
 import { SiteModeToggle } from "@/components/admin/site-mode-toggle";
+import { TrialRequestList } from "@/components/admin/trial-request-list";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -15,7 +17,9 @@ import {
 } from "@/components/ui/table";
 import { requireAdminPage } from "@/lib/admin/auth";
 import { formatDate, formatDateTime } from "@/lib/admin/format";
+import { loadTrialRequests } from "@/lib/admin/trial-requests";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { trialRequestsAreSimulated } from "@/lib/trial-request-server";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +58,9 @@ async function loadSiteData() {
 export default async function AdminSitePage() {
   await requireAdminPage();
 
+  const invented = trialRequestsAreSimulated((await headers()).get("host"));
+  const requests = loadTrialRequests(invented);
+
   let data: Awaited<ReturnType<typeof loadSiteData>> | null = null;
   let loadError: string | null = null;
   try {
@@ -70,9 +77,11 @@ export default async function AdminSitePage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Site público</h1>
         <p className="text-sm text-muted-foreground">
-          Modo em construção e lista de interessados.
+          Pedidos dos 30 dias grátis, modo em construção e lista de interessados.
         </p>
       </div>
+
+      <TrialRequestList {...await requests} invented={invented} />
 
       {loadError && (
         <FormMessage

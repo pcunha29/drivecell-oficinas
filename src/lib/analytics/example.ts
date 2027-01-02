@@ -276,6 +276,7 @@ function summary(): Record<string, string> {
 export function trackExampleClick(value: string, href = "") {
   try {
     if (value === "pedir_dias") {
+      // "contacto": o formulário dos dias grátis, aberto por cima da oficina de exemplo.
       const por = href.startsWith("https://wa.me/") ? "whatsapp" : "contacto";
       return send("exemplo_pedir_dias", { por, ...summary() }, true);
     }

@@ -7,7 +7,6 @@ import { DemoButton } from "@/components/marketing/demo-button";
 import { EXAMPLE_WHATSAPP_TEXT } from "@/lib/contact";
 import { EXAMPLE_PATH } from "@/lib/example/mode";
 import { pageContainer } from "@/lib/layout";
-import { PRICING } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 /** O que experimentar em cada ecrã. */
@@ -53,7 +52,6 @@ export function ExampleBanner() {
             <DemoButton
               origin="exemplo"
               data-medir="pedir_dias"
-              label={`Pedir ${PRICING.trialDays} dias grátis`}
               message={EXAMPLE_WHATSAPP_TEXT}
               className={cn(pill, "bg-accent-soft text-night hover:bg-white")}
             />

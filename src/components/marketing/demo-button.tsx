@@ -2,66 +2,56 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { trackDemoCta, type DemoCtaOrigin } from "@/lib/analytics/events";
-import { TRIAL_WHATSAPP_TEXT, whatsappUrl } from "@/lib/contact";
+import { useState } from "react";
+import { trackDemoCta, trackTrialFormOpen, type DemoCtaOrigin } from "@/lib/analytics/events";
 import { PRICING } from "@/lib/pricing";
-import { cn } from "@/lib/utils";
-import { TrackedContactLink } from "./tracked-contact-link";
+import { canOpenDialog, TrialDialog } from "./trial-dialog";
 
-const LABEL = `Pedir ${PRICING.trialDays} dias grátis`;
-const LABEL_MOBILE = `${LABEL} por WhatsApp`;
-
-/** Páginas que acabam no bloco de contacto (<ContactSection>); nas outras, o botão vai ao da página inicial. */
+/** Páginas que acabam no bloco de contacto (<ContactSection>); nas outras, a ligação vai ao da página inicial. */
 const PAGES_WITH_CONTACT = ["/", "/precos"];
 
 type Props = {
   origin: DemoCtaOrigin;
   className?: string;
-  /** Texto curto também no telemóvel (cabeçalho). */
-  short?: boolean;
-  /** Outro texto para o botão, igual no computador e no telemóvel (ex.: na oficina de exemplo). */
-  label?: string;
-  /** Mensagem já escrita no WhatsApp. */
+  /** Mensagem já escrita no WhatsApp, para quem preferir falar já. */
   message?: string;
   /** Marca o botão para as estatísticas da oficina de exemplo. */
   "data-medir"?: string;
 };
 
 /**
- * "Pedir 30 dias grátis". No computador desce até ao contacto; no telemóvel abre logo o WhatsApp
- * com a mensagem escrita. São dois links e o CSS mostra um: o endereço é sempre o certo, mesmo sem JavaScript.
+ * "Pedir 30 dias grátis": abre o formulário numa janela, sem sair da página. Por baixo é uma ligação ao bloco de
+ * contacto, onde está o mesmo formulário: serve enquanto o código não arranca e nos browsers sem <dialog>.
  */
-export function DemoButton({
-  origin,
-  className,
-  short,
-  label,
-  message = TRIAL_WHATSAPP_TEXT,
-  "data-medir": medir,
-}: Props) {
+export function DemoButton({ origin, className, message, "data-medir": medir }: Props) {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
   return (
     <>
-      <TrackedContactLink
-        channel="whatsapp"
-        origin={origin}
-        href={whatsappUrl(message)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={label ? `${label} por WhatsApp` : LABEL_MOBILE}
-        data-medir={medir}
-        className={cn(className, "md:hidden")}
-      >
-        {label ?? (short ? LABEL : LABEL_MOBILE)}
-      </TrackedContactLink>
       <Link
         href={PAGES_WITH_CONTACT.includes(pathname) ? "#contacto" : "/#contacto"}
-        onClick={() => trackDemoCta(origin)}
+        role="button"
+        aria-haspopup="dialog"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          trackDemoCta(origin);
+          if (!canOpenDialog()) return;
+          e.preventDefault();
+          trackTrialFormOpen(origin);
+          setOpen(true);
+        }}
+        onKeyDown={(e) => {
+          // Um botão também se carrega com a barra de espaços.
+          if (e.key !== " ") return;
+          e.preventDefault();
+          e.currentTarget.click();
+        }}
         data-medir={medir}
-        className={cn(className, "max-md:hidden")}
+        className={className}
       >
-        {label ?? LABEL}
+        Pedir {PRICING.trialDays} dias grátis
       </Link>
+      {open && <TrialDialog origin={origin} message={message} onClose={() => setOpen(false)} />}
     </>
   );
 }

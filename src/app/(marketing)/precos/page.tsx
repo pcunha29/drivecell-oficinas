@@ -33,7 +33,7 @@ const INCLUDED = [
 const START_STEPS = [
   {
     title: `Pedes os ${PRICING.trialDays} dias`,
-    text: "Mandas mensagem por WhatsApp ou email. Perguntamos-te o nome da oficina, o teu email e o que usas hoje.",
+    text: "Deixas o teu contacto e falamos contigo em 24 horas, por WhatsApp, chamada ou email. Perguntamos-te o que usas hoje.",
   },
   {
     title: "Preparamos tudo por ti",

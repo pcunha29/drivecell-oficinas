@@ -2,6 +2,7 @@
 
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/admin/auth";
@@ -26,6 +27,8 @@ import { logAdminEvent } from "@/lib/admin/audit";
 import { customerKey, IMPORT_MAX_ROWS } from "@/lib/import/customers-csv";
 import { isAdminEmail } from "@/lib/admin/emails";
 import { PRICING } from "@/lib/pricing";
+import { removeInventedRequest, setInventedRequestContacted } from "@/lib/admin/trial-requests";
+import { trialRequestsAreSimulated } from "@/lib/trial-request-server";
 
 // Todas as actions começam por requireAdmin(): o layout de /admin não protege
 // chamadas diretas às server actions.
@@ -537,6 +540,53 @@ export async function setInteressadoContactedAction(
 
   revalidatePath("/admin/site");
   return { status: "success", message: contacted ? "Marcado como contactado." : "Marcado como por contactar." };
+}
+
+// ---------------------------------------------------------------------------
+// Pedidos dos dias grátis (formulário do site). Fora do site publicado a lista é inventada.
+// ---------------------------------------------------------------------------
+
+export async function setTrialRequestContactedAction(id: string, contacted: boolean): Promise<SimpleActionResult> {
+  await requireAdmin();
+  if (!uuidSchema.safeParse(id).success || typeof contacted !== "boolean") {
+    return { status: "error", message: "Pedido inválido." };
+  }
+
+  try {
+    if (trialRequestsAreSimulated((await headers()).get("host"))) {
+      setInventedRequestContacted(id, contacted);
+    } else {
+      const { error } = await createAdminClient()
+        .from("pedidos_contacto")
+        .update({ contacted_at: contacted ? new Date().toISOString() : null })
+        .eq("id", id);
+      if (error) return { status: "error", message: `Não foi possível guardar: ${error.message}` };
+    }
+  } catch (error) {
+    return { status: "error", message: errorMessage(error) };
+  }
+
+  revalidatePath("/admin/site");
+  return { status: "success", message: contacted ? "Marcado como contactado." : "Marcado como por contactar." };
+}
+
+export async function deleteTrialRequestAction(id: string): Promise<SimpleActionResult> {
+  await requireAdmin();
+  if (!uuidSchema.safeParse(id).success) return { status: "error", message: "Pedido inválido." };
+
+  try {
+    if (trialRequestsAreSimulated((await headers()).get("host"))) {
+      removeInventedRequest(id);
+    } else {
+      const { error } = await createAdminClient().from("pedidos_contacto").delete().eq("id", id);
+      if (error) return { status: "error", message: `Não foi possível apagar: ${error.message}` };
+    }
+  } catch (error) {
+    return { status: "error", message: errorMessage(error) };
+  }
+
+  revalidatePath("/admin/site");
+  return { status: "success", message: "Pedido apagado." };
 }
 
 // ---------------------------------------------------------------------------

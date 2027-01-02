@@ -36,3 +36,13 @@ export function FacebookIcon() {
     </svg>
   );
 }
+
+/** WhatsApp, do tamanho dos outros dois botões do formulário dos dias grátis. */
+export function WhatsappIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.3 3.2z" />
+      <path d="M9.2 8.1c-.5 0-1.2.6-1.2 1.6 0 2.9 3.4 6.3 6.3 6.3 1 0 1.7-.7 1.7-1.3 0-.3-.1-.5-.4-.7l-1.3-.7c-.3-.2-.6-.1-.8.1l-.6.7c-1.1-.5-2-1.4-2.5-2.5l.7-.6c.2-.2.3-.5.1-.8l-.7-1.3c-.2-.3-.5-.8-1.3-.8z" />
+    </svg>
+  );
+}
