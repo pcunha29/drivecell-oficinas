@@ -31,7 +31,6 @@ export function SiteHeader() {
         <SiteNav />
         <DemoButton
           origin="cabecalho"
-          short
           className={cn(
             botaoDourado,
             "min-h-11 px-3.5 text-[15px] whitespace-nowrap max-[389px]:px-2.5 max-[359px]:hidden md:text-[16px] lg:min-h-12 lg:px-5",

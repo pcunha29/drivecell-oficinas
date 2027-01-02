@@ -2,23 +2,25 @@
 
 import { track } from "@vercel/analytics";
 import { demoContactTag, withContactTag } from "@/lib/contact";
+import type { TrialChannel, TrialField, TrialOrigin } from "@/lib/trial-request";
 
 /**
  * De onde veio o pedido dos dias grátis (para comparar no painel da Vercel).
- * "mostrar" é a ligação "Preferes que te mostremos? Fala connosco."
+ * "mostrar" era a ligação "Preferes que te mostremos? Fala connosco.", que saiu com a chegada do formulário.
  */
 export type DemoOrigin = DemoCtaOrigin | "bloco-contacto" | "mostrar" | "entrar" | "modelos";
 export type DemoChannel = "whatsapp" | "email";
 /**
- * Botões "Pedir 30 dias grátis" (até 29/12/2026, "Pedir demonstração"; os nomes dos eventos vêm daí). No computador levam à secção de contacto (cta_demonstracao, ainda não é o
- * pedido); no telemóvel abrem logo o WhatsApp e contam como pedido (pedido_demonstracao), com a mesma origem.
+ * Botões "Pedir 30 dias grátis" (até 29/12/2026, "Pedir demonstração"; os nomes dos eventos vêm daí). Abrem o
+ * formulário: o clique é cta_demonstracao e ainda não é um pedido. Antes do formulário, no telemóvel abriam logo o
+ * WhatsApp e contavam como pedido_demonstracao, por isso os números de antes e depois não se comparam diretamente.
  */
 export type DemoCtaOrigin = "cabecalho" | "hero" | "precos" | "perguntas" | "exemplo";
 /**
  * Por onde se entrou na oficina de exemplo: o botão do site em que se clicou, "link_direto" (Facebook,
  * WhatsApp, endereço escrito) ou "site" (veio do site mas noutro separador, sem passar pela contagem do botão).
  */
-export type ExampleOrigin = "hero" | "videos" | "modelos" | "link_direto" | "site";
+export type ExampleOrigin = "hero" | "videos" | "modelos" | "formulario" | "link_direto" | "site";
 
 /**
  * O que se passou com a oficina de exemplo desde que a página foi carregada. Vive só em memória,
@@ -51,6 +53,35 @@ export function trackDemoRequest(channel: DemoChannel, origin: DemoOrigin) {
 export function trackDemoCta(origin: DemoCtaOrigin) {
   try {
     track("cta_demonstracao", { origem: origin, fonte: currentAttribution().fonte });
+  } catch {
+    // idem
+  }
+}
+
+/**
+ * Formulário dos dias grátis. Aberto: a janela abriu ou, no bloco de contacto, a pessoa começou a usá-lo.
+ * Nenhum destes eventos leva o nome da oficina, o telefone ou o email.
+ */
+export function trackTrialFormOpen(origin: TrialOrigin) {
+  try {
+    track("formulario_aberto", { origem: origin, fonte: currentAttribution().fonte });
+  } catch {
+    // idem
+  }
+}
+
+export function trackTrialFormSent(channel: TrialChannel, origin: TrialOrigin) {
+  try {
+    track("formulario_enviado", { canal: channel, origem: origin, ...currentAttribution() });
+  } catch {
+    // idem
+  }
+}
+
+/** Campo por corrigir; "envio" quando o pedido não chegou a ser guardado e "limite" quando houve pedidos a mais. */
+export function trackTrialFormError(field: TrialField | "envio" | "limite") {
+  try {
+    track("formulario_erro", { campo: field });
   } catch {
     // idem
   }

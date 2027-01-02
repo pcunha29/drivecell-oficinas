@@ -7,7 +7,8 @@ import { currentAttribution } from "./events";
  *
  * Os botões que contam para o negócio têm evento próprio e não entram aqui, para não contarem duas vezes:
  * `exemplo_aberto` (ExampleLink), `cta_demonstracao` e `pedido_demonstracao` (DemoButton, TrackedContactLink),
- * `modelo_descarregado` (TemplateDownloadLink) e `interessado_registado`.
+ * `modelo_descarregado` (TemplateDownloadLink), `interessado_registado` e os do formulário dos dias grátis
+ * (`formulario_aberto`, `formulario_enviado`, `formulario_erro`). "formulario:enviar" conta as tentativas.
  *
  * Nomes: "<zona>:<botao>", por exemplo "menu:precos". São sempre escritos no código, nunca o que a pessoa
  * escreveu. Mudar um nome parte o histórico.
