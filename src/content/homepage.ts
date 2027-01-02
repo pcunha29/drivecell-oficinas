@@ -117,10 +117,10 @@ const step = (name: string, title: string, text: string): VideoStep => ({
   mobile: clip(`${name}-telemovel`),
 });
 
-/** Vídeos em public/demo/limpos: 1280x672 no computador, 512x640 no telemóvel (segue a ação). */
+/** Vídeos em public/demo/limpos: 40:21 no computador (1280x672 ou 1600x840), 4:5 no telemóvel (512x640 ou 640x800), onde a imagem segue a ação. */
 export const videoSteps: VideoStep[] = [
   step("marcacao", "Marcação", "O cliente liga e tocas num horário livre."),
-  step("cliente", "Cliente e viatura", "Registas o cliente uma vez, com os carros dele."),
+  step("cliente", "Cliente e viatura", "Cliente novo? Crias a ficha dele e a do carro sem saíres da ordem."),
   step("ordem", "Ordem de reparação", "Juntas peças, mão de obra e notas. O total aparece calculado."),
   step("entregue", "Arrastar até “Entregue”", "Arrastas a ordem e toda a equipa vê o ponto da situação."),
 ];
